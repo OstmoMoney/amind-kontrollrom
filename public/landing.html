@@ -1,0 +1,386 @@
+<!doctype html>
+<html lang="no">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Amind — orkestrer din egen agent-by</title>
+  <link rel="icon" href="/icon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&family=Silkscreen&display=swap" rel="stylesheet">
+  <script type="importmap">
+    { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js" } }
+  </script>
+  <style>
+    :root{
+      --bg:#121110; --bg-1:#1a1918; --bg-2:#211f1e; --bg-3:#2a2928;
+      --fg-1:#f6f4f2; --fg-2:#d9d6d3; --fg-3:#b4b1af; --fg-4:#93908d;
+      --line:rgba(246,244,242,.09); --line-2:rgba(246,244,242,.14); --line-3:rgba(246,244,242,.19);
+      --accent:oklch(.84 .145 171); --violet:oklch(.72 .17 300); --blue:oklch(.74 .12 245); --warn:oklch(.84 .15 85);
+      --radius:4px;
+      --mono:"Geist Mono",ui-monospace,Consolas,monospace;
+      --sans:"Geist",-apple-system,"Segoe UI",sans-serif;
+      --pixel:"Silkscreen",var(--mono);
+      color-scheme:dark;
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;height:100%}
+    body{
+      background:radial-gradient(1200px 800px at 70% -10%, #1c1a18 0%, var(--bg) 55%);
+      color:var(--fg-1); font:14px/1.55 var(--sans); overflow:hidden;
+      -webkit-font-smoothing:antialiased;
+    }
+    a{color:inherit}
+    #bg{position:fixed; inset:0; z-index:0; display:block}
+    /* blueprint grid (coss/ui) */
+    .grid-overlay{
+      position:fixed; inset:0; z-index:1; pointer-events:none;
+      background-image:
+        linear-gradient(var(--line) 1px, transparent 1px),
+        linear-gradient(90deg, var(--line) 1px, transparent 1px);
+      background-size:48px 48px;
+      -webkit-mask:radial-gradient(120% 90% at 50% 10%, #000 0%, transparent 70%);
+              mask:radial-gradient(120% 90% at 50% 10%, #000 0%, transparent 70%);
+      opacity:.35;
+    }
+    .vignette{position:fixed; inset:0; z-index:1; pointer-events:none;
+      background:radial-gradient(130% 110% at 50% 40%, transparent 55%, rgba(0,0,0,.55) 100%);}
+
+    .stage{position:relative; z-index:2; height:100%; display:flex; flex-direction:column}
+
+    /* top bar */
+    .top{display:flex; align-items:center; justify-content:space-between; padding:20px 26px}
+    .brand{display:flex; align-items:center; gap:11px; font-weight:600; font-size:15px; letter-spacing:-.01em}
+    .brand-mark{
+      width:30px; height:30px; display:grid; place-items:center;
+      border:1px solid var(--line-3); border-radius:7px; font-family:var(--pixel); font-size:15px; color:var(--accent);
+      background:linear-gradient(180deg, rgba(255,255,255,.05), transparent);
+      box-shadow:0 0 22px -6px color-mix(in oklch, var(--accent) 60%, transparent), inset 0 1px 0 rgba(255,255,255,.06);
+    }
+    .brand em{font-style:normal; color:var(--fg-4); font-family:var(--mono); font-size:11px; margin-left:2px}
+    .top-right{display:flex; gap:10px; align-items:center}
+    .chip{
+      font:500 10.5px var(--mono); text-transform:uppercase; letter-spacing:.12em; color:var(--fg-3);
+      border:1px solid var(--line); border-radius:20px; padding:5px 11px;
+      background:rgba(255,255,255,.015); backdrop-filter:blur(6px);
+      display:flex; align-items:center; gap:7px;
+    }
+    .chip i{width:6px; height:6px; border-radius:50%; background:var(--accent);
+      box-shadow:0 0 10px var(--accent); animation:pulse 2.6s ease-in-out infinite}
+    @keyframes pulse{0%,100%{opacity:.5; transform:scale(.9)}50%{opacity:1; transform:scale(1.15)}}
+
+    /* center */
+    .center{flex:1; display:grid; place-items:center; padding:10px 24px 60px}
+    .hero{width:100%; max-width:960px; display:grid; grid-template-columns:1.1fr .9fr; gap:40px; align-items:center}
+    @media (max-width:860px){ .hero{grid-template-columns:1fr; max-width:460px; gap:26px} .copy{text-align:center} }
+
+    .copy .kicker{font:500 11px var(--mono); text-transform:uppercase; letter-spacing:.18em; color:var(--fg-4); margin-bottom:18px}
+    .copy h1{font-size:46px; line-height:1.02; letter-spacing:-.03em; margin:0 0 18px; font-weight:700}
+    .copy h1 .g{
+      background:linear-gradient(120deg, var(--fg-1) 0%, var(--accent) 55%, var(--blue) 100%);
+      -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent;
+    }
+    .copy p{color:var(--fg-3); font-size:16px; max-width:440px; margin:0 0 26px}
+    @media (max-width:860px){ .copy p{margin-inline:auto} .copy h1{font-size:38px} }
+    .ticks{display:flex; flex-direction:column; gap:9px; margin:0; padding:0; list-style:none}
+    .ticks li{display:flex; align-items:center; gap:10px; color:var(--fg-2); font-size:13.5px}
+    .ticks svg{flex:none; color:var(--accent)}
+    @media (max-width:860px){ .ticks{align-items:center} }
+
+    /* glass login card */
+    .card{
+      position:relative; border-radius:16px; padding:30px 28px 26px;
+      background:linear-gradient(180deg, rgba(40,38,36,.55), rgba(26,25,24,.42));
+      border:1px solid var(--line-2);
+      backdrop-filter:blur(22px) saturate(120%); -webkit-backdrop-filter:blur(22px) saturate(120%);
+      box-shadow:0 30px 80px -30px rgba(0,0,0,.8), inset 0 1px 0 rgba(255,255,255,.07);
+      overflow:hidden;
+    }
+    .card::before{ /* cursor edge-light (bklit) */
+      content:""; position:absolute; inset:-1px; border-radius:16px; pointer-events:none;
+      background:radial-gradient(240px 240px at var(--mx,50%) var(--my,0%),
+        color-mix(in oklch, var(--accent) 26%, transparent), transparent 60%);
+      opacity:.0; transition:opacity .4s ease; mix-blend-mode:screen;
+    }
+    .card:hover::before{opacity:.9}
+    .card-head{display:flex; align-items:center; gap:10px; margin-bottom:4px}
+    .card-head .dot{width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 10px var(--accent)}
+    .card-head span{font:500 11px var(--mono); text-transform:uppercase; letter-spacing:.14em; color:var(--fg-3)}
+    .card h2{font-size:20px; margin:10px 0 4px; font-weight:600; letter-spacing:-.01em}
+    .card .sub{color:var(--fg-4); font-size:13px; margin:0 0 22px}
+
+    .auth{display:flex; flex-direction:column; gap:10px}
+    .oauth{
+      display:flex; align-items:center; justify-content:center; gap:10px; cursor:pointer;
+      padding:11px 14px; border-radius:10px; border:1px solid var(--line-2);
+      background:rgba(255,255,255,.03); color:var(--fg-1); font-size:14px; font-weight:500;
+      transition:transform .12s ease, border-color .2s ease, background .2s ease;
+    }
+    .oauth:hover{border-color:var(--line-3); background:rgba(255,255,255,.06); transform:translateY(-1px)}
+    .oauth:active{transform:translateY(0) scale(.99)}
+    .oauth svg{flex:none}
+    .divider{display:flex; align-items:center; gap:12px; color:var(--fg-4); font:500 10.5px var(--mono); text-transform:uppercase; letter-spacing:.14em; margin:6px 0}
+    .divider::before,.divider::after{content:""; height:1px; flex:1; background:var(--line)}
+    .enter{
+      display:flex; align-items:center; justify-content:center; gap:9px; cursor:pointer;
+      padding:12px 14px; border-radius:10px; border:1px solid transparent;
+      background:linear-gradient(180deg, color-mix(in oklch, var(--accent) 92%, white 8%), var(--accent));
+      color:#09120f; font-size:14px; font-weight:600;
+      box-shadow:0 10px 30px -10px color-mix(in oklch, var(--accent) 70%, transparent);
+      transition:transform .12s ease, box-shadow .2s ease; margin-top:2px;
+    }
+    .enter:hover{transform:translateY(-1px); box-shadow:0 16px 40px -12px color-mix(in oklch, var(--accent) 80%, transparent)}
+    .enter:active{transform:translateY(0) scale(.99)}
+    .fine{color:var(--fg-4); font-size:11px; text-align:center; margin:16px 0 0; line-height:1.5}
+    .fine a{color:var(--fg-3); text-decoration:underline; text-underline-offset:2px}
+
+    /* entrance motion */
+    .reveal{opacity:0; transform:translateY(14px); filter:blur(4px)}
+    .in{opacity:1; transform:none; filter:none; transition:opacity .7s ease, transform .7s cubic-bezier(.2,.7,.2,1), filter .7s ease}
+
+    /* bottom strip: connects-to logos */
+    .foot{display:flex; align-items:center; justify-content:center; gap:22px; padding:0 24px 28px; flex-wrap:wrap}
+    .foot .lbl{font:500 10px var(--mono); text-transform:uppercase; letter-spacing:.16em; color:var(--fg-4)}
+    .foot .logos{display:flex; gap:16px; align-items:center; color:var(--fg-3)}
+    .foot .logos span{font:500 12px var(--mono); color:var(--fg-3); opacity:.8; display:flex; align-items:center; gap:6px}
+    .foot .logos i{width:5px;height:5px;border-radius:50%;background:var(--fg-4)}
+
+    @media (prefers-reduced-motion:reduce){
+      .chip i{animation:none}
+      .reveal{opacity:1; transform:none; filter:none}
+    }
+  </style>
+</head>
+<body>
+  <canvas id="bg"></canvas>
+  <div class="grid-overlay"></div>
+  <div class="vignette"></div>
+
+  <div class="stage">
+    <header class="top reveal" data-d="0">
+      <div class="brand"><span class="brand-mark">A</span> Amind <em>lokal</em></div>
+      <div class="top-right">
+        <span class="chip"><i></i> Kjører på din maskin</span>
+        <span class="chip" style="color:var(--fg-4)">Gratis · åpen</span>
+      </div>
+    </header>
+
+    <main class="center">
+      <div class="hero">
+        <div class="copy">
+          <div class="kicker reveal" data-d="1">Kontrollrommet for AI-agenter</div>
+          <h1 class="reveal" data-d="2">Orkestrer din egen <span class="g">agent-by</span>.</h1>
+          <p class="reveal" data-d="3">Koble på din AI-agent, GitHub, Cloudflare og e-post — så bygger, tester og klargjør agentene prosjektene dine for lansering. Alt kjører lokalt. Du eier alt.</p>
+          <ul class="ticks reveal" data-d="4">
+            <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6 9 17l-5-5"/></svg> Din agent, dine nøkler — ingenting forlater maskinen</li>
+            <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6 9 17l-5-5"/></svg> Faste standarder: testing, sikkerhet, personvern</li>
+            <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6 9 17l-5-5"/></svg> Går tom for tokens? Faller over på din lokale modell</li>
+          </ul>
+        </div>
+
+        <div class="card reveal" data-d="3" id="card">
+          <div class="card-head"><span class="dot"></span><span>Logg inn</span></div>
+          <h2>Velkommen til byen</h2>
+          <p class="sub">Logg inn for å koble på verktøyene dine. Ny her? Gå inn så viser vi deg rundt.</p>
+          <div class="auth">
+            <button class="oauth" data-auth="google">
+              <svg width="17" height="17" viewBox="0 0 24 24"><path fill="#EA4335" d="M12 10.8V14h4.5c-.2 1.2-1.5 3.5-4.5 3.5-2.7 0-4.9-2.2-4.9-5s2.2-5 4.9-5c1.5 0 2.6.7 3.2 1.2l2.2-2.1C16.6 3.3 14.5 2.4 12 2.4 6.9 2.4 2.8 6.5 2.8 11.6S6.9 20.8 12 20.8c5.3 0 8.8-3.7 8.8-8.9 0-.6-.1-1-.2-1.5H12z"/></svg>
+              Fortsett med Google
+            </button>
+            <button class="oauth" data-auth="github">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="#fff"><path d="M12 2C6.5 2 2 6.5 2 12c0 4.4 2.9 8.2 6.8 9.5.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.6 2.4 1.1 3 .9.1-.7.4-1.1.6-1.4-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.7 1a9.4 9.4 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1 .5 1.4.2 2.4.1 2.7.6.7 1 1.6 1 2.7 0 3.9-2.4 4.7-4.6 5 .4.3.7.9.7 1.9v2.8c0 .3.2.6.7.5C19.1 20.2 22 16.4 22 12c0-5.5-4.5-10-10-10z"/></svg>
+              Fortsett med GitHub
+            </button>
+            <div class="divider">eller</div>
+            <button class="enter" data-auth="demo">
+              Gå inn og se deg rundt
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </button>
+          </div>
+          <p class="fine">Ved å gå inn godtar du at alt kjører lokalt på din maskin.<br>Ingen data sendes til oss. <a href="#">Slik fungerer det →</a></p>
+        </div>
+      </div>
+    </main>
+
+    <footer class="foot reveal" data-d="5">
+      <span class="lbl">Kobler på</span>
+      <div class="logos">
+        <span><i></i> AI-agent</span>
+        <span><i></i> GitHub</span>
+        <span><i></i> Cloudflare</span>
+        <span><i></i> E-post</span>
+        <span><i></i> Lokal modell</span>
+      </div>
+    </footer>
+  </div>
+
+  <script type="module">
+    import * as THREE from 'three';
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    /* ---------- entrance motion ---------- */
+    const reveals = [...document.querySelectorAll('.reveal')];
+    reveals.sort((a,b)=>(+a.dataset.d)-(+b.dataset.d)).forEach(el=>{
+      const d = (+el.dataset.d||0) * 110 + 120;
+      setTimeout(()=>el.classList.add('in'), reduce?0:d);
+    });
+
+    /* ---------- cursor edge-light on card ---------- */
+    const card = document.getElementById('card');
+    card.addEventListener('pointermove', e=>{
+      const r = card.getBoundingClientRect();
+      card.style.setProperty('--mx', ((e.clientX-r.left)/r.width*100)+'%');
+      card.style.setProperty('--my', ((e.clientY-r.top)/r.height*100)+'%');
+    });
+
+    /* ---------- 3D agent-network ---------- */
+    const canvas = document.getElementById('bg');
+    const renderer = new THREE.WebGLRenderer({canvas, antialias:true, alpha:true});
+    renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+    const scene = new THREE.Scene();
+    scene.fog = new THREE.FogExp2(0x121110, 0.055);
+    const camera = new THREE.PerspectiveCamera(55, innerWidth/innerHeight, 0.1, 100);
+    camera.position.set(0, 0, 13);
+
+    const group = new THREE.Group();
+    scene.add(group);
+
+    // fibonacci sphere of nodes + a few inner nodes => "city / graph"
+    const N = 520;
+    const R = 6.4;
+    const pts = [];
+    const gold = Math.PI * (3 - Math.sqrt(5));
+    for(let i=0;i<N;i++){
+      const y = 1 - (i/(N-1))*2;
+      const r = Math.sqrt(1-y*y);
+      const th = gold*i;
+      const rad = R * (0.72 + 0.28*Math.random());
+      pts.push(new THREE.Vector3(Math.cos(th)*r*rad, y*rad, Math.sin(th)*r*rad));
+    }
+
+    // node points (glowing)
+    const posArr = new Float32Array(N*3);
+    const colArr = new Float32Array(N*3);
+    const accent = new THREE.Color().setHSL(0.45, 0.55, 0.62);
+    const blue   = new THREE.Color().setHSL(0.58, 0.45, 0.62);
+    const violet = new THREE.Color().setHSL(0.80, 0.45, 0.64);
+    const agents = [];
+    for(let i=0;i<N;i++){
+      pts[i].toArray(posArr, i*3);
+      let c = accent;
+      const roll = Math.random();
+      if(roll>0.93){ c = violet; agents.push(i); }
+      else if(roll>0.82){ c = blue; }
+      c.toArray(colArr, i*3);
+    }
+    const nodeGeo = new THREE.BufferGeometry();
+    nodeGeo.setAttribute('position', new THREE.BufferAttribute(posArr,3));
+    nodeGeo.setAttribute('color', new THREE.BufferAttribute(colArr,3));
+
+    // round glowing sprite
+    const tex = (()=>{
+      const c=document.createElement('canvas'); c.width=c.height=64; const g=c.getContext('2d');
+      const grd=g.createRadialGradient(32,32,0,32,32,32);
+      grd.addColorStop(0,'rgba(255,255,255,1)'); grd.addColorStop(.35,'rgba(255,255,255,.55)'); grd.addColorStop(1,'rgba(255,255,255,0)');
+      g.fillStyle=grd; g.beginPath(); g.arc(32,32,32,0,7); g.fill();
+      const t=new THREE.CanvasTexture(c); return t;
+    })();
+    const nodeMat = new THREE.PointsMaterial({
+      size:0.42, map:tex, vertexColors:true, transparent:true,
+      blending:THREE.AdditiveBlending, depthWrite:false, sizeAttenuation:true
+    });
+    const nodes = new THREE.Points(nodeGeo, nodeMat);
+    group.add(nodes);
+
+    // connective lines (built once, nearest few neighbours)
+    const linePos = [];
+    const lineCol = [];
+    const lineBase = new THREE.Color().setHSL(0.45,0.5,0.5);
+    for(let i=0;i<N;i++){
+      // find 2 nearest
+      let best=[];
+      for(let j=0;j<N;j++){ if(i===j) continue;
+        const d = pts[i].distanceTo(pts[j]);
+        if(d<2.3){ best.push([d,j]); }
+      }
+      best.sort((a,b)=>a[0]-b[0]); best=best.slice(0,2);
+      for(const [d,j] of best){
+        if(j<i) continue; // avoid dup
+        linePos.push(pts[i].x,pts[i].y,pts[i].z, pts[j].x,pts[j].y,pts[j].z);
+        const a = 1 - d/2.3;
+        lineCol.push(lineBase.r,lineBase.g,lineBase.b, lineBase.r,lineBase.g,lineBase.b);
+      }
+    }
+    const lineGeo = new THREE.BufferGeometry();
+    lineGeo.setAttribute('position', new THREE.Float32BufferAttribute(linePos,3));
+    lineGeo.setAttribute('color', new THREE.Float32BufferAttribute(lineCol,3));
+    const lineMat = new THREE.LineBasicMaterial({vertexColors:true, transparent:true, opacity:0.14, blending:THREE.AdditiveBlending, depthWrite:false});
+    const lines = new THREE.LineSegments(lineGeo, lineMat);
+    group.add(lines);
+
+    // a soft inner glow core
+    const core = new THREE.Mesh(
+      new THREE.SphereGeometry(1.1, 24, 24),
+      new THREE.MeshBasicMaterial({color:accent, transparent:true, opacity:0.06, blending:THREE.AdditiveBlending})
+    );
+    group.add(core);
+
+    // mouse parallax
+    let tx=0, ty=0, mx=0, my=0;
+    addEventListener('pointermove', e=>{
+      tx = (e.clientX/innerWidth - .5);
+      ty = (e.clientY/innerHeight - .5);
+    });
+
+    function resize(){
+      camera.aspect = innerWidth/innerHeight; camera.updateProjectionMatrix();
+      renderer.setSize(innerWidth, innerHeight, false);
+    }
+    addEventListener('resize', resize); resize();
+
+    const base = nodeGeo.attributes.position.array.slice();
+    let t=0;
+    function frame(){
+      t += 0.01;
+      mx += (tx-mx)*0.04; my += (ty-my)*0.04;
+      group.rotation.y += reduce?0.0006:0.0016;
+      group.rotation.x = -my*0.5;
+      group.rotation.z = mx*0.15;
+      camera.position.x = mx*2.2;
+      camera.position.y = -my*1.6;
+      camera.lookAt(0,0,0);
+
+      // pulse agent nodes (size via scaling array would be heavy; pulse whole material subtly)
+      nodeMat.size = 0.40 + Math.sin(t*1.6)*0.03;
+      core.material.opacity = 0.05 + (Math.sin(t*1.2)*0.5+0.5)*0.05;
+
+      renderer.render(scene, camera);
+      requestAnimationFrame(frame);
+    }
+    frame();
+
+    /* ---------- auth ---------- */
+    const fadeTo = url => {
+      const st=document.querySelector('.stage');
+      st.style.transition='opacity .5s ease, transform .5s ease'; st.style.opacity='0'; st.style.transform='translateY(-8px)';
+      setTimeout(()=>{ location.href=url; }, 520);
+    };
+    // Allerede innlogget? Gå rett inn.
+    (async()=>{ try{ const me=await (await fetch('/api/me')).json(); if(me?.user) location.href='/app.html'; }catch(e){} })();
+
+    for(const b of document.querySelectorAll('[data-auth]')){
+      b.addEventListener('click', ()=>{
+        const how = b.dataset.auth;
+        sessionStorage.setItem('amind_login', how);
+        if(how==='google' || how==='github'){
+          // ekte OAuth — serveren redirecter til provider og tilbake til callback
+          location.href = '/auth/'+how;
+        } else {
+          // «Gå inn og se deg rundt» → koblingsveiviser (demo)
+          fadeTo('/connect.html');
+        }
+      });
+    }
+  </script>
+</body>
+</html>

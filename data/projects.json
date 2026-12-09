@@ -1,0 +1,551 @@
+[
+  {
+    "id": "buzzed",
+    "name": "Buzzed",
+    "tagline": "Drikkeleken for kvelden som allerede har begynt.",
+    "kind": "Mobilapp",
+    "status": "ferdig",
+    "progress": 88,
+    "color": "#ec4878",
+    "path": "C:\\Users\\trymr\\Desktop\\Prosjekter\\Party-Games-App",
+    "stack": [
+      "React Native",
+      "Expo 57",
+      "React Navigation",
+      "EAS"
+    ],
+    "summary": "Festspill med fem moduser fra Chill til Blasted: Never Have I Ever, Imposter, Spin the Bottle, Risk It og ZYN Box. Midnattsblå glassflate med rosa og lilla glød. Tre språk (norsk, engelsk, japansk). Pro-lås i pro.js.",
+    "next": "Publisere i App Store og Google Play.",
+    "missing": [
+      "App Store- og Google Play-kontoer satt opp",
+      "Butikktekster og skjermbilder",
+      "Testing på ekte telefoner (Android + iOS)",
+      "Personvernerklæring (kreves av butikkene)",
+      "Aldersgrense 18+ i butikkene (drikkelek)"
+    ],
+    "tools": [
+      "playwright",
+      "mobile-agent-testers",
+      "marketingskills",
+      "humanizer",
+      "brag",
+      "higgsfield",
+      "chatterbox"
+    ],
+    "agents": [
+      "vokter",
+      "tester",
+      "markedsforer"
+    ],
+    "standards": {
+      "validate": "relevant",
+      "prd": "relevant",
+      "ui-ref": "relevant",
+      "mvp": "relevant",
+      "launch": "relevant",
+      "testing": "relevant",
+      "bla": "relevant",
+      "iso": "relevant",
+      "cloudflare": "na",
+      "mirofish": "relevant",
+      "launch-prep": "relevant",
+      "pre-launch-qa": "relevant",
+      "security": "relevant"
+    },
+    "dev": {
+      "kind": "expo",
+      "cmd": "npx expo start",
+      "port": 8081
+    },
+    "repo": {
+      "provider": "github",
+      "owner": null,
+      "name": null,
+      "private": true,
+      "url": null,
+      "state": "none"
+    },
+    "infra": {
+      "target": "expo-eas",
+      "eas": {
+        "state": "none"
+      },
+      "stores": {
+        "apple": "none",
+        "google": "none"
+      },
+      "payments": {
+        "revenuecat": "none"
+      }
+    },
+    "secrets": {
+      "location": "eas.json / EAS secrets",
+      "keys": []
+    },
+    "pipeline": {
+      "template": "app-expo",
+      "readyAt": 10,
+      "youAreHere": 6,
+      "steps": [
+        {
+          "n": 1,
+          "id": "scaffold",
+          "state": "done"
+        },
+        {
+          "n": 2,
+          "id": "prd",
+          "state": "done"
+        },
+        {
+          "n": 3,
+          "id": "design",
+          "state": "done"
+        },
+        {
+          "n": 4,
+          "id": "mvp",
+          "state": "done"
+        },
+        {
+          "n": 5,
+          "id": "test",
+          "state": "done",
+          "note": "62/62 grønt på ad5f29c; ekte-enhet-QA gjenstår"
+        },
+        {
+          "n": 6,
+          "id": "security",
+          "state": "doing",
+          "note": "Innhold ikke gjennomgått mot Apple 1.4.3 (ZYN/snus, 18+). Eier mangler."
+        },
+        {
+          "n": 7,
+          "id": "repo",
+          "state": "pending"
+        },
+        {
+          "n": 8,
+          "id": "eas-build",
+          "state": "pending"
+        },
+        {
+          "n": 9,
+          "id": "store-assets",
+          "state": "pending"
+        },
+        {
+          "n": 10,
+          "id": "privacy",
+          "state": "pending"
+        },
+        {
+          "n": 11,
+          "id": "apple-dev",
+          "state": "pending",
+          "gate": "pay"
+        },
+        {
+          "n": 12,
+          "id": "google-play",
+          "state": "pending",
+          "gate": "pay"
+        },
+        {
+          "n": 13,
+          "id": "revenuecat",
+          "state": "pending",
+          "gate": "pay"
+        },
+        {
+          "n": 14,
+          "id": "submit",
+          "state": "pending",
+          "gate": "pay"
+        }
+      ]
+    },
+    "health": {
+      "checkedAt": "2026-12-08T17:44:34.590Z",
+      "ok": true,
+      "checks": [
+        {
+          "id": "repo",
+          "ok": null,
+          "detail": "ikke satt"
+        }
+      ]
+    }
+  },
+  {
+    "id": "porsjekthubben",
+    "name": "Porsjekthubben",
+    "tagline": "Huset for arbeidsmåten: prosjekter, agenter og verktøy på ett sted.",
+    "kind": "Nettside",
+    "status": "planlagt",
+    "progress": 0,
+    "color": "#7c6cf0",
+    "path": "",
+    "site": "",
+    "stack": [],
+    "summary": "Eget prosjekt i Amind (ikke Amind 2.0). Skal vise arbeidsmåten. Den tidligere nettsiden er ikke funnet og er ikke koblet til ennå.",
+    "next": "Trym oppgir URL eller mappe til den tidligere nettsiden, så kobles den til «site» og «path».",
+    "missing": [
+      "URL eller filsti til den tidligere nettsiden som viser arbeidsmåten"
+    ],
+    "tools": [],
+    "agents": [],
+    "standards": {
+      "launch-prep": "relevant",
+      "pre-launch-qa": "relevant",
+      "security": "relevant"
+    },
+    "repo": {
+      "provider": "github",
+      "owner": null,
+      "name": null,
+      "private": true,
+      "url": null,
+      "state": "none"
+    },
+    "infra": {
+      "target": "cloudflare",
+      "db": {
+        "kind": "none",
+        "state": "none"
+      },
+      "storage": {
+        "kind": "none",
+        "state": "none"
+      },
+      "deploy": {
+        "kind": "cloudflare-workers",
+        "url": null,
+        "state": "none"
+      },
+      "domain": {
+        "name": null,
+        "provider": null,
+        "state": "none"
+      }
+    },
+    "secrets": {
+      "location": "ikke satt",
+      "keys": []
+    },
+    "pipeline": {
+      "template": "web-cloudflare",
+      "readyAt": 11,
+      "youAreHere": 1,
+      "steps": [
+        {
+          "n": 1,
+          "id": "scaffold",
+          "state": "blocked",
+          "gate": "trym",
+          "note": "Venter på URL/mappe til den tidligere nettsiden"
+        },
+        {
+          "n": 2,
+          "id": "prd",
+          "state": "pending"
+        },
+        {
+          "n": 3,
+          "id": "design",
+          "state": "pending"
+        },
+        {
+          "n": 4,
+          "id": "mvp",
+          "state": "pending"
+        },
+        {
+          "n": 5,
+          "id": "test",
+          "state": "pending"
+        },
+        {
+          "n": 6,
+          "id": "security",
+          "state": "pending"
+        },
+        {
+          "n": 7,
+          "id": "repo",
+          "state": "pending"
+        },
+        {
+          "n": 8,
+          "id": "db",
+          "state": "pending"
+        },
+        {
+          "n": 9,
+          "id": "r2-enable",
+          "state": "pending",
+          "gate": "trym"
+        },
+        {
+          "n": 10,
+          "id": "deploy-preview",
+          "state": "pending"
+        },
+        {
+          "n": 11,
+          "id": "launch-prep",
+          "state": "pending"
+        },
+        {
+          "n": 12,
+          "id": "domain-buy",
+          "state": "pending",
+          "gate": "pay"
+        },
+        {
+          "n": 13,
+          "id": "domain-live",
+          "state": "pending",
+          "gate": "pay"
+        },
+        {
+          "n": 14,
+          "id": "paywall-live",
+          "state": "pending",
+          "gate": "pay"
+        },
+        {
+          "n": 15,
+          "id": "launched",
+          "state": "pending",
+          "gate": "pay"
+        }
+      ]
+    },
+    "health": {
+      "checkedAt": "2026-12-08T17:44:34.590Z",
+      "ok": true,
+      "checks": [
+        {
+          "id": "repo",
+          "ok": null,
+          "detail": "ikke satt"
+        },
+        {
+          "id": "deploy",
+          "ok": null,
+          "detail": "ikke deployet"
+        }
+      ]
+    }
+  },
+  {
+    "id": "knittingbysiri",
+    "name": "KnittingBySiri",
+    "tagline": "Les oppskriften og strikk samtidig.",
+    "kind": "Nettside + app",
+    "status": "pa_pinnene",
+    "progress": 45,
+    "color": "#f6821f",
+    "path": "C:\\Users\\trymr\\Desktop\\Prosjekter\\knittingbysiri",
+    "stack": [
+      "Astro",
+      "TypeScript",
+      "React (øyer)",
+      "Cloudflare Workers",
+      "D1",
+      "R2"
+    ],
+    "summary": "Nettside OG app med gratis strikkeoppskrifter med tillatt lisens og kildelenke, egen brukerdel for PDF-oppskrifter, rad-teller, garn- og pinneinfo, lesevisning og prosjektoversikt. Lys, varm og håndlaget stil. Web-appen har wake-lock og offline-lesing, så den funker som app på telefon også.",
+    "next": "Fylle katalogen med flere ekte public-domain oppskrifter og gi UI-en mer sjel; deretter sikkerhets- og pre-launch-QA før utrulling.",
+    "missing": [
+      "R2 skrudd på i Cloudflare-dashbord (trengs for deploy)",
+      "Sosial funksjon koblet inn + sikkerhetsgjennomgått (EXIF, IDOR)"
+    ],
+    "tools": [],
+    "agents": [],
+    "dev": {
+      "kind": "node",
+      "cmd": "npm run dev",
+      "port": 4321
+    },
+    "standards": {
+      "validate": "relevant",
+      "prd": "relevant",
+      "ui-ref": "relevant",
+      "mvp": "relevant",
+      "launch": "relevant",
+      "testing": "relevant",
+      "bla": "relevant",
+      "iso": "relevant",
+      "cloudflare": "relevant",
+      "mirofish": "relevant",
+      "launch-prep": "relevant",
+      "pre-launch-qa": "relevant",
+      "security": "relevant"
+    },
+    "repo": {
+      "provider": "github",
+      "owner": "OstmoMoney",
+      "name": "knittingbysiri",
+      "private": true,
+      "url": "https://github.com/OstmoMoney/knittingbysiri",
+      "state": "linked"
+    },
+    "infra": {
+      "target": "cloudflare",
+      "db": {
+        "kind": "d1",
+        "name": "knittingbysiri",
+        "id": "8f6221b2-c7fc-4b15-bd94-a0a0b2fba981",
+        "binding": "DB",
+        "migrations": "applied",
+        "state": "live"
+      },
+      "storage": {
+        "kind": "r2",
+        "bucket": "knittingbysiri-filer",
+        "binding": "FILES",
+        "state": "live"
+      },
+      "deploy": {
+        "kind": "cloudflare-workers",
+        "url": "https://knittingbysiri.knittingbysiri.workers.dev",
+        "state": "deployed"
+      },
+      "domain": {
+        "name": null,
+        "provider": null,
+        "state": "none"
+      }
+    },
+    "secrets": {
+      "location": ".dev.vars (lokalt) / wrangler secret (sky)",
+      "keys": [
+        "BETTER_AUTH_SECRET",
+        "TURNSTILE_SECRET_KEY",
+        "GOOGLE_CLIENT_ID",
+        "GOOGLE_CLIENT_SECRET"
+      ]
+    },
+    "pipeline": {
+      "template": "web-cloudflare",
+      "readyAt": 11,
+      "youAreHere": 6,
+      "steps": [
+        {
+          "n": 1,
+          "id": "scaffold",
+          "state": "done"
+        },
+        {
+          "n": 2,
+          "id": "prd",
+          "state": "done"
+        },
+        {
+          "n": 3,
+          "id": "design",
+          "state": "done",
+          "note": "Koselig/feminint tema; MiroFish-simulering gjenstår"
+        },
+        {
+          "n": 4,
+          "id": "mvp",
+          "state": "done"
+        },
+        {
+          "n": 5,
+          "id": "test",
+          "state": "done",
+          "note": "48/48 grønt (kjerne); sosial-kode ikke testet/innkoblet"
+        },
+        {
+          "n": 6,
+          "id": "security",
+          "state": "doing",
+          "note": "Sosial funksjon ikke innkoblet i api.ts eller sikkerhetsgjennomgått (EXIF, IDOR)"
+        },
+        {
+          "n": 7,
+          "id": "repo",
+          "state": "done"
+        },
+        {
+          "n": 8,
+          "id": "db",
+          "state": "done",
+          "note": "D1 + migrasjoner 0001+0002 anvendt remote"
+        },
+        {
+          "n": 9,
+          "id": "r2-enable",
+          "state": "done",
+          "gate": "trym",
+          "note": "Bøtta finnes ikke ennå"
+        },
+        {
+          "n": 10,
+          "id": "deploy-preview",
+          "state": "done",
+          "note": "Klar straks R2 er på"
+        },
+        {
+          "n": 11,
+          "id": "launch-prep",
+          "state": "pending"
+        },
+        {
+          "n": 12,
+          "id": "domain-buy",
+          "state": "pending",
+          "gate": "pay"
+        },
+        {
+          "n": 13,
+          "id": "domain-live",
+          "state": "pending",
+          "gate": "pay"
+        },
+        {
+          "n": 14,
+          "id": "paywall-live",
+          "state": "pending",
+          "gate": "pay"
+        },
+        {
+          "n": 15,
+          "id": "launched",
+          "state": "pending",
+          "gate": "pay"
+        }
+      ]
+    },
+    "health": {
+      "checkedAt": "2026-12-08T18:12:30.315Z",
+      "ok": true,
+      "checks": [
+        {
+          "id": "repo",
+          "ok": true,
+          "detail": "OstmoMoney/knittingbysiri"
+        },
+        {
+          "id": "db",
+          "ok": true,
+          "detail": "D1 «knittingbysiri»"
+        },
+        {
+          "id": "storage",
+          "ok": true,
+          "detail": "R2 «knittingbysiri-filer»"
+        },
+        {
+          "id": "deploy",
+          "ok": true,
+          "detail": "https://knittingbysiri.knittingbysiri.workers.dev (200)"
+        }
+      ]
+    }
+  }
+]

@@ -1,0 +1,35 @@
+.env
+data/state.json
+data/state.json.tmp
+data/memory/
+data/secrets/
+node_modules/
+data/oauth.local.json
+data/auth.sessions.local.json
+data/*.local.json
+data/waitlist.json
+
+# logger
+*.log
+data/server.err.log
+data/server.out.log
+
+# scratch / debug-dumper på rot
+/b.json
+/f.json
+/r.json
+/rc.json
+/rd.json
+/resp*.json
+/rf.json
+/rp.json
+/v.json
+
+# nedlastede binærer + tredjeparts-kloner (ikke vår kildekode)
+external/
+
+# brag: mellomlagrede frames (store), behold ferdige mp4/jpg
+brag-output/work/frames*/
+
+# brag mellomlagrede stille-klipp
+brag-output/work/*-silent.mp4

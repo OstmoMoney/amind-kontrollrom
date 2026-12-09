@@ -1,0 +1,54 @@
+{
+  "note": "API-priser per million tokens (inn / ut). Med Claude-abonnement går Claude Code under abonnementet ditt; kostnadene Amind viser er da et anslag, ikke en regning.",
+  "models": [
+    {
+      "id": "claude-fable-5-2",
+      "name": "Fable 5.2",
+      "tier": "Øverst",
+      "price": "$8 / $40",
+      "use": ["Vanskelig resonnering og arkitektur", "Blender (kode + romforståelse)", "Lange agentjobber", "Feilsøking som har kjørt seg fast"],
+      "avoid": "Rutinejobber — for dyr til det."
+    },
+    {
+      "id": "claude-opus-5-5",
+      "name": "Opus 5.5",
+      "tier": "Hovedmotor",
+      "price": "$4 / $20",
+      "use": ["Vanlig koding", "Planlegging", "Større endringer i et prosjekt"],
+      "avoid": ""
+    },
+    {
+      "id": "claude-sonnet-5-5",
+      "name": "Sonnet 5.5",
+      "tier": "Arbeidshest",
+      "price": "$2 / $10",
+      "use": ["Underagenter", "Kodegjennomgang og testing", "Markedstekster", "Daglige prosjektsjekker"],
+      "avoid": "De aller vanskeligste problemene."
+    },
+    {
+      "id": "claude-haiku-5-5",
+      "name": "Haiku 5.5",
+      "tier": "Billigst",
+      "price": "$0,10 / $0,50",
+      "use": ["Statusoppsummeringer", "E-postdigester", "Sortering", "Wiki-vedlikehold"],
+      "avoid": "Kode som må være riktig."
+    },
+    {
+      "id": "ollama-lokal",
+      "name": "Lokal Ollama (llama3.2 3B)",
+      "tier": "Gratis",
+      "price": "0",
+      "use": ["Sortering av notater (Amind 1)"],
+      "avoid": "Alt tungt — kjører på CPU hos deg."
+    },
+    {
+      "id": "nemotron-3-ultra",
+      "name": "Nemotron 3 Ultra (via OpenCode)",
+      "tier": "Alternativ",
+      "price": "Billig API",
+      "use": ["Store, enkle kodejobber der Claude-kvoten er brukt opp"],
+      "avoid": "Det som trenger Claude-verktøyene dine."
+    }
+  ],
+  "rule": "Én fast modell per agent (feltet model i agentene). Dynamiske rutere legger til et ekstra steg i hver forespørsel og lønner seg sjelden i din skala. Start lavt, gå opp en modell bare når agenten feiler."
+}

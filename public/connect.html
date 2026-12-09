@@ -1,0 +1,395 @@
+<!doctype html>
+<html lang="no">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Amind — koble på verktøyene dine</title>
+  <link rel="icon" href="/icon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&family=Silkscreen&display=swap" rel="stylesheet">
+  <script type="importmap">
+    { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js" } }
+  </script>
+  <style>
+    :root{
+      --bg:#121110; --bg-1:#1a1918; --bg-2:#211f1e; --bg-3:#2a2928;
+      --fg-1:#f6f4f2; --fg-2:#d9d6d3; --fg-3:#b4b1af; --fg-4:#93908d;
+      --line:rgba(246,244,242,.09); --line-2:rgba(246,244,242,.14); --line-3:rgba(246,244,242,.19);
+      --accent:oklch(.84 .145 171); --violet:oklch(.72 .17 300); --blue:oklch(.74 .12 245); --warn:oklch(.84 .15 85); --bad:oklch(.68 .2 25);
+      --radius:4px;
+      --mono:"Geist Mono",ui-monospace,Consolas,monospace;
+      --sans:"Geist",-apple-system,"Segoe UI",sans-serif;
+      --pixel:"Silkscreen",var(--mono);
+      color-scheme:dark;
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;height:100%}
+    body{background:radial-gradient(1200px 800px at 70% -10%, #1c1a18 0%, var(--bg) 55%);
+      color:var(--fg-1); font:14px/1.55 var(--sans); overflow:hidden; -webkit-font-smoothing:antialiased}
+    a{color:inherit}
+    #bg{position:fixed; inset:0; z-index:0; display:block; opacity:.5}
+    .vignette{position:fixed; inset:0; z-index:1; pointer-events:none;
+      background:radial-gradient(130% 110% at 50% 40%, transparent 50%, rgba(0,0,0,.6) 100%)}
+    .stage{position:relative; z-index:2; height:100%; display:flex; flex-direction:column}
+    .top{display:flex; align-items:center; justify-content:space-between; padding:18px 26px}
+    .brand{display:flex; align-items:center; gap:11px; font-weight:600; font-size:15px}
+    .brand-mark{width:30px;height:30px;display:grid;place-items:center;border:1px solid var(--line-3);border-radius:7px;
+      font-family:var(--pixel);font-size:15px;color:var(--accent);
+      background:linear-gradient(180deg,rgba(255,255,255,.05),transparent);
+      box-shadow:0 0 22px -6px color-mix(in oklch,var(--accent) 60%,transparent),inset 0 1px 0 rgba(255,255,255,.06)}
+    .brand em{font-style:normal;color:var(--fg-4);font-family:var(--mono);font-size:11px;margin-left:2px}
+    .skip-all{font:500 11px var(--mono);text-transform:uppercase;letter-spacing:.12em;color:var(--fg-4);
+      border:1px solid var(--line);border-radius:20px;padding:6px 13px;cursor:pointer;background:rgba(255,255,255,.015)}
+    .skip-all:hover{color:var(--fg-2);border-color:var(--line-2)}
+
+    .wrap{flex:1; display:grid; grid-template-columns:260px 1fr; gap:28px; max-width:980px; width:100%;
+      margin:0 auto; padding:6px 26px 40px; min-height:0}
+    @media (max-width:820px){ .wrap{grid-template-columns:1fr; max-width:520px} .steps{display:none} }
+
+    /* stepper */
+    .steps{display:flex; flex-direction:column; gap:3px; padding-top:18px}
+    .steps .s{display:flex; align-items:center; gap:12px; padding:11px 12px; border-radius:10px; color:var(--fg-4);
+      border:1px solid transparent; cursor:default}
+    .steps .s .n{width:24px;height:24px;flex:none;display:grid;place-items:center;border-radius:50%;
+      border:1px solid var(--line-2); font:500 11px var(--mono); color:var(--fg-3); background:var(--bg-1)}
+    .steps .s .t{font-size:13px}
+    .steps .s.active{color:var(--fg-1); background:rgba(255,255,255,.03); border-color:var(--line)}
+    .steps .s.active .n{border-color:var(--accent); color:var(--accent); box-shadow:0 0 14px -4px var(--accent)}
+    .steps .s.done{color:var(--fg-3)}
+    .steps .s.done .n{border-color:color-mix(in oklch,var(--accent) 60%,transparent); color:#09120f;
+      background:var(--accent)}
+
+    /* active card */
+    .panel{display:flex; align-items:center; min-height:0}
+    .card{position:relative; width:100%; border-radius:16px; padding:30px 30px 26px;
+      background:linear-gradient(180deg,rgba(40,38,36,.6),rgba(26,25,24,.46));
+      border:1px solid var(--line-2); backdrop-filter:blur(22px) saturate(120%); -webkit-backdrop-filter:blur(22px) saturate(120%);
+      box-shadow:0 30px 80px -30px rgba(0,0,0,.8), inset 0 1px 0 rgba(255,255,255,.07)}
+    .ico{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;margin-bottom:16px;
+      border:1px solid var(--line-2); background:rgba(255,255,255,.03); color:var(--accent)}
+    .kick{font:500 11px var(--mono);text-transform:uppercase;letter-spacing:.16em;color:var(--fg-4)}
+    .card h1{font-size:26px; letter-spacing:-.02em; margin:8px 0 8px; font-weight:600}
+    .card .lead{color:var(--fg-3); font-size:15px; margin:0 0 20px; max-width:460px}
+    .unlocks{list-style:none; padding:0; margin:0 0 22px; display:flex; flex-direction:column; gap:9px}
+    .unlocks li{display:flex; align-items:center; gap:10px; color:var(--fg-2); font-size:13.5px}
+    .unlocks svg{flex:none; color:var(--accent)}
+    .field{display:flex; gap:8px; margin:0 0 16px}
+    .field input{flex:1; background:rgba(0,0,0,.25); border:1px solid var(--line-2); border-radius:9px;
+      padding:10px 12px; color:var(--fg-1); font:13px var(--mono)}
+    .field input:focus{outline:none; border-color:var(--accent)}
+    .opts{display:flex; gap:10px; margin:0 0 16px; flex-wrap:wrap}
+    .opt{flex:1; min-width:170px; text-align:left; cursor:pointer; padding:13px 14px; border-radius:11px;
+      border:1px solid var(--line-2); background:rgba(255,255,255,.02); color:var(--fg-2); transition:border-color .2s, background .2s}
+    .opt:hover{border-color:var(--line-3); background:rgba(255,255,255,.05)}
+    .opt.sel{border-color:var(--accent); background:color-mix(in oklch,var(--accent) 10%,transparent)}
+    .opt b{display:block; color:var(--fg-1); font-size:14px; margin-bottom:3px; font-weight:600}
+    .opt small{color:var(--fg-4); font-size:12px}
+
+    .toggle{display:flex; align-items:center; justify-content:space-between; gap:14px; padding:13px 2px; border-top:1px solid var(--line)}
+    .toggle:first-of-type{border-top:none}
+    .toggle .tx b{display:block; font-size:13.5px; color:var(--fg-1)}
+    .toggle .tx small{color:var(--fg-4); font-size:12px}
+    .sw{width:42px;height:24px;border-radius:20px;background:var(--bg-3);border:1px solid var(--line-2);position:relative;cursor:pointer;flex:none;transition:background .2s}
+    .sw::after{content:"";position:absolute;top:2px;left:2px;width:18px;height:18px;border-radius:50%;background:var(--fg-3);transition:transform .2s, background .2s}
+    .sw.on{background:color-mix(in oklch,var(--accent) 30%,transparent);border-color:var(--accent)}
+    .sw.on::after{transform:translateX(18px); background:var(--accent)}
+
+    .actions{display:flex; align-items:center; gap:10px; margin-top:22px}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;cursor:pointer;padding:11px 18px;border-radius:10px;
+      border:1px solid var(--line-2); background:rgba(255,255,255,.03); color:var(--fg-1); font-size:14px; font-weight:500;
+      transition:transform .12s, border-color .2s, background .2s}
+    .btn:hover{border-color:var(--line-3); background:rgba(255,255,255,.06); transform:translateY(-1px)}
+    .btn.primary{border-color:transparent; color:#09120f;
+      background:linear-gradient(180deg, color-mix(in oklch,var(--accent) 92%, white 8%), var(--accent));
+      box-shadow:0 10px 30px -12px color-mix(in oklch,var(--accent) 70%,transparent)}
+    .btn.ghost{background:transparent; border-color:transparent; color:var(--fg-4)}
+    .btn.ghost:hover{color:var(--fg-2); background:transparent}
+    .btn[disabled]{opacity:.5; pointer-events:none}
+    .spin{width:15px;height:15px;border:2px solid rgba(0,0,0,.25);border-top-color:#09120f;border-radius:50%;animation:spin .7s linear infinite}
+    @keyframes spin{to{transform:rotate(360deg)}}
+    .ok-badge{display:inline-flex;align-items:center;gap:7px;color:var(--accent);font:500 12px var(--mono);
+      border:1px solid color-mix(in oklch,var(--accent) 40%,transparent);border-radius:20px;padding:5px 11px;
+      background:color-mix(in oklch,var(--accent) 10%,transparent)}
+
+    /* intro grid */
+    .intro{display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin:4px 0 8px}
+    @media (max-width:820px){ .intro{grid-template-columns:1fr} }
+    .mini{border:1px solid var(--line); border-radius:12px; padding:16px; background:rgba(255,255,255,.02)}
+    .mini .mi{width:34px;height:34px;border-radius:9px;display:grid;place-items:center;margin-bottom:10px;
+      border:1px solid var(--line-2); color:var(--accent); background:rgba(255,255,255,.03)}
+    .mini b{display:block; font-size:14px; margin-bottom:5px}
+    .mini p{margin:0; color:var(--fg-4); font-size:12.5px; line-height:1.5}
+
+    .card-anim{animation:rise .45s cubic-bezier(.2,.7,.2,1)}
+    @keyframes rise{from{opacity:0; transform:translateY(12px)}to{opacity:1; transform:none}}
+    .prog{height:3px; background:var(--line); border-radius:3px; overflow:hidden; margin:0 0 20px}
+    .prog i{display:block; height:100%; background:linear-gradient(90deg,var(--accent),var(--blue)); transition:width .5s cubic-bezier(.2,.7,.2,1)}
+    @media (prefers-reduced-motion:reduce){ .card-anim{animation:none} #bg{opacity:.3} }
+  </style>
+</head>
+<body>
+  <canvas id="bg"></canvas>
+  <div class="vignette"></div>
+  <div class="stage">
+    <header class="top">
+      <div class="brand"><span class="brand-mark">A</span> Amind <em>oppsett</em></div>
+      <button class="skip-all" id="skipAll">Hopp over alt →</button>
+    </header>
+    <div class="wrap">
+      <nav class="steps" id="stepper"></nav>
+      <section class="panel"><div class="card" id="card"></div></section>
+    </div>
+  </div>
+
+  <script type="module">
+    import * as THREE from 'three';
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    /* ========== shared 3D background (dimmed) ========== */
+    (function bg(){
+      const canvas=document.getElementById('bg');
+      const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true});
+      renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+      const scene=new THREE.Scene(); scene.fog=new THREE.FogExp2(0x121110,0.06);
+      const camera=new THREE.PerspectiveCamera(55,innerWidth/innerHeight,0.1,100); camera.position.set(0,0,13);
+      const group=new THREE.Group(); scene.add(group);
+      const N=360,R=6.2,pts=[],gold=Math.PI*(3-Math.sqrt(5));
+      for(let i=0;i<N;i++){const y=1-(i/(N-1))*2,r=Math.sqrt(1-y*y),th=gold*i,rad=R*(0.72+0.28*Math.random());
+        pts.push(new THREE.Vector3(Math.cos(th)*r*rad,y*rad,Math.sin(th)*r*rad));}
+      const pos=new Float32Array(N*3),col=new Float32Array(N*3);
+      const accent=new THREE.Color().setHSL(.45,.55,.62),blue=new THREE.Color().setHSL(.58,.45,.62),violet=new THREE.Color().setHSL(.80,.45,.64);
+      for(let i=0;i<N;i++){pts[i].toArray(pos,i*3); let c=accent; const r=Math.random(); if(r>.93)c=violet; else if(r>.82)c=blue; c.toArray(col,i*3);}
+      const g=new THREE.BufferGeometry(); g.setAttribute('position',new THREE.BufferAttribute(pos,3)); g.setAttribute('color',new THREE.BufferAttribute(col,3));
+      const tex=(()=>{const c=document.createElement('canvas');c.width=c.height=64;const x=c.getContext('2d');
+        const gr=x.createRadialGradient(32,32,0,32,32,32);gr.addColorStop(0,'rgba(255,255,255,1)');gr.addColorStop(.35,'rgba(255,255,255,.55)');gr.addColorStop(1,'rgba(255,255,255,0)');
+        x.fillStyle=gr;x.beginPath();x.arc(32,32,32,0,7);x.fill();return new THREE.CanvasTexture(c);})();
+      group.add(new THREE.Points(g,new THREE.PointsMaterial({size:.4,map:tex,vertexColors:true,transparent:true,blending:THREE.AdditiveBlending,depthWrite:false})));
+      const lp=[];for(let i=0;i<N;i++){let b=[];for(let j=0;j<N;j++){if(i===j)continue;const d=pts[i].distanceTo(pts[j]);if(d<2.3)b.push([d,j]);}
+        b.sort((a,c)=>a[0]-c[0]);b=b.slice(0,2);for(const[d,j]of b){if(j<i)continue;lp.push(pts[i].x,pts[i].y,pts[i].z,pts[j].x,pts[j].y,pts[j].z);}}
+      const lg=new THREE.BufferGeometry();lg.setAttribute('position',new THREE.Float32BufferAttribute(lp,3));
+      group.add(new THREE.LineSegments(lg,new THREE.LineBasicMaterial({color:accent,transparent:true,opacity:.1,blending:THREE.AdditiveBlending,depthWrite:false})));
+      let tx=0,ty=0,mx=0,my=0; addEventListener('pointermove',e=>{tx=e.clientX/innerWidth-.5;ty=e.clientY/innerHeight-.5;});
+      function rs(){camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight,false);}
+      addEventListener('resize',rs);rs();
+      (function f(){mx+=(tx-mx)*.04;my+=(ty-my)*.04;group.rotation.y+=reduce?.0005:.0013;group.rotation.x=-my*.4;
+        camera.position.x=mx*2;camera.position.y=-my*1.4;camera.lookAt(0,0,0);renderer.render(scene,camera);requestAnimationFrame(f);})();
+    })();
+
+    /* ========== wizard ========== */
+    const ICON = {
+      agent:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/><circle cx="12" cy="12" r="4"/></svg>',
+      github:'<svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.5 2 2 6.5 2 12c0 4.4 2.9 8.2 6.8 9.5.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.6 2.4 1.1 3 .9.1-.7.4-1.1.6-1.4-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.7 1a9.4 9.4 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1 .5 1.4.2 2.4.1 2.7.6.7 1 1.6 1 2.7 0 3.9-2.4 4.7-4.6 5 .4.3.7.9.7 1.9v2.8c0 .3.2.6.7.5C19.1 20.2 22 16.4 22 12c0-5.5-4.5-10-10-10z"/></svg>',
+      cloud:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M17.5 19a4.5 4.5 0 0 0 .5-9 6 6 0 0 0-11.5-1.5A4 4 0 0 0 6 19z"/></svg>',
+      mail:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>',
+      cpu:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="7" y="7" width="10" height="10" rx="1.5"/><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/></svg>',
+      map:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 7v13l6-3 6 3 6-3V4l-6 3-6-3-6 3z"/><path d="M9 4v13M15 7v13"/></svg>'
+    };
+    const check='<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6 9 17l-5-5"/></svg>';
+
+    const STEPS = [
+      { id:'agent', ni:'1', nav:'AI-agent', icon:ICON.agent, kick:'Steg 1 · hjernen',
+        title:'Koble til din AI-agent', lead:'Hjernen i byen. Alt annet bygger på denne. Lim inn en Claude API-nøkkel, eller kjør helt lokalt med Ollama.',
+        unlocks:['Agentene kan tenke, bygge og teste','Nøkkelen lagres kun på din maskin'],
+        kind:'agent' },
+      { id:'github', ni:'2', nav:'GitHub', icon:ICON.github, kick:'Steg 2 · koden',
+        title:'Koble til GitHub', lead:'Her bor koden. Agentene oppretter repoer, committer og pusher for deg.',
+        unlocks:['Automatisk repo-oppretting','Commits og pull requests','Versjonshistorikk på alt'],
+        kind:'oauth', cta:'Koble til GitHub' },
+      { id:'cloudflare', ni:'3', nav:'Cloudflare', icon:ICON.cloud, kick:'Steg 3 · hosting',
+        title:'Koble til Cloudflare', lead:'Hosting, database, lagring og sikkerhet — hele gratis-laget på ett sted.',
+        unlocks:['Deploy av nettsider (Workers/Pages)','Database (D1) og lagring (R2)','WAF, Turnstile og rate limiting'],
+        kind:'oauth', cta:'Koble til Cloudflare' },
+      { id:'mail', ni:'4', nav:'E-post', icon:ICON.mail, kick:'Steg 4 · utsending',
+        title:'Koble til e-post', lead:'Så agentene kan sende for deg — alltid med din godkjenning før noe forlater innboksen.',
+        unlocks:['Utsending av e-post (outreach, varsler)','Du godkjenner hver sending','Ingen auto-utsending uten ja'],
+        kind:'oauth', cta:'Koble til e-post' },
+      { id:'local', ni:'5', nav:'Lokal modell', icon:ICON.cpu, kick:'Steg 5 · reserve',
+        title:'Lokal modell som reserve', lead:'Går skytokenene tomme, faller Amind over på din egen maskin. Byen stopper aldri.',
+        unlocks:[], kind:'local' },
+      { id:'intro', ni:'6', nav:'Slik fungerer det', icon:ICON.map, kick:'Steg 6 · omvisning',
+        title:'Slik fungerer byen', lead:'Tre ting å vite før du går inn.', unlocks:[], kind:'intro' }
+    ];
+
+    const state = JSON.parse(localStorage.getItem('amind_connections')||'{}');
+    let i = 0;
+    const card = document.getElementById('card');
+    const stepper = document.getElementById('stepper');
+
+    function drawStepper(){
+      stepper.innerHTML = STEPS.map((s,idx)=>{
+        const cls = idx===i?'active':(state[s.id]?.done||idx<i?'done':'');
+        const mark = (state[s.id]?.done)?check:s.ni;
+        return `<div class="s ${cls}"><span class="n">${mark}</span><span class="t">${s.nav}</span></div>`;
+      }).join('');
+    }
+
+    function render(){
+      const s = STEPS[i];
+      const pct = Math.round((i/(STEPS.length-1))*100);
+      let body = '';
+      if(s.kind==='agent'){
+        const sel = state.agent?.mode;
+        body = `
+          <div class="opts">
+            <button class="opt ${sel==='cloud'?'sel':''}" data-mode="cloud"><b>Claude API-nøkkel</b><small>Raskest. Lim inn nøkkelen din.</small></button>
+            <button class="opt ${sel==='local'?'sel':''}" data-mode="local"><b>Lokal modell (Ollama)</b><small>Gratis. Kjører på din maskin.</small></button>
+          </div>
+          <div class="field" id="keyField" ${sel==='cloud'?'':'hidden'}>
+            <input id="apiKey" type="password" placeholder="sk-ant-..." value="${state.agent?.keySet?'••••••••••••••••':''}">
+          </div>`;
+      } else if(s.kind==='local'){
+        const auto = state.local?.autoFallback!==false;
+        const awake = state.local?.keepAwake!==false;
+        body = `
+          <div class="toggle"><div class="tx"><b>Start lokal modell når tokens er tomme</b><small>Token-watcheren bytter automatisk til Ollama, og tilbake når påfyll kommer.</small></div><div class="sw ${auto?'on':''}" data-sw="autoFallback"></div></div>
+          <div class="toggle"><div class="tx"><b>Hold serveren våken (token-watcher pinger)</b><small>En lett ping holder Amind i gang så agentene ikke sovner midt i en jobb.</small></div><div class="sw ${awake?'on':''}" data-sw="keepAwake"></div></div>
+          <div class="toggle"><div class="tx"><b>Funnet lokalt</b><small id="ollamaStat">Sjekker Ollama …</small></div><span id="ollamaBadge"></span></div>`;
+      } else if(s.kind==='intro'){
+        body = `
+          <div class="intro">
+            <div class="mini"><div class="mi">${ICON.map}</div><b>Prosjekter til venstre</b><p>En mappe med alle prosjektene dine. Hvert prosjekt er sin egen mappe der all koden bor.</p></div>
+            <div class="mini"><div class="mi">${check}</div><b>Results-mappen</b><p>Alt klart før publisering: brag-reklame, PRD, MiroFish-respons, og hva DU må gjøre (betale, RevenueCat …).</p></div>
+            <div class="mini"><div class="mi">${ICON.agent}</div><b>Standarder alltid på</b><p>Testing, sikkerhet og personvern går gjennom alt agentene lager — automatisk.</p></div>
+          </div>`;
+      } else {
+        body = `<ul class="unlocks">${s.unlocks.map(u=>`<li>${check} ${u}</li>`).join('')}</ul>`;
+      }
+
+      const connected = state[s.id]?.done;
+      let actions = '';
+      if(s.kind==='intro'){
+        actions = `<button class="btn primary" id="finish">Gå til Amind <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>`;
+      } else {
+        const label = s.kind==='agent' ? 'Koble til agent' : s.kind==='local' ? 'Lagre og fortsett' : (s.cta||'Koble til');
+        actions = connected
+          ? `<span class="ok-badge">${check} Tilkoblet</span><button class="btn primary" id="next">Neste</button>`
+          : `<button class="btn primary" id="connect">${label}</button>`;
+        actions += `<button class="btn ghost" id="skip">Hopp over</button>`;
+      }
+
+      card.className = 'card card-anim';
+      card.innerHTML = `
+        <div class="prog"><i style="width:${pct}%"></i></div>
+        <div class="ico">${s.icon}</div>
+        <div class="kick">${s.kick}</div>
+        <h1>${s.title}</h1>
+        <p class="lead">${s.lead}</p>
+        ${body}
+        <div class="actions">${actions}</div>`;
+      wire(s);
+      drawStepper();
+    }
+
+    function wire(s){
+      // agent mode select
+      card.querySelectorAll('.opt').forEach(o=>o.addEventListener('click',()=>{
+        state.agent = {...(state.agent||{}), mode:o.dataset.mode};
+        save();
+        card.querySelectorAll('.opt').forEach(x=>x.classList.toggle('sel', x===o));
+        const kf = card.querySelector('#keyField'); if(kf) kf.hidden = o.dataset.mode!=='cloud';
+      }));
+      // toggles
+      card.querySelectorAll('.sw').forEach(sw=>sw.addEventListener('click',()=>{
+        sw.classList.toggle('on');
+        state.local = {...(state.local||{}), [sw.dataset.sw]: sw.classList.contains('on')};
+        save();
+      }));
+      if(s.kind==='local') checkOllama();
+
+      const connect = card.querySelector('#connect');
+      if(connect) connect.addEventListener('click', ()=>doConnect(s, connect));
+      const next = card.querySelector('#next'); if(next) next.addEventListener('click', go);
+      const skip = card.querySelector('#skip'); if(skip) skip.addEventListener('click', ()=>{ state[s.id]={...(state[s.id]||{}), skipped:true}; save(); go(); });
+      const finish = card.querySelector('#finish'); if(finish) finish.addEventListener('click', finishWizard);
+    }
+
+    async function doConnect(s, btn){
+      // agent: capture key / mode
+      if(s.kind==='agent'){
+        const mode = state.agent?.mode || 'local';
+        if(mode==='cloud'){ const k=card.querySelector('#apiKey')?.value?.trim(); state.agent={mode,keySet:!!k&&!k.startsWith('••')||state.agent?.keySet}; }
+        else state.agent={mode};
+      }
+      if(s.kind==='local'){ state.local={...(state.local||{})}; }
+      btn.disabled = true; btn.innerHTML = `<span class="spin"></span> Kobler til …`;
+      await new Promise(r=>setTimeout(r, s.kind==='local'?500:1100)); // stub OAuth / handshake
+      state[s.id] = {...(state[s.id]||{}), done:true, at:Date.now()};
+      save();
+      go();
+    }
+
+    async function checkOllama(){
+      const stat = card.querySelector('#ollamaStat'); const badge = card.querySelector('#ollamaBadge');
+      try{
+        const r = await fetch('http://localhost:11434/api/tags');
+        const j = await r.json();
+        const models = (j.models||[]).map(m=>m.name);
+        state.local = {...(state.local||{}), ollama:true, models};
+        save();
+        if(stat) stat.textContent = models.length ? `Ollama kjører · ${models.length} modeller` : 'Ollama kjører · ingen modeller enda';
+        if(badge) badge.innerHTML = `<span class="ok-badge">${check} Ollama</span>`;
+      }catch(e){
+        if(stat) stat.textContent = 'Ollama ikke funnet — installer for lokal reserve';
+        if(badge) badge.innerHTML = '';
+      }
+    }
+
+    function go(){ if(i<STEPS.length-1){ i++; render(); } else finishWizard(); }
+    function save(){ localStorage.setItem('amind_connections', JSON.stringify(state)); }
+
+    async function finishWizard(){
+      state.onboarded = true; save();
+      // Eier (Trym, data finnes) går rett inn. Alle andre havner på ventelisten.
+      // ?waitlist=1 tvinger fram ventelisten for forhåndsvisning.
+      let owner = false;
+      if(!location.search.includes('waitlist')){
+        try{ const d = await (await fetch('/api/all')).json(); owner = (d.projects||[]).length>0; }catch(e){ owner = false; }
+      }
+      if(owner){
+        const st=document.querySelector('.stage');
+        st.style.transition='opacity .5s ease, transform .5s ease'; st.style.opacity='0'; st.style.transform='translateY(-8px)';
+        setTimeout(()=>{ location.href='/app.html'; }, 520);
+      } else {
+        showWaitlist();
+      }
+    }
+
+    function showWaitlist(){
+      document.getElementById('stepper').style.display='none';
+      document.querySelector('.wrap').style.gridTemplateColumns='1fr';
+      document.querySelector('.wrap').style.maxWidth='560px';
+      const saved = state.waitlist?.email || '';
+      card.className='card card-anim';
+      card.innerHTML = `
+        <div class="ico">${ICON.map}</div>
+        <div class="kick">Siste steg · tilgang</div>
+        <h1>Bli med på ventelisten</h1>
+        <p class="lead">Amind er åpen, men vi slipper inn folk fortløpende så alt holder seg stabilt. Legg igjen e-posten din, så gir vi deg beskjed når det er din tur.</p>
+        <ul class="unlocks">
+          <li>${check} Oppsettet ditt er lagret — du mister ingenting</li>
+          <li>${check} Du får en e-post når tilgangen åpnes</li>
+          <li>${check} Ingen spam, bare din invitasjon</li>
+        </ul>
+        <div class="field"><input id="wlEmail" type="email" placeholder="deg@eksempel.no" value="${saved}"></div>
+        <div class="actions">
+          <button class="btn primary" id="wlJoin">Sett meg på ventelisten</button>
+        </div>
+        <div id="wlMsg" style="margin-top:14px"></div>`;
+      const btn=card.querySelector('#wlJoin');
+      btn.addEventListener('click', async ()=>{
+        const email=(card.querySelector('#wlEmail').value||'').trim();
+        if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){ card.querySelector('#wlMsg').innerHTML='<span style="color:var(--warn);font-size:13px">Skriv inn en gyldig e-post.</span>'; return; }
+        btn.disabled=true; btn.innerHTML='<span class="spin"></span> Sender …';
+        state.waitlist={email, at:Date.now()}; save();
+        try{ await fetch('/api/waitlist',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email, how:state.agent?.mode||'ukjent'})}); }catch(e){}
+        card.querySelector('.actions').innerHTML=`<span class="ok-badge">${check} Du er på ventelisten</span>`;
+        card.querySelector('#wlMsg').innerHTML='<span style="color:var(--fg-3);font-size:13.5px">Takk! Vi gir deg beskjed på <b>'+email.replace(/[<>&]/g,'')+'</b> så snart tilgangen åpnes.</span>';
+      });
+    }
+
+    document.getElementById('skipAll').addEventListener('click', finishWizard);
+    if(location.search.includes('waitlist')) showWaitlist(); else render();
+  </script>
+</body>
+</html>

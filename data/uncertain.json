@@ -1,0 +1,94 @@
+[
+  {
+    "id": "bla",
+    "name": "BLA — Blind LLM Agents (vern mot AI-reversering)",
+    "type": "finn-lenke",
+    "found": "Funnet. BLA = Blind LLM Agents: herder binær/Electron/JS/Python/WASM så AI-reverseringsagenter (som REA) bruker opp tokens og hallusinerer, mens appen kjører likt. «Poison → Exhaust → Hallucinate», via npx bla-agents. Nå en standard i Amind (se Standarder).",
+    "need": "Ingenting. ⚠️ Tallene er selvrapporterte og det finnes mange like forks — behandle som ekstra lag, ikke garanti.",
+    "candidates": [
+      "https://github.com/SairajMN/bla"
+    ]
+  },
+  {
+    "id": "buzzy-mcp",
+    "name": "Buzzy MCP",
+    "type": "finn-lenke",
+    "found": "Trym er usikker — venter på lenke eller en beskrivelse av hva den skal gjøre.",
+    "need": "Lenke eller beskrivelse fra Trym.",
+    "candidates": [
+      "https://glama.ai/mcp/servers/0xtsotsi/buzz-mcp"
+    ]
+  },
+  {
+    "id": "openmousebot",
+    "name": "OpenMousebot",
+    "type": "finn-lenke",
+    "found": "Trym sender lenke selv.",
+    "need": "Venter på lenke fra Trym.",
+    "candidates": [
+      "https://github.com/milan-sony/open-mousebot"
+    ]
+  },
+  {
+    "id": "hairline",
+    "name": "Hairline-animasjoner",
+    "type": "finn-lenke",
+    "found": "Trolig emilkowalski/css-effects-snippets (MIT) — samme Emil Kowalski som design-skillet. Det finnes også et eget Claude-skill «hairline» (lucasmarkes), men den siden var sperret. Amind bruker allerede hårstreker og kantlys fra Bklit.",
+    "need": "Bekreft hvilken du mente.",
+    "candidates": [
+      "https://github.com/emilkowalski/css-effects-snippets",
+      "https://bklit.com"
+    ]
+  },
+  {
+    "id": "n8n-node",
+    "name": "n8n-node (Claude Code i n8n)",
+    "type": "finn-lenke",
+    "found": "Funnet. n8n-nodes-claude-code (johnlindquist): community-node som kjører Claude Code CLI inne i n8n-arbeidsflyter — bruker abonnementet ditt, ingen API-nøkkel. Installeres i n8n under Settings → Community Nodes. Claude CLI må finnes i containeren.",
+    "need": "Ingenting — bare installer i n8n når du vil koble agentene på arbeidsflyter.",
+    "candidates": [
+      "https://github.com/johnlindquist/n8n-nodes-claudecode",
+      "https://www.npmjs.com/package/n8n-nodes-claude-code"
+    ]
+  },
+  {
+    "id": "open-higgsfield",
+    "name": "Open Higgsfield → gratis alternativ til Higgsfield",
+    "type": "usikker",
+    "found": "Open-Higgsfield-AI er gratis programvare, men selve genereringen går via Muapi.ai med betalt nøkkel. Det sparer deg altså ikke penger — det bytter bare hvem du betaler.",
+    "need": "Ingenting fra deg. Mitt råd under.",
+    "advice": [
+      "Ekte gratis = åpne modeller kjørt selv (ComfyUI med Wan / LTX-Video for video, Flux / SDXL for bilder). Din PC har ikke NVIDIA-GPU, så det blir tregt lokalt.",
+      "Billigst i praksis: leie GPU per time (RunPod / Vast.ai, ca. $0,30–0,70/t) og kjøre ComfyUI bare når du lager reklame. Ingen abonnement.",
+      "Gratis kvoter: Google AI Studio og Hugging Face Spaces har gratis bilde/video-demoer med kø.",
+      "Behold Higgsfield bare til det som må være best (hovedvideoen), og ta resten gratis."
+    ],
+    "candidates": [
+      "https://github.com/comfyanonymous/ComfyUI",
+      "https://github.com/Anil-matcha/Open-Higgsfield-AI"
+    ]
+  },
+  {
+    "id": "chatterbox-vs-elevenlabs",
+    "name": "Chatterbox i stedet for ElevenLabs",
+    "type": "usikker",
+    "found": "Norsk er støttet (språkkode «no»). Gratis og MIT, men tregt på CPU.",
+    "need": "Test én setning med norsk stemme før du sier opp ElevenLabs.",
+    "advice": [
+      "Kjør på leid GPU eller via DeepInfra/fal (billig per tegn) hvis lokalt er for tregt."
+    ],
+    "candidates": [
+      "https://github.com/resemble-ai/chatterbox"
+    ]
+  },
+  {
+    "id": "outlook",
+    "name": "Outlook-kontoen (trymrich)",
+    "type": "oppsett",
+    "found": "Agentene sender e-post via Microsoft Graph. Vanlig SMTP-passord fungerer ikke lenger mot Outlook.com.",
+    "need": "Du må registrere en app i Azure (5 min, gratis) — se README, «E-post fra Outlook». Skriv også full adresse i .env.",
+    "candidates": [
+      "https://entra.microsoft.com"
+    ]
+  }
+]

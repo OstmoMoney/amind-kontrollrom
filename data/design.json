@@ -1,0 +1,11 @@
+[
+  { "name": "Anime.js", "link": "https://animejs.com", "took": "Varm brunsvart base (#252423 …) og fargetone-mekanismen --hue + --c1..--c8 — hvert prosjekt får sin egen farge uten if-setninger.", "used": true },
+  { "name": "Motion", "link": "https://motion.dev", "took": "Mono-kickers i uppercase, skravering for låst innhold, statuspiller med 10 % fargefyll.", "used": true },
+  { "name": "Casberry Particles", "link": "https://particles.casberry.in", "took": "Partikkelfeltet på forsiden (695 punkter, ikke 20 000).", "used": true },
+  { "name": "Manus", "link": "https://manus.im", "took": "Roen: ett fremhevet element per skjerm, ellers hårstreker.", "used": true },
+  { "name": "daisyUI", "link": "https://daisyui.com", "took": "Ekte .btn/.card/.pill-klasser i stedet for tjue Tailwind-klasser per linje.", "used": true },
+  { "name": "coss ui (Origin UI)", "link": "https://coss.com/ui", "took": "Blueprint-rutenett og regelen «kanten gjør jobben, ikke skyggen».", "used": true },
+  { "name": "KokonutUI", "link": "https://kokonutui.com", "took": "Hårstreker som forgrunnsfarge med alfa, aldri en egen grå.", "used": true },
+  { "name": "Bklit UI", "link": "https://bklit.com", "took": "Kantlyset som følger markøren rundt kortet.", "used": true },
+  { "name": "Retro 3D (Amind 2.0)", "link": "", "took": "Ny for 2.0: Verden-visningen tegnes i lav oppløsning (pikselert), flate farger og PS1-aktig stil. Resten av appen beholder roen fra Amind.", "used": true }
+]

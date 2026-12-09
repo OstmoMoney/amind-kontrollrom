@@ -1,0 +1,13 @@
+— Del-tekst for Amind-lanseringsvideoen (2 × 20s, settes sammen til 40s) —
+
+NORSK (hoved):
+Amind — ditt eget kontrollrom for AI-agenter.
+Koble på agenten din, GitHub, Cloudflare og e-post, så bygger, tester og klargjør en hel by av agenter prosjektene dine for lansering. Alt kjører lokalt. Du eier alt. Går du tom for tokens, faller den over på din egen modell.
+
+KORT (til caption):
+Orkestrer din egen agent-by. Lokalt. Gratis. Du eier alt. 🟢
+
+ENGLISH:
+Amind — your own control room for AI agents. Connect your agent, GitHub, Cloudflare and email, and a whole city of agents builds, tests and ships your projects. Runs locally. You own everything.
+
+HASHTAGS (valgfritt): #AIagents #buildinpublic #localfirst #indiehackers

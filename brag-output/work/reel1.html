@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="no">
+<head>
+<meta charset="utf-8">
+<title>Amind reel 1</title>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&family=Silkscreen&display=swap" rel="stylesheet">
+<script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js" } }</script>
+<style>
+  :root{ --accent:oklch(.84 .145 171); --blue:oklch(.74 .12 245); --violet:oklch(.72 .17 300);
+    --fg-1:#f6f4f2; --fg-3:#b4b1af; --fg-4:#93908d; --line:rgba(246,244,242,.1); --line-2:rgba(246,244,242,.16);
+    --mono:"Geist Mono",monospace; --sans:"Geist",sans-serif; --pixel:"Silkscreen",monospace; }
+  *{box-sizing:border-box;margin:0}
+  html,body{width:1920px;height:1080px;overflow:hidden;background:radial-gradient(1400px 900px at 68% -8%,#1c1a18 0%,#121110 56%);color:var(--fg-1);font-family:var(--sans)}
+  #net{position:absolute;inset:0}
+  .grid{position:absolute;inset:0;pointer-events:none;
+    background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
+    background-size:64px 64px;-webkit-mask:radial-gradient(120% 90% at 50% 12%,#000,transparent 70%);mask:radial-gradient(120% 90% at 50% 12%,#000,transparent 70%);opacity:.3}
+  .vig{position:absolute;inset:0;pointer-events:none;background:radial-gradient(130% 110% at 50% 42%,transparent 54%,rgba(0,0,0,.6))}
+  .layer{position:absolute;inset:0}
+
+  /* intro */
+  #intro{display:grid;place-content:center;text-align:center;gap:22px}
+  #intro .mark{font-family:var(--pixel);font-size:150px;letter-spacing:.02em;color:var(--fg-1);
+    text-shadow:0 0 70px color-mix(in oklch,var(--accent) 55%,transparent)}
+  #intro .mark b{color:var(--accent)}
+  #intro .kick{font:500 24px var(--mono);text-transform:uppercase;letter-spacing:.42em;color:var(--fg-4)}
+
+  /* brand top-left */
+  .brand{position:absolute;left:74px;top:60px;display:flex;align-items:center;gap:16px;font-weight:600;font-size:30px}
+  .brand .bm{width:52px;height:52px;display:grid;place-items:center;border:1px solid var(--line-2);border-radius:12px;
+    font-family:var(--pixel);font-size:26px;color:var(--accent);box-shadow:0 0 30px -8px color-mix(in oklch,var(--accent) 60%,transparent)}
+  .brand em{font-style:normal;color:var(--fg-4);font-family:var(--mono);font-size:19px}
+
+  /* main composition */
+  .copy{position:absolute;left:120px;top:360px;width:860px}
+  .copy .k{font:500 20px var(--mono);text-transform:uppercase;letter-spacing:.28em;color:var(--fg-4);margin-bottom:26px}
+  .copy h1{font-size:92px;line-height:1.0;letter-spacing:-.03em;font-weight:700}
+  .copy h1 .g{background:linear-gradient(118deg,var(--fg-1),var(--accent) 56%,var(--blue));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+  .ticks{margin-top:40px;display:flex;flex-direction:column;gap:18px}
+  .tick{display:flex;align-items:center;gap:16px;font-size:26px;color:var(--fg-3)}
+  .tick svg{color:var(--accent);flex:none}
+
+  /* glass card */
+  .card{position:absolute;right:130px;top:300px;width:470px;border-radius:26px;padding:40px 38px;
+    background:linear-gradient(180deg,rgba(40,38,36,.58),rgba(26,25,24,.46));border:1px solid var(--line-2);
+    backdrop-filter:blur(20px);box-shadow:0 50px 120px -40px rgba(0,0,0,.85),inset 0 1px 0 rgba(255,255,255,.08)}
+  .card .ch{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+  .card .ch i{width:10px;height:10px;border-radius:50%;background:var(--accent);box-shadow:0 0 12px var(--accent)}
+  .card .ch span{font:500 17px var(--mono);text-transform:uppercase;letter-spacing:.16em;color:var(--fg-3)}
+  .card h2{font-size:34px;font-weight:600;letter-spacing:-.01em;margin-bottom:28px}
+  .card .ob{display:flex;align-items:center;justify-content:center;gap:12px;padding:17px;border-radius:14px;border:1px solid var(--line-2);background:rgba(255,255,255,.03);font-size:20px;font-weight:500;margin-bottom:14px}
+  .card .enter{display:flex;align-items:center;justify-content:center;gap:12px;padding:18px;border-radius:14px;color:#09120f;font-size:21px;font-weight:600;
+    background:linear-gradient(180deg,color-mix(in oklch,var(--accent) 92%,white 8%),var(--accent));box-shadow:0 16px 44px -14px color-mix(in oklch,var(--accent) 75%,transparent)}
+
+  /* connect chips bottom */
+  .chips{position:absolute;left:0;right:0;bottom:90px;display:flex;justify-content:center;gap:22px}
+  .chip{display:flex;align-items:center;gap:13px;font:500 23px var(--mono);color:var(--fg-4);
+    border:1px solid var(--line);border-radius:30px;padding:14px 26px;background:rgba(255,255,255,.02)}
+  .chip i{width:11px;height:11px;border-radius:50%;background:var(--fg-4)}
+  .chip.lit{color:var(--fg-1);border-color:color-mix(in oklch,var(--accent) 40%,transparent)}
+  .chip.lit i{background:var(--accent);box-shadow:0 0 14px var(--accent)}
+  .chips .lbl{position:absolute;top:-46px;left:0;right:0;text-align:center;font:500 17px var(--mono);text-transform:uppercase;letter-spacing:.2em;color:var(--fg-4)}
+</style>
+</head>
+<body>
+<canvas id="net"></canvas>
+<div class="grid"></div>
+
+<div class="layer" id="intro">
+  <div class="mark">A<b>M</b>IND</div>
+  <div class="kick">Kontrollrommet for AI-agenter</div>
+</div>
+
+<div class="layer" id="main">
+  <div class="brand" id="brand"><span class="bm">A</span> Amind <em>lokal</em></div>
+  <div class="copy" id="copy">
+    <div class="k" id="ck">Din egen agent-by</div>
+    <h1 id="h1">Orkestrer din egen <span class="g">agent-by</span>.</h1>
+    <div class="ticks">
+      <div class="tick" id="t0"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6 9 17l-5-5"/></svg> Alt kjører lokalt — du eier alt</div>
+      <div class="tick" id="t1"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6 9 17l-5-5"/></svg> Testing, sikkerhet og personvern alltid på</div>
+      <div class="tick" id="t2"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6 9 17l-5-5"/></svg> Tom for tokens? Faller over på din lokale modell</div>
+    </div>
+  </div>
+  <div class="card" id="card">
+    <div class="ch"><i></i><span>Logg inn</span></div>
+    <h2>Velkommen til byen</h2>
+    <div class="ob">Fortsett med Google</div>
+    <div class="ob">Fortsett med GitHub</div>
+    <div class="enter" id="enter">Gå inn og se deg rundt →</div>
+  </div>
+  <div class="chips" id="chips">
+    <div class="lbl" id="chipsLbl">Kobler på</div>
+    <div class="chip" data-c><i></i> AI-agent</div>
+    <div class="chip" data-c><i></i> GitHub</div>
+    <div class="chip" data-c><i></i> Cloudflare</div>
+    <div class="chip" data-c><i></i> E-post</div>
+    <div class="chip" data-c><i></i> Lokal modell</div>
+  </div>
+</div>
+<div class="vig"></div>
+
+<script type="module">
+import * as THREE from 'three';
+const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+const ease=x=>x*x*(3-2*x);
+const S=(t,a,b)=>ease(clamp((t-a)/(b-a),0,1));          // ramp up
+const SD=(t,a,b)=>1-S(t,a,b);                            // ramp down
+
+// ---- 3D network ----
+const canvas=document.getElementById('net');
+const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true});
+renderer.setPixelRatio(1); renderer.setSize(1920,1080,false);
+const scene=new THREE.Scene(); scene.fog=new THREE.FogExp2(0x121110,0.05);
+const camera=new THREE.PerspectiveCamera(55,1920/1080,0.1,100); camera.position.set(0,0,13);
+const group=new THREE.Group(); scene.add(group);
+const N=560,R=6.6,pts=[],gold=Math.PI*(3-Math.sqrt(5));
+for(let i=0;i<N;i++){const y=1-(i/(N-1))*2,r=Math.sqrt(1-y*y),th=gold*i,rad=R*(.72+.28*((Math.sin(i*12.9)+1)/2));
+  pts.push(new THREE.Vector3(Math.cos(th)*r*rad,y*rad,Math.sin(th)*r*rad));}
+const pos=new Float32Array(N*3),col=new Float32Array(N*3);
+const accent=new THREE.Color().setHSL(.45,.55,.62),blue=new THREE.Color().setHSL(.58,.45,.62),violet=new THREE.Color().setHSL(.80,.45,.64);
+for(let i=0;i<N;i++){pts[i].toArray(pos,i*3);let c=accent;const r=(Math.sin(i*7.3)+1)/2;if(r>.93)c=violet;else if(r>.82)c=blue;c.toArray(col,i*3);}
+const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(pos,3));g.setAttribute('color',new THREE.BufferAttribute(col,3));
+const tex=(()=>{const c=document.createElement('canvas');c.width=c.height=64;const x=c.getContext('2d');
+  const gr=x.createRadialGradient(32,32,0,32,32,32);gr.addColorStop(0,'rgba(255,255,255,1)');gr.addColorStop(.35,'rgba(255,255,255,.55)');gr.addColorStop(1,'rgba(255,255,255,0)');
+  x.fillStyle=gr;x.beginPath();x.arc(32,32,32,0,7);x.fill();return new THREE.CanvasTexture(c);})();
+const nodeMat=new THREE.PointsMaterial({size:.44,map:tex,vertexColors:true,transparent:true,blending:THREE.AdditiveBlending,depthWrite:false});
+group.add(new THREE.Points(g,nodeMat));
+const lp=[];for(let i=0;i<N;i++){let b=[];for(let j=0;j<N;j++){if(i===j)continue;const d=pts[i].distanceTo(pts[j]);if(d<2.3)b.push([d,j]);}
+  b.sort((a,c)=>a[0]-c[0]);b=b.slice(0,2);for(const[d,j]of b){if(j<i)continue;lp.push(pts[i].x,pts[i].y,pts[i].z,pts[j].x,pts[j].y,pts[j].z);}}
+const lg=new THREE.BufferGeometry();lg.setAttribute('position',new THREE.Float32BufferAttribute(lp,3));
+const lineMat=new THREE.LineBasicMaterial({color:accent,transparent:true,opacity:.14,blending:THREE.AdditiveBlending,depthWrite:false});
+group.add(new THREE.LineSegments(lg,lineMat));
+
+const el=id=>document.getElementById(id);
+const chips=[...document.querySelectorAll('[data-c]')];
+const set=(e,o,ty=0,tx=0,bl=0,sc=1)=>{e.style.opacity=o;e.style.transform=`translate(${tx}px,${ty}px) scale(${sc})`;e.style.filter=bl?`blur(${bl}px)`:'none';};
+
+window.__draw=(t)=>{
+  // network: rotate + fade in, drift camera gently
+  group.rotation.y=t*0.16; group.rotation.x=Math.sin(t*0.2)*0.08;
+  nodeMat.opacity=S(t,0,2); lineMat.opacity=.14*S(t,0,2.4);
+  nodeMat.size=.42+Math.sin(t*1.4)*.03;
+  camera.position.x=Math.sin(t*0.15)*1.2; camera.position.y=Math.cos(t*0.13)*0.8; camera.lookAt(0,0,0);
+  renderer.render(scene,camera);
+
+  // intro
+  const introO=S(t,.3,1.3)*SD(t,2.8,3.5);
+  set(el('intro'),introO,(1-S(t,.3,1.6))*26,0,(1-S(t,.3,1.4))*8,0.96+0.04*S(t,.3,1.8));
+
+  // main appears
+  const mainO=S(t,3.2,4.1);
+  el('main').style.opacity=mainO;
+  set(el('brand'),S(t,3.3,4.1),(1-S(t,3.3,4.2))*-14);
+  set(el('ck'),S(t,3.7,4.6),(1-S(t,3.7,4.8))*16,0,(1-S(t,3.7,4.6))*6);
+  set(el('h1'),S(t,3.9,5.4),(1-S(t,3.9,5.6))*26,0,(1-S(t,3.9,5.4))*8);
+  set(el('card'),S(t,4.6,6.2),0,(1-S(t,4.6,6.4))*70,(1-S(t,4.6,6.2))*6);
+  // card enter button pulse near end
+  const pulse = t>16 ? 1+0.025*Math.sin((t-16)*5):1;
+  el('enter').style.transform=`scale(${pulse})`;
+  el('enter').style.boxShadow=`0 16px ${44+ (t>16?14*(Math.sin((t-16)*5)*.5+.5):0)}px -14px color-mix(in oklch,var(--accent) 80%,transparent)`;
+
+  // chips light up one by one 7..12
+  chips.forEach((c,i)=>{const a=7+i*0.85; set(c,S(t,a,a+.6),(1-S(t,a,a+.7))*18); c.classList.toggle('lit', t>a+0.35);});
+  set(el('chipsLbl'),S(t,6.6,7.4));
+
+  // ticks 12.5..16
+  [el('t0'),el('t1'),el('t2')].forEach((e,i)=>{const a=12.6+i*0.5; set(e,S(t,a,a+.6),(1-S(t,a,a+.7))*12);});
+};
+
+// init: hide layers until draw
+el('main').style.opacity=0; el('intro').style.opacity=0;
+Promise.all([document.fonts.ready]).then(()=>{ window.__draw(0); window.__ready=true; });
+</script>
+</body>
+</html>

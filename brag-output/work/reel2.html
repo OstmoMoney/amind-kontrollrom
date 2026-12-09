@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="no">
+<head>
+<meta charset="utf-8">
+<title>Amind reel 2</title>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&family=Silkscreen&display=swap" rel="stylesheet">
+<style>
+  :root{ --bg:#0f0e0d; --bg-1:#1a1918; --bg-2:#211f1e; --bg-3:#2a2928;
+    --fg-1:#f6f4f2; --fg-2:#d9d6d3; --fg-3:#b4b1af; --fg-4:#93908d; --fg-5:#6d6a67;
+    --line:rgba(246,244,242,.08); --line-2:rgba(246,244,242,.14); --line-3:rgba(246,244,242,.2);
+    --accent:oklch(.84 .145 171); --violet:oklch(.72 .17 300); --blue:oklch(.74 .12 245); --warn:oklch(.84 .15 85); --bad:oklch(.68 .2 25);
+    --glass:linear-gradient(180deg,rgba(38,36,34,.5),rgba(22,21,20,.42));
+    --mono:"Geist Mono",monospace; --sans:"Geist",sans-serif; --pixel:"Silkscreen",monospace; }
+  *{box-sizing:border-box;margin:0}
+  html,body{width:1920px;height:1080px;overflow:hidden;color:var(--fg-1);font-family:var(--sans);
+    background:radial-gradient(1100px 700px at 14% -8%,#1b1a18 0%,transparent 60%),radial-gradient(1100px 700px at 100% 110%,#191715 0%,transparent 55%),var(--bg)}
+  .app{position:absolute;inset:0;display:grid;grid-template-rows:72px 1fr}
+  .bar{display:flex;align-items:center;justify-content:space-between;padding:0 30px;border-bottom:1px solid var(--line);background:rgba(20,19,18,.6)}
+  .brand{display:flex;align-items:center;gap:14px;font-weight:600;font-size:21px}
+  .bm{width:40px;height:40px;display:grid;place-items:center;border:1px solid var(--line-3);border-radius:10px;font-family:var(--pixel);font-size:20px;color:var(--accent);box-shadow:0 0 22px -7px color-mix(in oklch,var(--accent) 60%,transparent)}
+  .brand em{font-style:normal;color:var(--fg-4);font-family:var(--mono);font-size:15px}
+  .barR{display:flex;align-items:center;gap:14px}
+  .meter{display:flex;align-items:center;gap:11px;font:500 15px var(--mono);color:var(--fg-3);border:1px solid var(--line);border-radius:22px;padding:8px 15px}
+  .meter .trk{width:90px;height:6px;border-radius:6px;background:var(--bg-3);overflow:hidden}
+  .meter .trk i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--blue))}
+  .dotm{width:9px;height:9px;border-radius:50%;background:var(--accent);box-shadow:0 0 10px var(--accent)}
+  .who{display:flex;align-items:center;gap:11px;border:1px solid var(--line);border-radius:22px;padding:6px 7px 6px 15px;font-size:17px;color:var(--fg-2)}
+  .who .av{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:color-mix(in oklch,var(--accent) 22%,var(--bg-2));color:var(--accent);font:600 15px var(--sans)}
+  .cols{display:grid;grid-template-columns:430px 1fr 470px}
+  .pane{padding:26px 22px;overflow:hidden}
+  .pane.left{border-right:1px solid var(--line)}
+  .pane.right{border-left:1px solid var(--line)}
+  .sh{font:500 14px var(--mono);text-transform:uppercase;letter-spacing:.16em;color:var(--fg-4);margin:2px 4px 16px;display:flex;justify-content:space-between;align-items:center}
+  .pulse{width:9px;height:9px;border-radius:50%;background:var(--accent);box-shadow:0 0 10px var(--accent)}
+  .off{background:var(--fg-5)!important;box-shadow:none!important}
+
+  /* projects */
+  .proj{border:1px solid var(--line);border-radius:14px;background:var(--glass);margin-bottom:10px;overflow:hidden}
+  .proj.sel{border-color:color-mix(in oklch,var(--accent) 34%,transparent)}
+  .ph{display:flex;align-items:center;gap:13px;padding:15px 16px}
+  .ph .cd{width:12px;height:12px;border-radius:4px}
+  .ph .nm{font-weight:600;font-size:17px;flex:1}
+  .ph .st{font:500 12px var(--mono);text-transform:uppercase;color:var(--fg-4)}
+  .pp{height:4px;background:var(--bg-3)} .pp i{display:block;height:100%}
+  .pb{padding:6px 12px 14px;display:flex;flex-direction:column;gap:3px}
+  .nd{display:flex;align-items:center;gap:11px;padding:8px 10px;border-radius:8px;color:var(--fg-3);font-size:16px}
+  .nd .ic{color:var(--fg-4);display:grid;place-items:center}
+  .nd.sub{margin-left:20px;font-size:15px;color:var(--fg-4)}
+  .nd .tag{margin-left:auto;font:500 11px var(--mono);padding:2px 8px;border-radius:10px;border:1px solid var(--line)}
+  .nd .tag.auto{color:var(--accent);border-color:color-mix(in oklch,var(--accent) 35%,transparent)}
+  .nd .tag.pay{color:var(--bad);border-color:color-mix(in oklch,var(--bad) 35%,transparent)}
+
+  /* center */
+  .center{padding:30px 40px}
+  .ch1{font:500 15px var(--mono);text-transform:uppercase;letter-spacing:.16em;color:var(--fg-4)}
+  .ch2{font-size:27px;font-weight:600;margin:5px 0 22px}
+  .focus{border:1px solid color-mix(in oklch,var(--accent) 26%,var(--line-2));border-radius:16px;padding:20px 22px;margin-bottom:26px;
+    background:linear-gradient(180deg,color-mix(in oklch,var(--accent) 7%,rgba(30,28,26,.5)),rgba(22,21,20,.42));box-shadow:0 22px 55px -34px color-mix(in oklch,var(--accent) 45%,transparent)}
+  .fh{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+  .fh .cd{width:11px;height:11px;border-radius:4px}
+  .fh .fp{font-weight:600;font-size:18px} .fh .fr{margin-left:auto;font:500 13px var(--mono);color:var(--fg-4);text-transform:uppercase}
+  .frec{display:flex;align-items:center;gap:14px;padding:15px;border-radius:12px;background:rgba(0,0,0,.24);border:1px solid var(--line);margin-bottom:9px}
+  .frec.primary{border-color:color-mix(in oklch,var(--accent) 30%,transparent);background:color-mix(in oklch,var(--accent) 8%,rgba(0,0,0,.24))}
+  .frec .ri{width:36px;height:36px;border-radius:9px;display:grid;place-items:center;font-size:19px;background:color-mix(in oklch,var(--accent) 16%,transparent);color:var(--accent)}
+  .frec b{display:block;font-size:17px} .frec small{color:var(--fg-4);font-size:14px}
+  .frec .wt{margin-left:auto;font:500 12px var(--mono);text-transform:uppercase;color:var(--accent);border:1px solid color-mix(in oklch,var(--accent) 35%,transparent);border-radius:12px;padding:4px 11px}
+  .ags{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+  .ag{border:1px solid var(--line);border-radius:14px;padding:17px;background:var(--glass)}
+  .ag.work{border-color:color-mix(in oklch,var(--accent) 40%,transparent);box-shadow:inset 0 0 36px -16px var(--accent)}
+  .ag .t{display:flex;align-items:center;gap:11px;margin-bottom:11px}
+  .ag .av{width:34px;height:34px;border-radius:9px;display:grid;place-items:center;font:600 15px var(--sans)}
+  .ag .nm{font-weight:600;font-size:16px} .ag .rl{font-size:14px;color:var(--fg-4)}
+  .ag .stt{display:flex;align-items:center;gap:9px;font:500 13px var(--mono);text-transform:uppercase;color:var(--fg-4);margin-bottom:7px}
+  .ag .doing{font-size:15px;color:var(--fg-3);min-height:40px}
+  .ag .md{margin-top:10px;font:500 12px var(--mono);color:var(--fg-5)}
+
+  /* right feed */
+  .ev{display:flex;gap:13px;padding:11px 10px;border-radius:9px}
+  .ev .eb{width:9px;height:9px;border-radius:50%;margin-top:6px;flex:none}
+  .ev .et{font-size:16px;color:var(--fg-2);line-height:1.35}
+  .ev .em{font:500 12px var(--mono);color:var(--fg-5);margin-top:3px}
+  .seclist{display:flex;flex-direction:column;gap:7px;margin-top:6px}
+  .si{display:flex;align-items:center;gap:12px;padding:11px 13px;border:1px solid var(--line);border-radius:11px;background:var(--glass)}
+  .si .ic{width:28px;height:28px;border-radius:8px;display:grid;place-items:center;font-size:15px}
+  .si .n{font-size:16px;color:var(--fg-2)} .si .p{margin-left:auto}
+
+  /* overlays */
+  .title{position:absolute;inset:0;display:grid;place-content:center;text-align:center;gap:20px;background:rgba(15,14,13,.55);backdrop-filter:blur(3px)}
+  .title .k{font:500 20px var(--mono);text-transform:uppercase;letter-spacing:.4em;color:var(--fg-4)}
+  .title .m{font-size:92px;font-weight:700;letter-spacing:-.03em}
+  .title .m b{color:var(--accent);font-weight:700}
+  .outro{position:absolute;inset:0;display:grid;place-content:center;text-align:center;gap:26px;background:radial-gradient(700px 500px at 50% 50%,rgba(15,14,13,.4),rgba(15,14,13,.78))}
+  .outro .m{font-size:78px;font-weight:700;letter-spacing:-.03em}
+  .outro .m b{background:linear-gradient(118deg,var(--fg-1),var(--accent) 60%,var(--blue));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+  .outro .cta{display:inline-flex;align-items:center;gap:12px;padding:18px 34px;border-radius:14px;color:#09120f;font-size:24px;font-weight:600;
+    background:linear-gradient(180deg,color-mix(in oklch,var(--accent) 92%,white 8%),var(--accent));box-shadow:0 16px 44px -14px color-mix(in oklch,var(--accent) 75%,transparent);margin:0 auto}
+  .vig{position:absolute;inset:0;pointer-events:none;background:radial-gradient(130% 110% at 50% 42%,transparent 60%,rgba(0,0,0,.4))}
+</style>
+</head>
+<body>
+<div class="app" id="app">
+  <div class="bar" id="bar">
+    <div class="brand"><span class="bm">A</span> Amind <em>· kontrollrommet</em></div>
+    <div class="barR">
+      <div class="meter"><span class="dotm"></span> TOKENS <span class="trk"><i style="width:64%"></i></span></div>
+      <div class="meter"><span class="dotm"></span> LOKAL · 3</div>
+      <div class="who">Du <span class="av">D</span></div>
+    </div>
+  </div>
+  <div class="cols">
+    <div class="pane left" id="paneL">
+      <div class="sh">Prosjekter <span style="color:var(--fg-5)">+ Nytt</span></div>
+      <div id="projs"></div>
+    </div>
+    <div class="pane center" id="paneC">
+      <div class="ch1">Byen akkurat nå</div><div class="ch2">Agentene</div>
+      <div class="focus" id="focus">
+        <div class="fh"><span class="cd" style="background:#38bdf8"></span><span class="fp">Neste for Vær-app</span><span class="fr">Klar til publisering: 6/10</span></div>
+        <div class="frec primary"><span class="ri">▸</span><div><b>Sikkerhetsgjennomgang + personvern</b><small>Innhold ikke gjennomgått enda · pågår</small></div><span class="wt">Agenten</span></div>
+        <div class="frec" id="mfrec"><span class="ri">🐟</span><div><b>Kjør MiroFish-simulering</b><small>Test brukeradopsjon i en simulert verden før lansering · anbefalt</small></div><span class="wt">Agenten</span></div>
+      </div>
+      <div class="ags" id="ags"></div>
+    </div>
+    <div class="pane right" id="paneR">
+      <div class="sh">Hendelsesforløp <span class="pulse"></span></div>
+      <div id="feed"></div>
+      <div class="sh" style="margin-top:22px">Sikkerhet · alltid på</div>
+      <div class="seclist" id="sec"></div>
+    </div>
+  </div>
+</div>
+<div class="title" id="title"><div class="k">Kontrollrommet</div><div class="m">Din egen <b>agent-by</b></div></div>
+<div class="outro" id="outro"><div class="m">Bygget, testet, <b>klar</b>.</div><div class="cta">Gå inn og se deg rundt →</div></div>
+<div class="vig"></div>
+
+<script type="module">
+const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+const ease=x=>x*x*(3-2*x);
+const S=(t,a,b)=>ease(clamp((t-a)/(b-a),0,1));
+const SD=(t,a,b)=>1-S(t,a,b);
+const el=id=>document.getElementById(id);
+const set=(e,o,ty=0,tx=0,sc=1)=>{if(!e)return;e.style.opacity=o;e.style.transform=`translate(${tx}px,${ty}px) scale(${sc})`;};
+
+const PROJS=[
+  {nm:'Vær-app',st:'bygger',col:'#38bdf8',pr:72,kind:'Mobilapp',sel:true},
+  {nm:'Kaffe-finner',st:'planlagt',col:'#f6821f',pr:40,kind:'Nettside'},
+  {nm:'Treningslogg',st:'ny',col:'#a855f7',pr:12,kind:'App'}
+];
+const RES=[['Reklame (brag)','auto'],['PRD','auto'],['MiroFish-respons','auto'],['Dette må DU gjøre','pay']];
+const fol='<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>';
+const fil='<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M14 3v5h5M7 3h8l5 5v11a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/></svg>';
+el('projs').innerHTML=PROJS.map((p,i)=>`
+  <div class="proj ${p.sel?'sel':''}" data-pi="${i}">
+    <div class="ph"><span class="cd" style="background:${p.col}"></span><span class="nm">${p.nm}</span><span class="st">${p.st}</span></div>
+    <div class="pp"><i style="width:${p.pr}%;background:${p.col}"></i></div>
+    ${p.sel?`<div class="pb" id="pbody">
+      <div class="nd"><span class="ic">${fol}</span> kode <span class="tag" style="opacity:.7">${p.kind}</span></div>
+      <div class="nd"><span class="ic">${fol}</span> Results</div>
+      ${RES.map(([n,t])=>`<div class="nd sub"><span class="ic">${fil}</span> ${n} <span class="tag ${t}">${t==='pay'?'du':'auto'}</span></div>`).join('')}
+    </div>`:''}
+  </div>`).join('');
+
+const AGS=[
+  {nm:'Bygger',rl:'Koder mot PRD',col:'#34d399',work:true,doing:'La til innloggingsskjerm og rad-teller',md:'claude-sonnet-5-5'},
+  {nm:'Tester',rl:'Kvalitet',col:'#f59e0b',work:true,doing:'48/48 grønt · pre-launch-QA',md:'claude-haiku-5-5'},
+  {nm:'Designer',rl:'UI-referanser',col:'#f472b6',work:false,doing:'Hentet mønstre fra referansesider',md:'claude-sonnet-5-5'},
+  {nm:'Vokter',rl:'Standarder',col:'#a855f7',work:false,doing:'Sikkerhet + personvern sjekkes',md:'claude-sonnet-5-5'}
+];
+const ini=n=>n.slice(0,2).toUpperCase();
+el('ags').innerHTML=AGS.map((a,i)=>`
+  <div class="ag ${a.work?'work':''}" data-ai="${i}">
+    <div class="t"><span class="av" style="background:color-mix(in oklch,${a.col} 24%,var(--bg-2));color:${a.col}">${ini(a.nm)}</span>
+      <div><div class="nm">${a.nm}</div><div class="rl">${a.rl}</div></div></div>
+    <div class="stt"><span class="pulse ${a.work?'':'off'}" style="${a.work?`background:${a.col};box-shadow:0 0 10px ${a.col}`:''}"></span>${a.work?'jobber':'sover'}</div>
+    <div class="doing">${a.doing}</div><div class="md">${a.md}</div>
+  </div>`).join('');
+
+const EVS=[
+  ['#34d399','Bygger: la til innloggingsskjerm','bygger · nå'],
+  ['#38bdf8','Designer: hentet UI-referanser','designer · 1m'],
+  ['#34d399','Tester: 48/48 grønt','tester · 3m'],
+  ['#a855f7','Vokter: sikkerhetssjekk startet','vokter · 5m'],
+  ['#f59e0b','Bygger: koblet på analyse (PostHog)','bygger · 8m'],
+  ['#34d399','Starteren: nytt prosjekt stemplet','starter · 12m']
+];
+el('feed').innerHTML=EVS.map((e,i)=>`<div class="ev" data-ei="${i}"><span class="eb" style="background:${e[0]}"></span><div><div class="et">${e[1]}</div><div class="em">${e[2]}</div></div></div>`).join('');
+const SEC=[['⛉','Cloudflare-sikkerhet','#f6821f'],['✓','Testing','#f59e0b'],['§','ISO + personvern','#60a5fa'],['🐟','MiroFish','#00d9a3']];
+el('sec').innerHTML=SEC.map((s,i)=>`<div class="si" data-si="${i}"><span class="ic" style="color:${s[2]};background:color-mix(in oklch,${s[2]} 15%,transparent)">${s[0]}</span><span class="n">${s[1]}</span><span class="p pulse"></span></div>`).join('');
+
+const projEls=[...document.querySelectorAll('[data-pi]')];
+const agEls=[...document.querySelectorAll('[data-ai]')];
+const evEls=[...document.querySelectorAll('[data-ei]')];
+const secEls=[...document.querySelectorAll('[data-si]')];
+const pbody=el('pbody');
+
+window.__draw=(t)=>{
+  // intro title 0..3
+  const titleO=SD(t,2.2,3.0);
+  el('title').style.opacity=titleO; set(el('title').querySelector('.m'),1,(1-S(t,.3,1.6))*18,0,0.96+0.04*S(t,.3,1.8));
+  el('title').style.display = titleO<=0.01?'none':'grid';
+
+  // app base fades in under title
+  el('app').style.opacity=S(t,2.0,3.2);
+  set(el('bar'),S(t,2.4,3.4),(1-S(t,2.4,3.6))*-10);
+
+  // projects reveal 3..6
+  projEls.forEach((p,i)=>{const a=3.0+i*0.5; set(p,S(t,a,a+.6),(1-S(t,a,a+.7))*14);});
+  if(pbody){ const bo=S(t,4.2,5.4); pbody.style.opacity=bo; pbody.style.maxHeight=(bo*360)+'px'; pbody.style.overflow='hidden'; }
+
+  // agents 5..8
+  agEls.forEach((a,i)=>{const s=5.0+i*0.45; set(a,S(t,s,s+.6),(1-S(t,s,s+.7))*16);});
+
+  // focus / neste steg 6.5..10, emphasis zoom 8..11
+  const fo=S(t,6.6,7.8);
+  const emph = 1 + 0.015*S(t,8.2,9.0)*SD(t,10.5,11.5);
+  set(el('focus'),fo,(1-S(t,6.6,8))*14,0,emph);
+  // mirofish rec pulse highlight 8.5..11
+  const mf=el('mfrec'); if(mf){ const hl=S(t,8.5,9.2)*SD(t,11,12); mf.style.boxShadow=`0 0 ${hl*34}px -6px color-mix(in oklch,var(--accent) ${40+hl*30}%,transparent)`; mf.style.borderColor=`color-mix(in oklch,var(--accent) ${16+hl*34}%,transparent)`; }
+
+  // feed 9..13 stream
+  evEls.forEach((e,i)=>{const s=9.0+i*0.45; set(e,S(t,s,s+.5),(1-S(t,s,s+.6))*12,10*(1-S(t,s,s+.6)));});
+  // security 12..15
+  secEls.forEach((e,i)=>{const s=12.0+i*0.35; set(e,S(t,s,s+.5),(1-S(t,s,s+.6))*10);});
+
+  // outro 16..20
+  const oo=S(t,16.2,17.4);
+  el('outro').style.opacity=oo; el('outro').style.display= oo<=0.01?'none':'grid';
+  const pulse=1+0.02*Math.sin((t-17)*5);
+  const cta=el('outro').querySelector('.cta'); if(cta&&t>17) cta.style.transform=`scale(${pulse})`;
+  set(el('outro').querySelector('.m'),S(t,16.4,17.6),(1-S(t,16.4,17.8))*16);
+};
+el('title').style.opacity=0; el('outro').style.opacity=0; el('app').style.opacity=0;
+Promise.all([document.fonts.ready]).then(()=>{ window.__draw(0); window.__ready=true; });
+</script>
+</body>
+</html>

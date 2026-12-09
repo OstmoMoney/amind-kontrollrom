@@ -1,0 +1,14 @@
+{
+  "_doc": "KOPIER denne til oauth.local.json og fyll inn. oauth.local.json committes ALDRI (ligger i .gitignore). Opprett OAuth-appene selv: Google Cloud Console (OAuth 2.0 Client ID, type Web) og GitHub → Settings → Developer settings → OAuth Apps. Sett redirect/callback-URL nøyaktig til de under.",
+  "baseUrl": "http://localhost:4310",
+  "google": {
+    "clientId": "",
+    "clientSecret": "",
+    "_redirect": "http://localhost:4310/auth/callback/google"
+  },
+  "github": {
+    "clientId": "",
+    "clientSecret": "",
+    "_redirect": "http://localhost:4310/auth/callback/github"
+  }
+}

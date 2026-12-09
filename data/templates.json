@@ -1,0 +1,30 @@
+{
+  "projectsRoot": "C:\\Users\\trymr\\Desktop\\Prosjekter",
+  "defaultKind": "app",
+  "kinds": {
+    "app": {
+      "label": "Mobilapp",
+      "color": "#38bdf8",
+      "stack": ["React Native", "Expo (nyeste SDK)", "React Navigation", "EAS", "TypeScript"],
+      "scaffold": "npx create-expo-app@latest <navn>",
+      "launch": ["Auth", "RevenueCat (kjøp på tvers av App Store + Google Play)", "PostHog (analyse)"],
+      "standards": {
+        "validate": "relevant", "prd": "relevant", "ui-ref": "relevant", "mvp": "relevant", "launch": "relevant",
+        "testing": "relevant", "bla": "relevant", "iso": "relevant", "cloudflare": "na", "mirofish": "relevant"
+      },
+      "note": "Samme kjente stack som Buzzed. Expo managed workflow. i18n hvis appen skal ha flere språk. Pro-lås byttes til ekte RevenueCat-kjøp i launch-fasen."
+    },
+    "web": {
+      "label": "Nettside / webapp",
+      "color": "#f6821f",
+      "stack": ["Astro eller Next.js", "TypeScript", "Cloudflare Pages/Workers"],
+      "scaffold": "npm create astro@latest <navn>",
+      "launch": ["Auth", "RevenueCat eller Stripe", "PostHog (analyse)"],
+      "standards": {
+        "validate": "relevant", "prd": "relevant", "ui-ref": "relevant", "mvp": "relevant", "launch": "relevant",
+        "testing": "relevant", "bla": "relevant", "iso": "relevant", "cloudflare": "relevant", "mirofish": "relevant"
+      },
+      "note": "Cloudflare-standarden gjelder alltid for web (WAF, Turnstile, rate limit, secrets)."
+    }
+  }
+}
