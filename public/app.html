@@ -35,7 +35,18 @@
     @keyframes pz{0%,100%{opacity:.45;transform:scale(.85)}50%{opacity:1;transform:scale(1.2)}}
     .off{background:var(--fg-5)!important;box-shadow:none!important;animation:none!important}
 
-    .app{display:grid; grid-template-rows:54px 1fr; height:100vh}
+    .app{display:grid; grid-template-rows:54px auto 1fr; height:100vh}
+    /* honeypot rødt varsel */
+    .hpbanner[hidden]{display:none}
+    .hpbanner{display:flex;align-items:center;gap:12px;padding:11px 20px;color:#ffd9d4;font-size:13px;
+      background:color-mix(in oklch,var(--bad) 22%,#1a0d0d);border-bottom:1px solid color-mix(in oklch,var(--bad) 55%,transparent);
+      animation:hppulse 1.5s ease-in-out infinite}
+    @keyframes hppulse{0%,100%{box-shadow:inset 0 0 40px -22px var(--bad)}50%{box-shadow:inset 0 0 60px -8px var(--bad)}}
+    .hpbanner .hpd{width:9px;height:9px;border-radius:50%;background:var(--bad);box-shadow:0 0 12px var(--bad);flex:none;animation:pz 1s infinite}
+    .hpbanner b{color:#fff;font-weight:600}
+    .hpbanner .hpx{flex:1;min-width:0}
+    .hpbanner .hpclose{cursor:pointer;color:#ffd9d4;border:1px solid color-mix(in oklch,var(--bad) 50%,transparent);border-radius:8px;padding:4px 11px;font:500 11px var(--sans);flex:none}
+    .hpbanner .hpclose:hover{background:color-mix(in oklch,var(--bad) 20%,transparent);color:#fff}
     /* top bar */
     .bar{display:flex; align-items:center; justify-content:space-between; padding:0 18px; border-bottom:1px solid var(--line); background:rgba(20,19,18,.6); backdrop-filter:blur(12px)}
     .bar .brand{display:flex; align-items:center; gap:10px; font-weight:600; font-size:14px}
@@ -189,6 +200,25 @@
     .sitem .si{width:22px;height:22px;border-radius:6px;display:grid;place-items:center;font-size:12px;flex:none}
     .sitem .sn{font-size:12px;color:var(--fg-2);flex:1}
     .sitem .sstate{font:500 8.5px var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--fg-5)}
+    /* iPhone av/på-bryter */
+    .isw{width:38px;height:22px;border-radius:20px;background:var(--bg-3);border:1px solid var(--line-2);position:relative;flex:none;transition:background .2s,border-color .2s}
+    .isw::after{content:"";position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:var(--fg-3);transition:transform .2s,background .2s}
+    .isw.on{background:color-mix(in oklch,var(--accent) 34%,transparent);border-color:var(--accent)}
+    .isw.on::after{transform:translateX(16px);background:var(--accent);box-shadow:0 0 8px -1px var(--accent)}
+    /* «Hva brukes her»-boks */
+    .usedhead{cursor:pointer;user-select:none}
+    .usedhead .chev2{margin-left:auto;color:var(--fg-4);transition:transform .2s;font-size:11px}
+    .r-sec.uopen .chev2{transform:rotate(180deg)}
+    #usedBox{display:none}
+    .r-sec.uopen #usedBox{display:block;animation:fadein .2s ease}
+    @keyframes fadein{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+    .ugrp{margin-bottom:12px}
+    .ugh{display:flex;align-items:center;gap:7px;font:500 9px var(--mono);text-transform:uppercase;letter-spacing:.12em;color:var(--fg-5);margin:0 2px 7px}
+    .ugh .cnt{color:var(--fg-4);border:1px solid var(--line);border-radius:10px;padding:0 6px}
+    .urow{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--fg-2);padding:6px 9px;border:1px solid var(--line);border-radius:8px;background:var(--glass);margin-bottom:4px}
+    .urow .ud{width:6px;height:6px;border-radius:50%;flex:none}
+    .urow .usub{margin-left:auto;font:500 9px var(--mono);color:var(--fg-5)}
+    .urow.empty{color:var(--fg-5);border-style:dashed}
     .skl{display:flex;align-items:center;gap:7px;font-size:11.5px;color:var(--fg-3);border:1px solid var(--line);border-radius:20px;padding:4px 10px;background:rgba(255,255,255,.015)}
     .skl.on{color:var(--fg-1);border-color:color-mix(in oklch,var(--accent) 30%,transparent)}
     .chiprow{display:flex;flex-wrap:wrap;gap:6px}
@@ -215,6 +245,8 @@
         <div class="who"><span id="whoName">Gjest</span><span class="av" id="whoAv">G</span></div>
       </div>
     </header>
+
+    <div class="hpbanner" id="hpBanner" hidden></div>
 
     <div class="cols">
       <!-- LEFT: projects -->
@@ -243,12 +275,12 @@
       <!-- RIGHT: standards + skills-in-use + feed -->
       <aside class="pane right">
         <div class="r-sec">
-          <div class="sec-h"><span class="t">Standarder · alltid gjennom</span><span class="pulse"></span></div>
+          <div class="sec-h"><span class="t">Standarder · av/på</span><span class="pulse"></span></div>
           <div class="sec-list" id="standards"><div class="loading">…</div></div>
         </div>
-        <div class="r-sec">
-          <div class="sec-h"><span class="t">Skills i bruk nå</span></div>
-          <div class="chiprow" id="skillsNow"></div>
+        <div class="r-sec" id="usedSec">
+          <div class="sec-h usedhead" id="usedHead"><span class="t">Hva brukes her</span><span class="chev2">⌄</span></div>
+          <div id="usedBox"></div>
         </div>
         <div class="r-sec">
           <div class="sec-h"><span class="t">Hendelsesforløp</span><span class="pulse" id="feedDot"></span></div>
@@ -265,7 +297,7 @@
     const esc = s=>String(s??'').replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
     const ago = t=>{ if(!t) return ''; const d=(Date.now()-new Date(t).getTime())/1000;
       if(d<60)return Math.floor(d)+'s'; if(d<3600)return Math.floor(d/60)+'m'; if(d<86400)return Math.floor(d/3600)+'t'; return Math.floor(d/86400)+'d'; };
-    const kindColor = k=>({working:'var(--accent)','ferdig':'var(--accent)',done:'var(--accent)',error:'var(--bad)',needs_human:'var(--warn)',ask:'var(--warn)',deploy:'var(--blue)',mail:'var(--violet)',info:'var(--fg-4)'}[k]||'var(--accent)');
+    const kindColor = k=>({working:'var(--accent)','ferdig':'var(--accent)',done:'var(--accent)',error:'var(--bad)',honeypot:'var(--bad)',breach:'var(--bad)',needs_human:'var(--warn)',ask:'var(--warn)',deploy:'var(--blue)',mail:'var(--violet)',info:'var(--fg-4)'}[k]||'var(--accent)');
 
     const folder='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>';
     const file='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M14 3v5h5M7 3h8l5 5v11a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/></svg>';
@@ -316,8 +348,9 @@
       markSelected();
       renderStage();
       renderStandards(ACTIVE, d.standards||[]);
-      renderSkillsNow(ACTIVE);
+      renderUsed(ACTIVE);
       renderFeed(d.events||[]);
+      renderHoneypot(d);
     }
 
     function agentsWorking(agents, events){
@@ -360,7 +393,7 @@
     function markSelected(){ document.querySelectorAll('.proj').forEach(el=>el.classList.toggle('sel', el.dataset.pid===ACTIVE?.id)); }
     function selectProject(id){
       ACTIVE = (DATA?.projects||[]).find(p=>p.id===id) || ACTIVE;
-      markSelected(); renderStandards(ACTIVE, DATA?.standards||[]); renderSkillsNow(ACTIVE);
+      markSelected(); renderStandards(ACTIVE, DATA?.standards||[]); renderUsed(ACTIVE);
     }
 
     /* ---------- playbook model ---------- */
@@ -529,7 +562,7 @@
         return `<div class="sitem ${on?'':'soff'}" data-sid="${esc(s.id)}" title="Klikk for å skru ${on?'av':'på'}">
           <span class="si" style="color:${col};background:color-mix(in oklch,${col} 15%,transparent)">${s.icon||'✓'}</span>
           <span class="sn">${esc(s.name)}</span>
-          <span class="sstate">${on?'på':'av'}</span><span class="pulse ${on?'':'off'}"></span>
+          <span class="isw ${on?'on':''}"></span>
         </div>`;
       }).join('') || '<div class="muted">Ingen standarder.</div>';
       el.querySelectorAll('.sitem').forEach(it=>it.addEventListener('click',()=>toggleStandard(p.id, it.dataset.sid)));
@@ -538,25 +571,47 @@
       const p=(DATA?.projects||[]).find(x=>x.id===pid); if(!p) return;
       const next = p.standards?.[id]==='relevant' ? 'na' : 'relevant';
       p.standards = {...(p.standards||{}), [id]:next};        // optimistisk
-      renderStandards(p, DATA?.standards||[]); renderSkillsNow(p);
+      renderStandards(p, DATA?.standards||[]); renderUsed(p);
       try{ await fetch(`/api/projects/${pid}/standards`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id, state:next})});
         toast(`Standard «${id}» skrudd ${next==='relevant'?'på':'av'}.`);
       }catch(e){ toast('Kunne ikke lagre standard: '+e.message); }
     }
-    function renderSkillsNow(p){
-      const el=$('#skillsNow');
-      if(!p){ el.innerHTML='<div class="muted">—</div>'; return; }
+    function renderUsed(p){
+      const box=$('#usedBox'); if(!p){ box.innerHTML='<div class="muted">—</div>'; return; }
       const steps=mergeSteps(p), here=hereStep(steps);
-      const chips = here? pbChips(here.playbook):[];
-      if(!chips.length){ el.innerHTML=`<div class="muted">${here?'Steget «'+esc(here.title)+'» bruker ingen egne skills.':'—'}</div>`; return; }
-      el.innerHTML = chips.map(c=>`<span class="skl ${c.cls==='sk'?'on':''}"><span class="pulse ${c.cls==='sk'?'':'off'}"></span>${esc(c.label)}</span>`).join('')
-        + `<div class="muted" style="width:100%">For steg ${here.n}: ${esc(here.title)}</div>`;
+      // skills: alle skill-chips på tvers av playbooken (unike), merk de som brukes i aktivt steg
+      const nowSet=new Set(here?pbChips(here.playbook).map(c=>c.label):[]);
+      const skMap=new Map();
+      steps.forEach(s=>pbChips(s.playbook).forEach(c=>{ if(c.cls) skMap.set(c.label, c.cls); }));
+      const skills=[...skMap.entries()];
+      // kilder: design-referanser + Mobbin
+      const design=(DATA?.design||[]);
+      const kilder=[...design.map(d=>({n:d.name,l:d.link})), {n:'Mobbin',l:'https://mobbin.com'}];
+      // agenter brukt på prosjektet
+      const byId=Object.fromEntries((DATA?.agents||[]).map(a=>[a.id,a]));
+      const agents=(p.agents||[]).map(id=>({n:byId[id]?.name||id, r:byId[id]?.role||''}));
+      const grp=(title,n,rows)=>`<div class="ugrp"><div class="ugh">${title} <span class="cnt">${n}</span></div>${rows||'<div class="urow empty">ingen</div>'}</div>`;
+      box.innerHTML =
+        grp('Skills', skills.length, skills.map(([label,cls])=>{
+          const active=nowSet.has(label);
+          return `<div class="urow"><span class="ud" style="background:${cls==='sk'?'var(--accent)':'var(--blue)'}"></span>${esc(label)}${active?'<span class="usub">nå</span>':''}</div>`;
+        }).join('')) +
+        grp('Kilder', kilder.length, kilder.map(k=>`<div class="urow"><span class="ud" style="background:var(--violet)"></span>${esc(k.n)}${k.l?`<a class="usub" href="${esc(k.l)}" target="_blank" rel="noopener">ref →</a>`:''}</div>`).join('')) +
+        grp('Agenter', agents.length, agents.map(a=>`<div class="urow"><span class="ud" style="background:var(--accent)"></span>${esc(a.n)}${a.r?`<span class="usub">${esc(a.r)}</span>`:''}</div>`).join('') || '<div class="urow"><span class="ud" style="background:var(--accent)"></span>Driveren<span class="usub">går løypa</span></div>');
     }
     function renderFeed(events){
       $('#feed').innerHTML = (events||[]).slice(0,10).map(e=>`
         <div class="ev"><span class="eb" style="background:${kindColor(e.kind)}"></span>
           <div class="ex"><div class="et">${esc(e.text)}</div><div class="em">${esc(e.agentId||'')} · ${ago(e.at)}</div></div></div>`).join('')
         || '<div class="muted">Ingen hendelser enda.</div>';
+    }
+    function renderHoneypot(d){
+      const el=$('#hpBanner'); const hp=d.honeypot;
+      if(hp?.tripped && hp.at!==window.__hpDismiss){
+        el.hidden=false;
+        el.innerHTML=`<span class="hpd"></span><div class="hpx"><b>🔴 HONEYPOT UTLØST</b> — ${esc(hp.detail||'en fake nøkkel eller passord ble brukt')}${hp.source?' · kilde: '+esc(hp.source):''}. Postmannen har varslet deg på e-post. <span style="color:#ffb3aa">${ago(hp.at)} siden</span></div><span class="hpclose" id="hpClose">Avvis</span>`;
+        $('#hpClose').addEventListener('click',()=>{ window.__hpDismiss=hp.at; el.hidden=true; });
+      } else { el.hidden=true; }
     }
 
     // prompt: send = gi driveren målet (tørrkjøring, trygt)
@@ -570,6 +625,7 @@
     }
     $('#sendBtn').addEventListener('click',sendPrompt);
     ask.addEventListener('keydown',e=>{ if(e.key==='Enter'&&!e.shiftKey){ e.preventDefault(); sendPrompt(); } });
+    $('#usedHead').addEventListener('click',()=>$('#usedSec').classList.toggle('uopen'));
 
     load();
     setInterval(load, 15000);
