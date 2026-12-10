@@ -1,0 +1,10 @@
+import puppeteer from 'puppeteer-core'; import fs from 'fs'; import path from 'path';
+const lang=process.argv[2];
+const b=await puppeteer.launch({executablePath:'C:/Program Files/Google/Chrome/Application/chrome.exe',headless:'new'});
+const p=await b.newPage(); p.on('pageerror',e=>console.log('ERR',e.message)); p.on('console',m=>console.log('console',m.text()));
+await p.goto('file:///'+path.resolve('maideon-demo.html').replace(/\\/g,'/')+'?lang='+lang,{waitUntil:'networkidle0'});
+await p.waitForFunction('window.__ready===true',{timeout:25000});
+const r=await p.evaluate(()=>window.__renderAudio(24.5));
+fs.writeFileSync(`maideon-audio-${lang}.wav`,Buffer.from(r.b64,'base64'));
+console.log(lang,'peak',r.peak.toFixed(3),'events',await p.evaluate(()=>window.EVENTS.length));
+await b.close();

@@ -1,6 +1,6 @@
 # Logg
 
-Dato for dato: hva som skjedde i Amind. Nyeste nederst. Skrevet av Bibliotekaren fra agentrapportene.
+Dato for dato: hva som skjedde i Maideon. Nyeste nederst. Skrevet av Bibliotekaren fra agentrapportene.
 
 ## 2026-12-06
 
@@ -80,7 +80,7 @@ Stale punkt er fjernet: «Går det gjennom, startes Testeren» (Testeren kjørte
 - Merge `apple-redesign` (`ad5f29c`) til `main` etter test på ekte telefon.
 
 **knittingbysiri**
-- Amind må starte Byggeren med `C:\Users\trymr\Desktop\Prosjekter\knittingbysiri` som arbeidsmappe, og git og npm må stå i prosjektets settings. Et ja i innboksen er ikke nok.
+- Maideon må starte Byggeren med `C:\Users\trymr\Desktop\Prosjekter\knittingbysiri` som arbeidsmappe, og git og npm må stå i prosjektets settings. Et ja i innboksen er ikke nok.
 - `git init` og første commit. Det finnes ingen `.git` i mappa per 2026-12-08.
 - Dobbelttrykksperre på innlogging (QA 3d).
 - Om innloggede skal kunne lese strikketøy uten nett før lansering. Anbefaling: nei.

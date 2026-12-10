@@ -1,9 +1,9 @@
 {
-  "name": "amind-2",
+  "name": "maideon-2",
   "version": "2.0.0",
   "private": true,
   "type": "module",
-  "description": "Amind 2.0 — verktøykasse, prosjekter og agenter som lever når de jobber.",
+  "description": "Maideon 2.0 — verktøykasse, prosjekter og agenter som lever når de jobber.",
   "scripts": {
     "start": "node server.mjs",
     "mail:login": "node scripts/mail-login.mjs",

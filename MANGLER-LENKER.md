@@ -7,11 +7,11 @@ Samme liste ligger i appen under **Usikkert / lenker** (og i `data/uncertain.jso
 
 | Hva | Det jeg fant | Trenger |
 |---|---|---|
-| **BLA — Blender language agent** | Ingenting med det navnet. Nærmest: [CLI-Anything](https://github.com/HKUDS/CLI-Anything) (brukes i Amind 2.0), [LL3M](https://github.com/threedle/ll3m), [LLM-Blender-Agent](https://github.com/saofund/LLM-Blender-Agent) | Lenke til repo eller video |
+| **BLA — Blender language agent** | Ingenting med det navnet. Nærmest: [CLI-Anything](https://github.com/HKUDS/CLI-Anything) (brukes i Maideon 2.0), [LL3M](https://github.com/threedle/ll3m), [LLM-Blender-Agent](https://github.com/saofund/LLM-Blender-Agent) | Lenke til repo eller video |
 | **Astrix plugins** | Ingen Claude-plugins med det navnet. Astrix Security lager sikkerhet for AI-agenter og nøkler — mente du det? | Lenke, eller hva de gjør |
 | **Buzzy MCP** | Bare [buzz-mcp](https://glama.ai/mcp/servers/0xtsotsi/buzz-mcp), som er for Nostr — trolig feil | Lenke, eller hva den skal gjøre |
 | **OpenMousebot** | Ingenting. Er det musestyring av PC-en, gjør native-devtools-mcp eller Claudes computer use det | Lenke |
-| **Hairline-animasjoner** | Ikke et kjent bibliotek. Amind har hårstreker og kantlys fra [Bklit](https://bklit.com) | Lenke til eksempelet |
+| **Hairline-animasjoner** | Ikke et kjent bibliotek. Maideon har hårstreker og kantlys fra [Bklit](https://bklit.com) | Lenke til eksempelet |
 | **n8n-node** | Usikker på hvilken node (Claude-node, MCP-node, community-node) | Navnet på noden |
 
 ## Usikkert — mitt råd

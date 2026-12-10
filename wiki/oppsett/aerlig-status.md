@@ -9,7 +9,7 @@ Skrevet 2026-12-08, verifisert mot koden (`server.mjs`, `lib/runner.mjs`, `lib/s
 ---
 
 ## 🟢 Kjører faktisk i dag
-- **Amind-serveren** (`server.mjs`) — tar imot, starter agenter som ekte `claude -p`-kjøringer, SSE til UI. Verifisert.
+- **Maideon-serveren** (`server.mjs`) — tar imot, starter agenter som ekte `claude -p`-kjøringer, SSE til UI. Verifisert.
 - **14 agenter** kjører. Faste: Vokteren (daglig 08:00), Standardvakt (ons 09:00), Postmann (man 08:00), Bibliotekar (søn 20:00). Resten startes manuelt. MEN: de har feilet mye (token-grense, feil mappe, avslåtte tillatelser) — se log.md.
 - **Token-vakt + budsjettvokter + natt-modus** — kode finnes og kjører (`runner.mjs`).
 - **Prompt-injisering** (verifisert `runner.mjs:124–136, 337–339): agentene FÅR `tools.json` + `standards.json` i prompten, og en peker til `design.json`. De *ser* alt dette.

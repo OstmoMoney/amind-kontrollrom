@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="no"><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#121110;--fg-1:#f6f4f2;--fg-2:#d9d6d3;--fg-3:#b4b1af;--fg-4:#93908d;--line:rgba(246,244,242,.09);--line-2:rgba(246,244,242,.14);--line-3:rgba(246,244,242,.19);
+--acc:#3ee0b5;--warn:#f2c94c;--blue:#5aa9ff;--mono:"Geist Mono",ui-monospace,Consolas,monospace;--sans:"Geist",sans-serif}
+*{box-sizing:border-box}
+html,body{margin:0;width:1920px;height:1080px;overflow:hidden;background:var(--bg);color:var(--fg-1);font-family:var(--sans);-webkit-font-smoothing:antialiased}
+#bg{position:absolute;inset:0;background:radial-gradient(1500px 1000px at 72% -12%,#1f1c1a 0%,#121110 58%),#121110}
+#bg::after{content:"";position:absolute;inset:0;background:radial-gradient(1200px 800px at 50% 55%,transparent 55%,rgba(0,0,0,.45) 100%)}
+svg#stage{position:absolute;inset:0}
+.abs{position:absolute}
+#hook{left:0;right:0;top:700px;text-align:center;font-weight:700;font-size:92px;letter-spacing:-.035em;line-height:1}
+.g{background:linear-gradient(120deg,var(--fg-1) 0%,var(--acc) 60%,var(--blue) 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+#kick0{left:0;right:0;top:640px;text-align:center;font:500 18px var(--mono);letter-spacing:.32em;color:var(--fg-4);text-transform:uppercase}
+#right{left:1060px;top:150px;width:780px}
+.kick{font:500 17px var(--mono);text-transform:uppercase;letter-spacing:.2em;color:var(--fg-4);display:flex;align-items:center;gap:14px;height:24px}
+.kick::before{content:"";width:28px;height:1.5px;background:var(--c,var(--acc));box-shadow:0 0 10px var(--c,var(--acc))}
+.kick b{color:var(--c,var(--acc));font-weight:500}
+.hd{position:absolute;top:44px;left:0;width:800px;font-weight:700;font-size:62px;line-height:1.04;letter-spacing:-.03em}
+.kw{position:absolute;top:0;left:0;width:800px}
+#card{left:1060px;top:390px;width:760px;border-radius:18px;border:1px solid var(--line-2);
+ background:linear-gradient(180deg,rgba(42,40,38,.62),rgba(24,23,22,.55));box-shadow:0 40px 100px -40px rgba(0,0,0,.9),inset 0 1px 0 rgba(255,255,255,.07);overflow:hidden}
+#card .head{display:flex;align-items:center;gap:12px;padding:20px 26px;border-bottom:1px solid var(--line);font:500 15px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--fg-3)}
+#card .head .dot{width:9px;height:9px;border-radius:50%;background:var(--c,var(--acc));box-shadow:0 0 12px var(--c,var(--acc))}
+#card .head .sp{flex:1}
+#card .head .loc{color:var(--fg-4);letter-spacing:.08em;text-transform:none}
+#cbody{padding:22px 28px 26px;font:400 23px/1.75 var(--mono);color:var(--fg-2);min-height:150px}
+.ln{white-space:pre}
+.p{color:var(--acc)}
+.dim{color:var(--fg-4)}
+.ok{color:var(--acc)}
+.cur{display:inline-block;width:12px;height:26px;background:var(--fg-2);vertical-align:-4px;margin-left:2px}
+.badge{display:inline-flex;align-items:center;gap:12px;margin-top:10px;padding:10px 18px;border-radius:999px;border:1px solid color-mix(in oklch,var(--acc) 50%,transparent);background:color-mix(in oklch,var(--acc) 12%,transparent);font:500 21px var(--mono);color:var(--fg-1)}
+.badge.w{border-color:color-mix(in oklch,var(--warn) 55%,transparent);background:color-mix(in oklch,var(--warn) 12%,transparent)}
+.sep{height:1px;background:var(--line-2);margin:14px 0}
+.gate .tag{font:500 16px var(--mono);letter-spacing:.2em;color:var(--warn);text-transform:uppercase}
+.gate h3{font:700 40px var(--sans);letter-spacing:-.02em;margin:10px 0 6px;color:var(--fg-1)}
+.gate p{font:400 22px/1.5 var(--sans);color:var(--fg-3);margin:0 0 24px;white-space:normal}
+.btns{display:flex;gap:14px}
+.btn{font:600 21px var(--sans);padding:14px 28px;border-radius:12px;border:1px solid var(--line-3);color:var(--fg-2)}
+.btn.y{background:var(--warn);color:#1a1405;border-color:var(--warn);box-shadow:0 0 30px -6px var(--warn)}
+#rolepill{font:500 17px var(--mono);letter-spacing:.06em;padding:7px 16px;border-radius:999px;border:1px solid var(--line-3);background:rgba(18,17,16,.85);white-space:nowrap;transform:translate(-50%,0)}
+#du{font:700 26px var(--sans);width:92px;height:92px;border-radius:50%;display:grid;place-items:center;border:2px solid var(--warn);color:var(--warn);background:rgba(242,201,76,.08);box-shadow:0 0 40px -8px var(--warn);transform:translate(-50%,-50%)}
+#outro{left:0;right:0;top:640px;text-align:center}
+#outro .w{display:inline-flex;align-items:center;gap:34px;font-weight:700;font-size:150px;letter-spacing:-.05em;line-height:1}
+#outro .mk{width:124px;height:124px;flex:none}
+#outro .t{font-weight:500;font-size:46px;letter-spacing:-.02em;color:var(--fg-2);margin-top:22px}
+#outro .m{font:500 18px var(--mono);letter-spacing:.24em;color:var(--fg-4);margin-top:26px;text-transform:uppercase}
+#fade{position:absolute;inset:0;background:#121110;pointer-events:none}
+</style></head>
+<body>
+<div id="bg"></div>
+<svg id="stage" viewBox="0 0 1920 1080">
+ <defs><radialGradient id="rg"><stop offset="0" stop-color="#3ee0b5" stop-opacity=".13"/><stop offset="1" stop-color="#3ee0b5" stop-opacity="0"/></radialGradient></defs>
+ <g id="ring">
+  <circle cx="600" cy="560" r="420" fill="url(#rg)"/>
+  <circle cx="600" cy="560" r="300" fill="none" stroke="rgba(246,244,242,.11)" stroke-width="1.5"/>
+  <circle cx="600" cy="560" r="300" fill="none" stroke="#3ee0b5" stroke-width="3" stroke-linecap="round" id="arc" transform="rotate(-90 600 560)" style="filter:drop-shadow(0 0 8px #3ee0b5)"/>
+  <circle cx="600" cy="560" r="228" fill="none" stroke="rgba(246,244,242,.06)" stroke-dasharray="3 9" stroke-width="1.5"/>
+  <g id="nodes"></g>
+  <g text-anchor="middle">
+   <text x="600" y="508" id="cNum" style="font:500 19px 'Geist Mono',monospace;fill:#93908d;letter-spacing:.2em">STEG 01 / 09</text>
+   <text x="600" y="566" id="cTitle" style="font:700 52px Geist,sans-serif;fill:#f6f4f2;letter-spacing:-.02em">Prompt</text>
+   <text x="600" y="610" id="cRole" style="font:500 19px 'Geist Mono',monospace;fill:#3ee0b5">du skriver målet</text>
+  </g>
+ </g>
+ <line id="duline" stroke="#f2c94c" stroke-width="2" stroke-dasharray="4 8" stroke-linecap="round"/>
+ <g id="agent">
+  <circle r="30" fill="#3ee0b5" opacity=".16" id="halo"/>
+  <circle r="21" fill="#3ee0b5" id="body"/>
+  <ellipse cx="-7.5" cy="-3" rx="5.6" ry="5.6" fill="#fbfaf8" class="ew"/>
+  <ellipse cx="7.5" cy="-3" rx="5.6" ry="5.6" fill="#fbfaf8" class="ew"/>
+  <circle cx="-7.5" cy="-3" r="2.9" fill="#121110" class="pu"/>
+  <circle cx="7.5" cy="-3" r="2.9" fill="#121110" class="pu"/>
+ </g>
+</svg>
+<div id="kick0" class="abs">Maideon</div>
+<div id="hook" class="abs"></div>
+<div id="right" class="abs"></div>
+<div id="card" class="abs"><div class="head"><span class="dot"></span><span id="clabel"></span><span class="sp"></span><span class="loc">127.0.0.1</span></div><div id="cbody"></div></div>
+<div id="rolepill" class="abs"></div>
+<div id="du" class="abs"></div>
+<div id="outro" class="abs"><div class="w"><svg class="mk" viewBox="0 0 32 32"><rect width="32" height="32" rx="5" fill="#1c1b1a" stroke="rgba(246,244,242,.16)" stroke-width=".6"/><path d="M8 24V8l8 10 8-10v16" fill="none" stroke="#5be3c4" stroke-width="2.6" stroke-linecap="square" stroke-linejoin="miter"/></svg>Maideon</div><div class="t" id="otag"></div><div class="m" id="omono"></div></div>
+<div id="fade"></div>
+<script src="maideon-audio.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const ease=x=>{x=clamp(x);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2};
+const eout=x=>1-Math.pow(1-clamp(x),3);
+const lerp=(a,b,k)=>a+(b-a)*k;
+const mix=(c1,c2,k)=>{const h=c=>[1,3,5].map(i=>parseInt(c.slice(i,i+2),16));const a=h(c1),b=h(c2);return'#'+a.map((v,i)=>Math.round(lerp(v,b[i],k)).toString(16).padStart(2,'0')).join('')};
+// window: fade in at a, out at b
+const win=(t,a,b,d=.35,o=.25)=>Math.min(eout((t-a)/d),1-ease((t-b)/o));
+
+const LANG=(new URLSearchParams(location.search).get('lang')||'no');
+const T={
+ no:{hook:'Én agent. <span class="g">Hele løypa.</span>',you:'DU',step:'STEG',tag:'Kjører lokalt. <span class="g">Du eier alt.</span>',mono:'Én agent · én playbook · maideon.com',
+  steps:[['Prompt','du skriver målet'],['Blueprint','rolle: produktsjef'],['PRD','rolle: produktsjef'],['Design','rolle: designer'],['Bygg','rolle: bygger'],['Test','rolle: tester'],['Sikkerhet','rolle: sikkerhetsvakt'],['Deploy','verktøy: GitHub'],['Lansering','stopp: du godkjenner']],
+  proj:'mitt-prosjekt',dir:'~/prosjekter/mitt-prosjekt',created:'mappe opprettet',msg:'feat: første versjon',owner:'deg',priv:'privat',
+  checks1:['enhetstester','integrasjon','ende-til-ende'],checks2:['ingen hemmeligheter i koden','avhengigheter uten kjente hull','personvern <span class="dim">· GDPR</span>'],
+  gateTag:'● Betal-sperre',gateH:'Eget domene for mitt-prosjekt',gateP:'Dette koster penger. Agenten har stoppet og venter på ditt ja.',ok:'Godkjenn',no:'Ikke nå',
+  labs:['Prosjekt','Git · GitHub','Kvalitet','Innboks · du'],
+  kicks:['Rolle · <b>Produktsjefen</b>','Rolle · <b>Byggeren</b>','Rolle · <b>Testeren</b>','Rolle · <b>Sikkerhetsvakten</b>','Stopp · <b>du godkjenner</b>'],
+  heads:['Oppretter prosjektet','Committer til ditt<br><span class="g">GitHub-repo</span>','Testene er <span class="g">grønne</span>','Sikkerhet + personvern<br><span class="g">sjekket</span>','Stopper før noe<br>koster penger'],
+  roles:['Produktsjefen','Byggeren','Testeren','Sikkerhetsvakten','Venter på deg']},
+ en:{hook:'One agent. <span class="g">The whole path.</span>',you:'YOU',step:'STEP',tag:'Runs locally. <span class="g">You own everything.</span>',mono:'One agent · one playbook · maideon.com',
+  steps:[['Prompt','you write the goal'],['Blueprint','role: product lead'],['PRD','role: product lead'],['Design','role: designer'],['Build','role: builder'],['Test','role: tester'],['Security','role: security guard'],['Deploy','tool: GitHub'],['Launch','stop: you approve']],
+  proj:'my-project',dir:'~/projects/my-project',created:'folder created',msg:'feat: first version',owner:'you',priv:'private',
+  checks1:['unit tests','integration','end-to-end'],checks2:['no secrets in the code','no known vulnerable deps','privacy <span class="dim">· GDPR</span>'],
+  gateTag:'● Pay gate',gateH:'Custom domain for my-project',gateP:'This costs money. The agent has stopped and is waiting for your yes.',ok:'Approve',no:'Not now',
+  labs:['Project','Git · GitHub','Quality','Inbox · you'],
+  kicks:['Role · <b>Product lead</b>','Role · <b>Builder</b>','Role · <b>Tester</b>','Role · <b>Security guard</b>','Stop · <b>you approve</b>'],
+  heads:['Creating the project','Committing to your<br><span class="g">GitHub repo</span>','Tests are <span class="g">green</span>','Security + privacy<br><span class="g">checked</span>','Stops before anything<br>costs money'],
+  roles:['Product lead','Builder','Tester','Security guard','Waiting for you']}
+}[LANG];
+document.documentElement.lang=LANG==='en'?'en':'no';
+$('hook').innerHTML=T.hook;$('du').textContent=T.you;$('otag').innerHTML=T.tag;$('omono').textContent=T.mono;
+const ACC='#3ee0b5',WARN='#f2c94c';
+const C={x:600,y:560},R=300;
+const STEPS=T.steps;
+const N=STEPS.length;
+const ang=p=>-Math.PI/2+(p/N)*Math.PI*2;
+const NS='http://www.w3.org/2000/svg';
+const nodeEls=STEPS.map((s,i)=>{const a=ang(i),x=C.x+Math.cos(a)*R,y=C.y+Math.sin(a)*R,lx=C.x+Math.cos(a)*(R+74),ly=C.y+Math.sin(a)*(R+74)+6;
+ const g=document.createElementNS(NS,'g');
+ g.innerHTML=`<circle cx="${x}" cy="${y}" r="20" fill="#121110"/><circle cx="${x}" cy="${y}" r="9" fill="#2a2928" stroke="rgba(246,244,242,.3)" stroke-width="1.5" class="c"/><text x="${lx}" y="${ly}" text-anchor="middle" class="t" style="font:500 17px 'Geist Mono',monospace;fill:#6d6a67">${s[0]}</text>`;
+ $('nodes').appendChild(g);return g});
+// playbook progress keyframes [t, target]
+const PK=[[3.75,0],[4.5,1],[5.6,2],[7.35,3],[8.3,4],[11.75,5],[13.85,6],[16.45,7],[17.15,8]];
+function prog(t){let p=0;for(const[k,v]of PK){if(t>=k)p=lerp(p,v,ease((t-k)/.6));}return p}
+// gaze keyframes [t,x,y]
+const GZ=[[0,0,0],[1.05,-.85,.05],[1.7,.85,-.1],[2.35,0,.15],[3.4,.2,-.5],[4.1,.85,.1],[5.3,.9,.35],[6.4,.3,-.6],[7.0,.9,.2],[9.0,.95,.4],[10.2,.6,-.5],[10.8,.95,.35],[12.4,.9,.3],[13.4,-.4,-.6],[14.1,.95,.3],[15.7,.6,.6],[16.7,0,-.4],[17.6,-.7,-.75],[18.9,.9,.1],[19.6,-.7,-.75],[20.9,0,0],[21.6,-.6,.2],[22.4,.6,.1],[23.1,0,.1]];
+function gaze(t){let g={x:0,y:0};for(const[k,x,y]of GZ){if(t>=k){const e=ease((t-k)/.28);g={x:lerp(g.x,x,e),y:lerp(g.y,y,e)}}}return g}
+const BL=[3.0,5.9,8.1,10.5,13.0,15.2,18.3,20.2,22.0];
+function openness(t){if(t<.75)return .08; if(t<.95)return lerp(.08,1,ease((t-.75)/.2));
+ for(const b of BL){const d=t-b;if(d>=0&&d<.16)return Math.max(.08,Math.abs(1-d/.08));}return 1}
+function typed(s,t0,t,cps=32){const n=clamp(Math.floor((t-t0)*cps),0,s.length);return s.slice(0,n)}
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+const lock=`<svg width="20" height="22" viewBox="0 0 20 22"><rect x="2" y="9" width="16" height="12" rx="3" fill="none" stroke="#3ee0b5" stroke-width="2"/><path d="M6 9V6a4 4 0 0 1 8 0v3" fill="none" stroke="#3ee0b5" stroke-width="2"/></svg>`;
+// card scenes
+function lines(t,L){return L.map(l=>{if(t<l.at)return'';
+ if(l.cmd){const s=typed(l.cmd,l.at,t,l.cps||32),done=s.length===l.cmd.length,next=L.find(m=>m.at>l.at);const showCur=!done||(next?t<next.at:true);
+  return `<div class="ln"><span class="p">$ </span>${esc(s)}${showCur&&Math.floor(t*2.2)%2===0?'<span class="cur"></span>':''}</div>`}
+ const k=eout((t-l.at)/.25);return `<div style="opacity:${k};transform:translateY(${(1-k)*10}px)" class="${l.block?'':'ln'}">${l.html}</div>`}).join('')}
+const S2=[{at:3.95,cmd:'maideon project.new '+T.proj},{at:5.1,html:'<span class="ok">✓</span> '+T.created+' <span class="dim">'+T.dir+'</span>'},
+ {at:5.35,html:'<span class="dim">├─</span> playbook.yml'},{at:5.5,html:'<span class="dim">├─</span> src/'},{at:5.65,html:'<span class="dim">├─</span> tests/'},{at:5.8,html:'<span class="dim">└─</span> README.md'}];
+const S3=[{at:7.6,cmd:'git commit -m "'+T.msg+'"',cps:36},{at:8.85,html:'<span class="dim">[main 3f2a9c1]</span> '+T.msg},{at:9.0,html:'<span class="dim"> 14 files changed, 612 insertions(+)</span>'},
+ {at:9.35,cmd:'gh repo create '+T.proj+' --private',cps:38},{at:10.55,block:true,badge:true,html:`<span class="badge">${lock} github.com/${T.owner}/${T.proj} <span class="dim">· ${T.priv}</span></span>`}];
+const S4=[{at:11.95,cmd:'npm test',cps:24},...T.checks1.map((c,k)=>({at:12.45+k*.15,check:true,html:'<span class="ok">✓</span> '+c})),
+ {at:13.95,block:true,html:'<div class="sep"></div>'},{at:14.05,cmd:'maideon security.check',cps:34},...T.checks2.map((c,k)=>({at:14.75+k*.15,check:true,html:'<span class="ok">✓</span> '+c}))];
+const S5=[{at:17.2,block:true,gate:true,html:`<div class="gate"><div class="tag">${T.gateTag}</div><h3>${T.gateH}</h3><p>${T.gateP}</p><div class="btns"><span class="btn y">${T.ok}</span><span class="btn">${T.no}</span></div></div>`}];
+const SC=[
+ {a:3.45,b:7.0,lab:T.labs[0],L:S2,k:T.kicks[0],h:T.heads[0]},
+ {a:7.3,b:11.45,lab:T.labs[1],L:S3,k:T.kicks[1],h:T.heads[1]},
+ {a:11.7,b:16.25,lab:T.labs[2],L:S4,heads:[{a:11.75,b:13.75,k:T.kicks[2],h:T.heads[2]},{a:13.95,b:16.25,k:T.kicks[3],h:T.heads[3]}]},
+ {a:16.5,b:20.45,lab:T.labs[3],L:S5,warn:true,k:T.kicks[4],h:T.heads[4]}
+];
+function heads(t){let html='';for(const s of SC){const hs=s.heads||[{a:s.a+.1,b:s.b,k:s.k,h:s.h}];
+ for(const h of hs){if(t<h.a-.01||t>h.b+.3)continue;const o=win(t,h.a,h.b,.4,.25),y=(1-eout((t-h.a)/.45))*26;
+  html+=`<div class="kw" style="opacity:${o};--c:${s.warn?WARN:ACC}"><div class="kick" style="opacity:${o}">${h.k}</div><div class="hd" style="transform:translateY(${y}px)">${h.h}</div></div>`}}
+ $('right').innerHTML=html}
+function card(t){const s=SC.find(s=>t>=s.a-.01&&t<=s.b+.3);const el=$('card');
+ if(!s){el.style.opacity=0;return}
+ const o=win(t,s.a,s.b,.35,.25);el.style.opacity=o;el.style.transform=`translateY(${(1-eout((t-s.a)/.45))*30}px)`;
+ el.style.setProperty('--c',s.warn?WARN:ACC);el.style.borderColor=s.warn?'rgba(242,201,76,.45)':'';
+ $('clabel').textContent=s.lab;$("cbody").innerHTML=lines(t,s.L)}
+const ROLES=[[3.7,T.roles[0]],[7.3,T.roles[1]],[11.75,T.roles[2]],[13.85,T.roles[3]],[16.45,T.roles[4]]];
+
+window.EVENTS=(function(){const ev=[];
+ ev.push({t:.82,k:'wake'});
+ [3.1,7.25,11.65,16.45].forEach(t=>ev.push({t,k:'swoosh'}));
+ for(const s of SC)for(const l of s.L){
+  if(l.cmd){const c=l.cps||32;for(let n=0;n<l.cmd.length;n++)ev.push({t:l.at+n/c,k:l.cmd[n]===' '?'space':'key',n});ev.push({t:l.at+l.cmd.length/c+.06,k:'enter'})}
+  else if(l.check)ev.push({t:l.at,k:'check'});else if(l.badge)ev.push({t:l.at,k:'confirm'});else if(l.gate)ev.push({t:l.at,k:'gate'});
+  else if(l.html&&l.html.includes('✓'))ev.push({t:l.at,k:'check'});else if(l.html&&!l.html.includes('sep'))ev.push({t:l.at,k:'line'});}
+ ROLES.forEach(([t])=>ev.push({t:t+.05,k:'role'}));
+ BL.forEach(t=>ev.push({t,k:'blink'}));
+ ev.push({t:20.75,k:'outro'});
+ return ev.sort((a,b)=>a.t-b.t)})();
+window.__draw=function(t){
+ // ring
+ const ringO=Math.min(eout((t-3.15)/.6),1-ease((t-20.6)/.45));$('ring').style.opacity=ringO;
+ const p=prog(t),warn=clamp((p-7.4)/.6);
+ const circ=2*Math.PI*R;$('arc').setAttribute('stroke-dasharray',`${(p/N)*circ*eout((t-3.4)/.5)} ${circ}`);
+ $('arc').setAttribute('stroke',mix(ACC,WARN,warn));
+ const i=Math.round(p);
+ nodeEls.forEach((g,k)=>{const c=g.querySelector('.c'),tx=g.querySelector('.t'),on=k<=i,kc=(k===8&&i===8)?WARN:ACC;
+  c.setAttribute('fill',on?kc:'#2a2928');c.setAttribute('stroke',on?kc:'rgba(246,244,242,.3)');c.setAttribute('r',k===i?12:9);tx.style.fill=on?'#93908d':'#6d6a67';tx.style.opacity=(t>3.1&&t<21.6)?clamp(Math.abs(p-k)*1.6):1});
+ $('cNum').textContent=`${T.step} ${String(i+1).padStart(2,'0')} / 09`;$('cTitle').textContent=STEPS[i][0];$('cRole').textContent=STEPS[i][1];$('cRole').style.fill=i===8?WARN:ACC;
+ // agent position
+ const a=ang(p),rx=C.x+Math.cos(a)*R,ry=C.y+Math.sin(a)*R;
+ let x,y,s;const hook={x:960,y:420,s:5.2},out={x:960,y:420,s:4.4};
+ if(t<3.1){x=hook.x;y=hook.y;s=hook.s*(.6+.4*eout(t/.9))}
+ else if(t<3.85){const k=ease((t-3.1)/.75);x=lerp(hook.x,rx,k);y=lerp(hook.y,ry,k);s=lerp(hook.s,2.1,k)}
+ else if(t<20.8){x=rx;y=ry;s=2.1}
+ else{const k=ease((t-20.8)/.8);x=lerp(rx,out.x,k);y=lerp(ry,out.y,k);s=lerp(2.1,out.s,k)}
+ const bob=Math.sin(t*2.4)*(t<3.1||t>21.6?4:1.5);
+ const ag=$('agent');ag.setAttribute('transform',`translate(${x.toFixed(1)} ${(y+bob).toFixed(1)}) scale(${s.toFixed(3)})`);
+ ag.style.opacity=t<3.1?eout(t/.6):1;
+ const col=t>20.8?mix(WARN,ACC,ease((t-20.8)/.6)):mix(ACC,WARN,warn);
+ $('body').setAttribute('fill',col);$('halo').setAttribute('fill',col);$('halo').setAttribute('r',(30+Math.sin(t*2.6)*3).toFixed(1));
+ const o=openness(t),g=gaze(t);
+ document.querySelectorAll('.ew').forEach(e=>e.setAttribute('ry',(5.6*o).toFixed(2)));
+ document.querySelectorAll('.pu').forEach((pu,k)=>{pu.setAttribute('cx',((k?7.5:-7.5)+g.x*2.4).toFixed(2));pu.setAttribute('cy',(-3+g.y*2.4*o).toFixed(2));pu.style.opacity=o>.3?1:0});
+ // role pill under orb
+ const rp=$('rolepill');let role=null;for(const[k,r]of ROLES)if(t>=k)role=r;
+ const rpo=Math.min(eout((t-3.85)/.35),1-ease((t-20.5)/.3));
+ const lastSwap=ROLES.reduce((m,[k])=>t>=k?k:m,0),pop=1+.18*Math.max(0,1-(t-lastSwap)/.35)*(t-lastSwap<.35?Math.sin(clamp((t-lastSwap)/.35)*Math.PI):0);
+ rp.style.opacity=role?rpo:0;rp.textContent=role||'';const ux=(C.x-x),uy=(C.y-y),ul=Math.hypot(ux,uy)||1,inw=t<20.8?s*21+62:0;rp.style.left=(x+ux/ul*inw)+'px';rp.style.top=(y+uy/ul*inw-18+(t>=20.8?s*21+20:0))+'px';
+ rp.style.transform=`translate(-50%,0) scale(${pop.toFixed(3)})`;
+ rp.style.color=warn>.5?WARN:ACC;rp.style.borderColor=warn>.5?'rgba(242,201,76,.5)':'rgba(62,224,181,.4)';
+ // DU chip
+ const du=$('du'),duo=win(t,17.35,20.35,.45,.3),dx=230,dy=150;
+ du.style.opacity=duo;du.style.left=dx+'px';du.style.top=dy+'px';du.style.transform=`translate(-50%,-50%) scale(${(.85+.15*eout((t-17.35)/.45)).toFixed(3)})`;
+ const dl=$('duline');dl.style.opacity=duo*.8;dl.setAttribute('x1',x-28);dl.setAttribute('y1',y-38);dl.setAttribute('x2',dx+40);dl.setAttribute('y2',dy+34);
+ // hook
+ $('hook').style.opacity=win(t,1.05,2.9,.45,.3);$('hook').style.transform=`translateY(${(1-eout((t-1.05)/.5))*24}px)`;
+ $('kick0').style.opacity=win(t,.5,2.9,.5,.3);
+ heads(t);card(t);
+ // outro
+ const oo=win(t,21.35,23.85,.5,.4);$('outro').style.opacity=oo;$('outro').style.transform=`translateY(${(1-eout((t-21.35)/.6))*24}px)`;
+ $('fade').style.opacity=Math.max(1-eout(t/.35),ease((t-24.0)/.45));
+};
+Promise.all([document.fonts.ready,document.fonts.load('700 60px Geist'),document.fonts.load('500 20px "Geist Mono"'),document.fonts.load('400 20px "Geist Mono"')]).then(()=>{window.__draw(0);window.__ready=true});
+const q=new URLSearchParams(location.search);if(q.has('t'))setTimeout(()=>window.__draw(+q.get('t')),300);
+</script>
+</body></html>

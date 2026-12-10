@@ -3,8 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Amind — orkestrer din egen agent-by</title>
+  <title data-t>Maideon — orkestrer din egen agent-by</title>
+  <meta name="description" data-t-content content="Maideon er et lokalt kontrollrom der én AI-agent går en playbook fra idé til lansering — og stopper før alt som koster penger.">
   <link rel="icon" href="/icon.svg">
+  <script src="/i18n.js"></script><script src="/i18n/common.en.js"></script><script src="/i18n/landing.en.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&family=Silkscreen&display=swap" rel="stylesheet">
@@ -24,10 +26,11 @@
       color-scheme:dark;
     }
     *{box-sizing:border-box}
-    html,body{margin:0;height:100%}
+    html,body{margin:0}
+    html{scroll-behavior:smooth}
     body{
-      background:radial-gradient(1200px 800px at 70% -10%, #1c1a18 0%, var(--bg) 55%);
-      color:var(--fg-1); font:14px/1.55 var(--sans); overflow:hidden;
+      background:radial-gradient(1200px 800px at 70% -10%, #1c1a18 0%, var(--bg) 55%) fixed, var(--bg);
+      color:var(--fg-1); font:14px/1.55 var(--sans); overflow-x:hidden;
       -webkit-font-smoothing:antialiased;
     }
     a{color:inherit}
@@ -46,7 +49,7 @@
     .vignette{position:fixed; inset:0; z-index:1; pointer-events:none;
       background:radial-gradient(130% 110% at 50% 40%, transparent 55%, rgba(0,0,0,.55) 100%);}
 
-    .stage{position:relative; z-index:2; height:100%; display:flex; flex-direction:column}
+    .stage{position:relative; z-index:2; min-height:100vh; display:flex; flex-direction:column}
 
     /* top bar */
     .top{display:flex; align-items:center; justify-content:space-between; padding:20px 26px}
@@ -144,7 +147,130 @@
     .foot .logos{display:flex; gap:16px; align-items:center; color:var(--fg-3)}
     .foot .logos span{font:500 12px var(--mono); color:var(--fg-3); opacity:.8; display:flex; align-items:center; gap:6px}
     .foot .logos i{width:5px;height:5px;border-radius:50%;background:var(--fg-4)}
+    .foot .logos .lg{width:13px;height:13px;flex:none;display:block}
 
+
+    /* ================= scroll-historie ================= */
+    .cue{display:flex; flex-direction:column; align-items:center; gap:8px; margin:-8px auto 22px; color:var(--fg-4);
+      font:500 10px var(--mono); text-transform:uppercase; letter-spacing:.18em; text-decoration:none}
+    .cue .ln{width:1px; height:34px; background:linear-gradient(var(--fg-4),transparent); position:relative; overflow:hidden}
+    .cue .ln::after{content:""; position:absolute; left:0; top:-40%; width:1px; height:40%; background:var(--accent); box-shadow:0 0 8px var(--accent); animation:drip 2.2s cubic-bezier(.6,0,.2,1) infinite}
+    @keyframes drip{to{top:110%}}
+    .cue:hover{color:var(--fg-2)}
+
+    .story{position:relative; z-index:2}
+    .sec{max-width:1080px; margin:0 auto; padding:120px 28px}
+    .sec-k{font:500 11px var(--mono); text-transform:uppercase; letter-spacing:.18em; color:var(--fg-4); margin-bottom:16px; display:flex; align-items:center; gap:10px}
+    .sec-k::before{content:""; width:18px; height:1px; background:var(--accent); box-shadow:0 0 8px var(--accent)}
+    .sec h2,.run h2,.end h2{font-size:clamp(30px,4.2vw,48px); line-height:1.04; letter-spacing:-.03em; margin:0 0 16px; font-weight:700; max-width:720px}
+    h2 .g{background:linear-gradient(120deg,var(--fg-1) 0%,var(--accent) 60%,var(--blue) 100%); -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent}
+    .lede{color:var(--fg-3); font-size:16.5px; max-width:560px; margin:0 0 44px}
+    .sr{opacity:0; transform:translateY(22px); filter:blur(6px); transition:opacity .9s ease, transform .9s cubic-bezier(.2,.7,.2,1), filter .9s ease}
+    .sr.on{opacity:1; transform:none; filter:none}
+
+    /* 0 · demo-video (laget med brag) */
+    .demo{max-width:1080px; margin:0 auto; padding:110px 28px 40px}
+    .demo[hidden]{display:none}
+    .vframe{position:relative; border:1px solid var(--line-2); border-radius:18px; overflow:hidden; background:#0b0a0a;
+      box-shadow:0 40px 120px rgba(0,0,0,.55), 0 0 0 1px rgba(62,224,181,.06), 0 0 80px rgba(62,224,181,.08)}
+    .vbar{display:flex; align-items:center; gap:7px; padding:11px 14px; border-bottom:1px solid var(--line); background:rgba(255,255,255,.02)}
+    .vbar i{width:9px; height:9px; border-radius:50%; background:rgba(246,244,242,.14)}
+    .vbar span{margin-left:10px; font:500 10.5px var(--mono); color:var(--fg-4); letter-spacing:.06em}
+    .vframe video{display:block; width:100%; aspect-ratio:16/9; object-fit:cover; background:#0b0a0a}
+    .vsnd{position:absolute; right:14px; bottom:14px; font:500 10.5px var(--mono); color:var(--fg-2); background:rgba(15,14,13,.7); border:1px solid var(--line-2); border-radius:14px; padding:5px 11px; cursor:pointer; backdrop-filter:blur(6px)}
+    .vsnd:hover{color:var(--fg-1)}
+
+    /* 1 · én agent går playbooken (sticky) */
+    .run{height:520vh; position:relative}
+    .run-sticky{position:sticky; top:0; height:100vh; display:grid; grid-template-columns:1fr 1fr; gap:56px; align-items:center;
+      max-width:1080px; margin:0 auto; padding:0 28px}
+    @media (max-width:860px){ .run-sticky{grid-template-columns:1fr; gap:10px; align-content:center} .run-viz{max-width:340px; margin:0 auto} }
+    .run-viz{position:relative; aspect-ratio:1; width:100%}
+    .run-viz svg{width:100%; height:100%; overflow:visible}
+    .run-copy h2{margin-bottom:12px}
+    .run-copy .lede{margin-bottom:26px}
+    .steplist{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:2px; border-left:1px solid var(--line)}
+    .steplist li{position:relative; padding:9px 0 9px 20px; color:var(--fg-4); font-size:14px; transition:color .35s ease}
+    .steplist li::before{content:""; position:absolute; left:-4px; top:15px; width:7px; height:7px; border-radius:50%; background:var(--bg-3); border:1px solid var(--line-3); transition:.35s}
+    .steplist li.done{color:var(--fg-3)}
+    .steplist li.done::before{background:var(--accent); border-color:var(--accent)}
+    .steplist li.now{color:var(--fg-1)}
+    .steplist li.now::before{background:var(--accent); border-color:var(--accent); box-shadow:0 0 0 4px color-mix(in oklch,var(--accent) 18%,transparent),0 0 12px var(--accent)}
+    .steplist li.pay.now::before{background:var(--warn); border-color:var(--warn); box-shadow:0 0 0 4px color-mix(in oklch,var(--warn) 18%,transparent),0 0 12px var(--warn)}
+    .steplist li b{font-weight:600}
+    .steplist .why{display:block; max-height:0; overflow:hidden; color:var(--fg-4); font-size:13px; transition:max-height .45s ease, margin .45s ease; margin:0}
+    .steplist li.now .why{max-height:60px; margin-top:4px}
+    .chips{display:inline-flex; gap:5px; margin-left:8px; vertical-align:1px}
+    .chips i{font:500 9.5px var(--mono); font-style:normal; padding:1px 7px; border-radius:10px; border:1px solid var(--line-2); color:var(--fg-4); transition:.35s}
+    .steplist li.now .chips i{color:var(--accent); border-color:color-mix(in oklch,var(--accent) 40%,transparent)}
+    .steplist li.pay.now .chips i{color:var(--warn); border-color:color-mix(in oklch,var(--warn) 40%,transparent)}
+    @media (max-width:860px){ .run-copy .lede{display:none} .steplist li{padding:5px 0 5px 18px; font-size:13px} .steplist li .why{display:none} }
+
+    /* 2 · playbooks */
+    .pbs{display:grid; grid-template-columns:repeat(3,1fr); gap:14px}
+    @media (max-width:860px){ .pbs{grid-template-columns:1fr} }
+    .pbc{position:relative; border-radius:16px; padding:24px 22px 22px; border:1px solid var(--line-2); overflow:hidden;
+      background:linear-gradient(180deg,rgba(40,38,36,.5),rgba(22,21,20,.4)); backdrop-filter:blur(16px);
+      box-shadow:inset 0 1px 0 rgba(255,255,255,.06); transition:border-color .3s, transform .3s, opacity .9s ease, filter .9s ease}
+    .pbc:hover{border-color:color-mix(in oklch,var(--c) 45%,var(--line-2)); transform:translateY(-3px)}
+    .pbc::before{content:""; position:absolute; inset:-1px; pointer-events:none; border-radius:16px;
+      background:radial-gradient(260px 200px at var(--mx,50%) var(--my,0%),color-mix(in oklch,var(--c) 22%,transparent),transparent 65%); opacity:0; transition:opacity .4s}
+    .pbc:hover::before{opacity:1}
+    .pbc .pk{font:500 10px var(--mono); text-transform:uppercase; letter-spacing:.16em; color:var(--c)}
+    .pbc h3{font-size:19px; margin:8px 0 6px; letter-spacing:-.01em}
+    .pbc p{color:var(--fg-4); font-size:13px; margin:0 0 20px; min-height:40px}
+    .track{position:relative; height:22px}
+    .track .rail{position:absolute; left:0; right:0; top:10px; height:1px; background:var(--line-2)}
+    .track .fill{position:absolute; left:0; top:10px; height:1px; width:0; background:var(--c); box-shadow:0 0 8px var(--c)}
+    .track .d{position:absolute; top:7px; width:7px; height:7px; border-radius:50%; background:var(--bg-2); border:1px solid var(--line-3); transform:translateX(-50%); transition:background .3s, border-color .3s}
+    .track .d.on{background:var(--c); border-color:var(--c)}
+    .track .d.pay{border-color:color-mix(in oklch,var(--warn) 60%,transparent)}
+    .track .o{position:absolute; top:3px; left:0; width:15px; height:15px; border-radius:50%; background:var(--c); transform:translateX(-50%); box-shadow:0 0 14px var(--c)}
+    .pbc .meta{display:flex; justify-content:space-between; margin-top:14px; font:500 10px var(--mono); color:var(--fg-4); text-transform:uppercase; letter-spacing:.1em}
+    .pbc.new{border-style:dashed; background:transparent}
+    .pbc.new .plus{width:38px; height:38px; border-radius:50%; border:1px dashed var(--line-3); display:grid; place-items:center; color:var(--fg-3); font-size:20px; margin-top:6px}
+
+    /* 3 · kartet */
+    .map{position:relative; border:1px solid var(--line-2); border-radius:20px; overflow:hidden;
+      background:radial-gradient(600px 380px at 50% 50%,rgba(38,36,34,.55),rgba(14,13,12,.5)); backdrop-filter:blur(10px)}
+    .map svg{display:block; width:100%; height:auto}
+    .map .lk{fill:none; stroke:rgba(246,244,242,.16); stroke-width:1; stroke-dasharray:var(--len); stroke-dashoffset:var(--len); transition:stroke-dashoffset 1.6s cubic-bezier(.6,0,.2,1)}
+    .map.on .lk{stroke-dashoffset:0}
+    .map .nd{opacity:0; transform-box:fill-box; transform-origin:center; transform:scale(.6); transition:opacity .6s ease, transform .6s cubic-bezier(.2,.8,.2,1.2)}
+    .map.on .nd{opacity:1; transform:none}
+    .map .pulse-dot{opacity:0; transition:opacity .6s ease 1.4s}
+    .map.on .pulse-dot{opacity:1}
+    .map text{font-family:var(--mono); font-size:11px; fill:var(--fg-3); letter-spacing:.04em}
+    .map text.grp{font-size:9.5px; fill:var(--fg-4); letter-spacing:.18em; text-transform:uppercase}
+    .legend2{display:flex; gap:22px; flex-wrap:wrap; margin-top:16px; font:500 10px var(--mono); text-transform:uppercase; letter-spacing:.12em; color:var(--fg-4)}
+    .legend2 span{display:flex; align-items:center; gap:8px}
+    .legend2 i{width:8px; height:8px; border-radius:50%}
+
+    /* 4 · trygghet */
+    .safe{display:grid; grid-template-columns:repeat(3,1fr); gap:14px}
+    @media (max-width:860px){ .safe{grid-template-columns:1fr} }
+    .sf{border-top:1px solid var(--line-2); padding:22px 4px 0}
+    .sf .n{font:500 32px var(--mono); letter-spacing:-.02em; color:var(--fg-1)}
+    .sf .n em{font-style:normal; color:var(--c)}
+    .sf b{display:block; margin:8px 0 6px; font-size:15px}
+    .sf p{color:var(--fg-4); font-size:13.5px; margin:0}
+
+    /* 5 · avslutning */
+    .end{text-align:center; padding:140px 28px 120px; position:relative; z-index:2}
+    .end h2,.end .lede{margin-inline:auto}
+    .end .btns{display:flex; gap:12px; justify-content:center; flex-wrap:wrap}
+    .end .enter{display:inline-flex; padding:13px 22px}
+    .ghost{display:inline-flex; align-items:center; gap:8px; padding:12px 20px; border-radius:10px; border:1px solid var(--line-2); color:var(--fg-2); text-decoration:none; font-size:14px; background:rgba(255,255,255,.02); transition:border-color .2s, background .2s}
+    .ghost:hover{border-color:var(--line-3); background:rgba(255,255,255,.05)}
+    .endfoot{border-top:1px solid var(--line); padding:22px 28px 34px; display:flex; justify-content:space-between; max-width:1080px; margin:0 auto;
+      font:500 10.5px var(--mono); color:var(--fg-4); text-transform:uppercase; letter-spacing:.12em}
+
+    @media (prefers-reduced-motion:reduce){
+      html{scroll-behavior:auto}
+      .sr{opacity:1; transform:none; filter:none}
+      .cue .ln::after{animation:none}
+      .map .lk{stroke-dashoffset:0; transition:none} .map .nd{opacity:1; transform:none}
+    }
     @media (prefers-reduced-motion:reduce){
       .chip i{animation:none}
       .reveal{opacity:1; transform:none; filter:none}
@@ -156,67 +282,194 @@
   <div class="grid-overlay"></div>
   <div class="vignette"></div>
 
-  <div class="stage">
+  <div class="stage" id="top">
     <header class="top reveal" data-d="0">
-      <div class="brand"><span class="brand-mark">A</span> Amind <em>lokal</em></div>
+      <div class="brand"><span class="brand-mark">M</span> Maideon <em data-t>lokal</em></div>
       <div class="top-right">
-        <span class="chip"><i></i> Kjører på din maskin</span>
-        <span class="chip" style="color:var(--fg-4)">Gratis · åpen</span>
+        <span class="chip" data-t><i></i> Kjører på din maskin</span>
+        <span class="chip" style="color:var(--fg-4)" data-t>Gratis · åpen</span>
+        <span id="langSw"></span>
       </div>
     </header>
 
     <main class="center">
       <div class="hero">
         <div class="copy">
-          <div class="kicker reveal" data-d="1">Kontrollrommet for AI-agenter</div>
-          <h1 class="reveal" data-d="2">Orkestrer din egen <span class="g">agent-by</span>.</h1>
-          <p class="reveal" data-d="3">Koble på din AI-agent, GitHub, Cloudflare og e-post — så bygger, tester og klargjør agentene prosjektene dine for lansering. Alt kjører lokalt. Du eier alt.</p>
+          <div class="kicker reveal" data-d="1" data-t>Kontrollrommet for AI-agenter</div>
+          <h1 class="reveal" data-d="2" data-t>Orkestrer din egen <span class="g">agent-by</span>.</h1>
+          <p class="reveal" data-d="3" data-t>Koble på AI-modellene dine — Claude, GPT, Gemini eller OpenCode med NVIDIA — pluss GitHub, Cloudflare og e-post — så bygger, tester og klargjør agentene prosjektene dine for lansering. Alt kjører lokalt. Du eier alt.</p>
           <ul class="ticks reveal" data-d="4">
-            <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6 9 17l-5-5"/></svg> Din agent, dine nøkler — ingenting forlater maskinen</li>
-            <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6 9 17l-5-5"/></svg> Faste standarder: testing, sikkerhet, personvern</li>
-            <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6 9 17l-5-5"/></svg> Går tom for tokens? Faller over på din lokale modell</li>
+            <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6 9 17l-5-5"/></svg> <span data-t>Din agent, dine nøkler — ingenting forlater maskinen</span></li>
+            <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6 9 17l-5-5"/></svg> <span data-t>Faste standarder: testing, sikkerhet, personvern</span></li>
+            <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6 9 17l-5-5"/></svg> <span data-t>Går tom for tokens? Faller over på din lokale modell</span></li>
           </ul>
         </div>
 
         <div class="card reveal" data-d="3" id="card">
-          <div class="card-head"><span class="dot"></span><span>Logg inn</span></div>
-          <h2>Velkommen til byen</h2>
-          <p class="sub">Logg inn for å koble på verktøyene dine. Ny her? Gå inn så viser vi deg rundt.</p>
+          <div class="card-head"><span class="dot"></span><span data-t>Logg inn</span></div>
+          <h2 data-t>Velkommen til byen</h2>
+          <p class="sub" data-t>Logg inn for å koble på verktøyene dine. Ny her? Gå inn så viser vi deg rundt.</p>
           <div class="auth">
             <button class="oauth" data-auth="google">
               <svg width="17" height="17" viewBox="0 0 24 24"><path fill="#EA4335" d="M12 10.8V14h4.5c-.2 1.2-1.5 3.5-4.5 3.5-2.7 0-4.9-2.2-4.9-5s2.2-5 4.9-5c1.5 0 2.6.7 3.2 1.2l2.2-2.1C16.6 3.3 14.5 2.4 12 2.4 6.9 2.4 2.8 6.5 2.8 11.6S6.9 20.8 12 20.8c5.3 0 8.8-3.7 8.8-8.9 0-.6-.1-1-.2-1.5H12z"/></svg>
-              Fortsett med Google
+              <span data-t>Fortsett med Google</span>
             </button>
             <button class="oauth" data-auth="github">
               <svg width="17" height="17" viewBox="0 0 24 24" fill="#fff"><path d="M12 2C6.5 2 2 6.5 2 12c0 4.4 2.9 8.2 6.8 9.5.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.6 2.4 1.1 3 .9.1-.7.4-1.1.6-1.4-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.7 1a9.4 9.4 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1 .5 1.4.2 2.4.1 2.7.6.7 1 1.6 1 2.7 0 3.9-2.4 4.7-4.6 5 .4.3.7.9.7 1.9v2.8c0 .3.2.6.7.5C19.1 20.2 22 16.4 22 12c0-5.5-4.5-10-10-10z"/></svg>
-              Fortsett med GitHub
+              <span data-t>Fortsett med GitHub</span>
             </button>
-            <div class="divider">eller</div>
+            <div class="divider" data-t>eller</div>
             <button class="enter" data-auth="demo">
-              Gå inn og se deg rundt
+              <span data-t>Gå inn og se deg rundt</span>
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
             </button>
           </div>
-          <p class="fine">Ved å gå inn godtar du at alt kjører lokalt på din maskin.<br>Ingen data sendes til oss. <a href="#">Slik fungerer det →</a></p>
+          <div id="ghBox"></div>
+          <p class="fine" data-t>Ved å gå inn godtar du at alt kjører lokalt på din maskin.<br>Ingen data sendes til oss. <a href="#">Slik fungerer det →</a></p>
         </div>
       </div>
     </main>
 
+    <a class="cue reveal" data-d="5" href="#run"><span data-t>Se hvordan det virker</span><span class="ln"></span></a>
+
     <footer class="foot reveal" data-d="5">
-      <span class="lbl">Kobler på</span>
+      <span class="lbl" data-t>Kobler på</span>
       <div class="logos">
-        <span><i></i> AI-agent</span>
+        <span><svg class="lg" viewBox="0 0 24 24" fill="#D97757"><path d="m4.7144 15.9555 4.7174-2.6471.079-.2307-.079-.1275h-.2307l-.7893-.0486-2.6956-.0729-2.3375-.0971-2.2646-.1214-.5707-.1215-.5343-.7042.0546-.3522.4797-.3218.686.0608 1.5179.1032 2.2767.1578 1.6514.0972 2.4468.255h.3886l.0546-.1579-.1336-.0971-.1032-.0972L6.973 9.8356l-2.55-1.6879-1.3356-.9714-.7225-.4918-.3643-.4614-.1578-1.0078.6557-.7225.8803.0607.2246.0607.8925.686 1.9064 1.4754 2.4893 1.8336.3643.3035.1457-.1032.0182-.0728-.164-.2733-1.3539-2.4467-1.445-2.4893-.6435-1.032-.17-.6194c-.0607-.255-.1032-.4674-.1032-.7285L6.287.1335 6.6997 0l.9957.1336.419.3642.6192 1.4147 1.0018 2.2282 1.5543 3.0296.4553.8985.2429.8318.091.255h.1579v-.1457l.1275-1.706.2368-2.0947.2307-2.6957.0789-.7589.3764-.9107.7468-.4918.5828.2793.4797.686-.0668.4433-.2853 1.8517-.5586 2.9021-.3643 1.9429h.2125l.2429-.2429.9835-1.3053 1.6514-2.0643.7286-.8196.85-.9046.5464-.4311h1.0321l.759 1.1293-.34 1.1657-1.0625 1.3478-.8804 1.1414-1.2628 1.7-.7893 1.36.0729.1093.1882-.0183 2.8535-.607 1.5421-.2794 1.8396-.3157.8318.3886.091.3946-.3278.8075-1.967.4857-2.3072.4614-3.4364.8136-.0425.0304.0486.0607 1.5482.1457.6618.0364h1.621l3.0175.2247.7892.522.4736.6376-.079.4857-1.2142.6193-1.6393-.3886-3.825-.9107-1.3113-.3279h-.1822v.1093l1.0929 1.0686 2.0035 1.8092 2.5075 2.3314.1275.5768-.3218.4554-.34-.0486-2.2039-1.6575-.85-.7468-1.9246-1.621h-.1275v.17l.4432.6496 2.3436 3.5214.1214 1.0807-.17.3521-.6071.2125-.6679-.1214-1.3721-1.9246L14.38 17.959l-1.1414-1.9428-.1397.079-.674 7.2552-.3156.3703-.7286.2793-.6071-.4614-.3218-.7468.3218-1.4753.3886-1.9246.3157-1.53.2853-1.9004.17-.6314-.0121-.0425-.1397.0182-1.4328 1.9672-2.1796 2.9446-1.7243 1.8456-.4128.164-.7164-.3704.0667-.6618.4008-.5889 2.386-3.0357 1.4389-1.882.929-1.0868-.0062-.1579h-.0546l-6.3385 4.1164-1.1293.1457-.4857-.4554.0608-.7467.2307-.2429 1.9064-1.3114Z"/></svg> Claude</span>
+        <span><svg class="lg" viewBox="0 0 24 24" fill="#f6f4f2"><path d="M22.2819 9.8211a5.9847 5.9847 0 0 0-.5157-4.9108 6.0462 6.0462 0 0 0-6.5098-2.9A6.0651 6.0651 0 0 0 4.9807 4.1818a5.9847 5.9847 0 0 0-3.9977 2.9 6.0462 6.0462 0 0 0 .7427 7.0966 5.98 5.98 0 0 0 .511 4.9107 6.051 6.051 0 0 0 6.5146 2.9001A5.9847 5.9847 0 0 0 13.2599 24a6.0557 6.0557 0 0 0 5.7718-4.2058 5.9894 5.9894 0 0 0 3.9977-2.9001 6.0557 6.0557 0 0 0-.7475-7.0729zm-9.022 12.6081a4.4755 4.4755 0 0 1-2.8764-1.0408l.1419-.0804 4.7783-2.7582a.7948.7948 0 0 0 .3927-.6813v-6.7369l2.02 1.1686a.071.071 0 0 1 .038.052v5.5826a4.504 4.504 0 0 1-4.4945 4.4944zm-9.6607-4.1254a4.4708 4.4708 0 0 1-.5346-3.0137l.142.0852 4.783 2.7582a.7712.7712 0 0 0 .7806 0l5.8428-3.3685v2.3324a.0804.0804 0 0 1-.0332.0615L9.74 19.9502a4.4992 4.4992 0 0 1-6.1408-1.6464zM2.3408 7.8956a4.485 4.485 0 0 1 2.3655-1.9728V11.6a.7664.7664 0 0 0 .3879.6765l5.8144 3.3543-2.0201 1.1685a.0757.0757 0 0 1-.071 0l-4.8303-2.7865A4.504 4.504 0 0 1 2.3408 7.872zm16.5963 3.8558L13.1038 8.364 15.1192 7.2a.0757.0757 0 0 1 .071 0l4.8303 2.7913a4.4944 4.4944 0 0 1-.6765 8.1042v-5.6772a.79.79 0 0 0-.407-.667zm2.0107-3.0231l-.142-.0852-4.7735-2.7818a.7759.7759 0 0 0-.7854 0L9.409 9.2297V6.8974a.0662.0662 0 0 1 .0284-.0615l4.8303-2.7866a4.4992 4.4992 0 0 1 6.6802 4.66zM8.3065 12.863l-2.02-1.1638a.0804.0804 0 0 1-.038-.0567V6.0742a4.4992 4.4992 0 0 1 7.3757-3.4537l-.142.0805L8.704 5.459a.7948.7948 0 0 0-.3927.6813zm1.0976-2.3654l2.602-1.4998 2.6069 1.4998v2.9994l-2.5974 1.4997-2.6067-1.4997Z"/></svg> GPT</span>
+        <span><svg class="lg" viewBox="0 0 24 24"><defs><linearGradient id="gemf" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#4285F4"/><stop offset=".55" stop-color="#9B72CB"/><stop offset="1" stop-color="#D96570"/></linearGradient></defs><path fill="url(#gemf)" d="M11.04 19.32Q12 21.51 12 24q0-2.49.93-4.68.96-2.19 2.58-3.81t3.81-2.55Q21.51 12 24 12q-2.49 0-4.68-.93a12.3 12.3 0 0 1-3.81-2.58 12.3 12.3 0 0 1-2.58-3.81Q12 2.49 12 0q0 2.49-.96 4.68-.93 2.19-2.55 3.81a12.3 12.3 0 0 1-3.81 2.58Q2.49 12 0 12q2.49 0 4.68.96 2.19.93 3.81 2.55t2.55 3.81"/></svg> Gemini</span>
+        <span><svg class="lg" viewBox="0 0 24 24" fill="#f6f4f2"><path d="M22 24H2V0h20zM17 4.8H7v14.4h10z"/></svg><svg class="lg" viewBox="0 0 24 24" fill="#76B900"><path d="M8.948 8.798v-1.43a6.7 6.7 0 0 1 .424-.018c3.922-.124 6.493 3.374 6.493 3.374s-2.774 3.851-5.75 3.851c-.398 0-.787-.062-1.158-.185v-4.346c1.528.185 1.837.857 2.747 2.385l2.04-1.714s-1.492-1.952-4-1.952a6.016 6.016 0 0 0-.796.035m0-4.735v2.138l.424-.027c5.45-.185 9.01 4.47 9.01 4.47s-4.08 4.964-8.33 4.964c-.37 0-.733-.035-1.095-.097v1.325c.3.035.61.062.91.062 3.957 0 6.82-2.023 9.593-4.408.459.371 2.34 1.263 2.73 1.652-2.633 2.208-8.772 3.984-12.253 3.984-.335 0-.653-.018-.971-.053v1.864H24V4.063zm0 10.326v1.131c-3.657-.654-4.673-4.46-4.673-4.46s1.758-1.944 4.673-2.262v1.237H8.94c-1.528-.186-2.73 1.245-2.73 1.245s.68 2.412 2.739 3.11M2.456 10.9s2.164-3.197 6.5-3.533V6.201C4.153 6.59 0 10.653 0 10.653s2.35 6.802 8.948 7.42v-1.237c-4.84-.6-6.492-5.936-6.492-5.936z"/></svg> OpenCode · NVIDIA</span>
         <span><i></i> GitHub</span>
         <span><i></i> Cloudflare</span>
-        <span><i></i> E-post</span>
-        <span><i></i> Lokal modell</span>
+        <span data-t><i></i> E-post</span>
+        <span data-t><i></i> Lokal modell</span>
       </div>
     </footer>
   </div>
 
+  <div class="story">
+    <!-- 0 · Se agenten jobbe (video laget med brag) -->
+    <section class="demo" id="demo" hidden>
+      <div class="sec-k sr" data-t>Se det i praksis</div>
+      <h2 class="sr" data-t>25 sekunder med<br><span class="g">agenten på jobb.</span></h2>
+      <p class="lede sr" data-t>Den oppretter prosjektet, committer til GitHub-repoet ditt, tester, sjekker sikkerhet og personvern — og stopper før noe koster penger.</p>
+      <div class="vframe sr">
+        <div class="vbar"><i></i><i></i><i></i><span data-t>maideon · kontrollrommet</span></div>
+        <video id="demoVid" muted loop playsinline preload="metadata"></video>
+        <button type="button" class="vsnd" id="vSnd" data-t>Lyd på</button>
+      </div>
+    </section>
+
+    <!-- 1 · Én agent går playbooken -->
+    <section class="run" id="run">
+      <div class="run-sticky">
+        <div class="run-viz">
+          <svg viewBox="0 0 520 520" id="runSvg" aria-hidden="true">
+            <defs>
+              <radialGradient id="rg" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#3ee0b5" stop-opacity=".14"/><stop offset="1" stop-color="#3ee0b5" stop-opacity="0"/></radialGradient>
+            </defs>
+            <circle cx="260" cy="260" r="250" fill="url(#rg)"/>
+            <circle cx="260" cy="260" r="196" fill="none" stroke="rgba(246,244,242,.1)" stroke-width="1"/>
+            <circle cx="260" cy="260" r="196" fill="none" stroke="#3ee0b5" stroke-width="2" stroke-linecap="round"
+              id="runArc" transform="rotate(-90 260 260)" stroke-dasharray="0 2000" style="filter:drop-shadow(0 0 6px #3ee0b5)"/>
+            <circle cx="260" cy="260" r="150" fill="none" stroke="rgba(246,244,242,.06)" stroke-dasharray="2 6"/>
+            <g id="runNodes"></g>
+            <g text-anchor="middle">
+              <text x="260" y="236" id="runNum" style="font:500 12px 'Geist Mono',monospace;fill:#93908d;letter-spacing:.18em">STEG 01 / 09</text>
+              <text x="260" y="272" id="runTitle" style="font:700 28px Geist,sans-serif;fill:#f6f4f2;letter-spacing:-.02em">Prompt</text>
+              <text x="260" y="300" id="runRole" style="font:500 11.5px 'Geist Mono',monospace;fill:#3ee0b5">du skriver målet</text>
+            </g>
+            <g id="runAgent" transform="translate(260 64)">
+              <circle r="30" fill="#3ee0b5" opacity=".16" id="runHalo"/>
+              <circle r="21" fill="#3ee0b5" id="runBody" style="filter:drop-shadow(0 0 14px #3ee0b5)"/>
+              <g id="runEyes">
+                <ellipse cx="-7.5" cy="-3" rx="5.6" ry="5.6" fill="#fbfaf8" class="eyeW"/>
+                <ellipse cx="7.5" cy="-3" rx="5.6" ry="5.6" fill="#fbfaf8" class="eyeW"/>
+                <circle cx="-7.5" cy="-3" r="2.9" fill="#121110" class="pup"/>
+                <circle cx="7.5" cy="-3" r="2.9" fill="#121110" class="pup"/>
+              </g>
+            </g>
+          </svg>
+        </div>
+        <div class="run-copy">
+          <div class="sec-k" data-t>Konseptet</div>
+          <h2 data-t>Én agent.<br><span class="g">Én playbook.</span></h2>
+          <p class="lede" data-t>Du gir agenten et mål. Den går playbooken steg for steg, tar på seg riktig rolle og skill der det trengs, og stopper før alt som koster penger.</p>
+          <ol class="steplist" id="stepList"></ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2 · Playbooks -->
+    <section class="sec">
+      <div class="sec-k sr">Playbooks</div>
+      <h2 class="sr" data-t>Bytt playbook,<br><span class="g">ikke agent.</span></h2>
+      <p class="lede sr" data-t>En playbook er oppskriften fra idé til lansering. Samme agent kan gå en nettside, en app eller din egen løype. Testing, sikkerhet og personvern følger med i alle.</p>
+      <div class="pbs">
+        <div class="pbc sr" style="--c:#3ee0b5" data-steps="15" data-pay="12,13,14">
+          <div class="pk" data-t>Nettside · Cloudflare</div><h3>web-cloudflare</h3>
+          <p data-t>Blueprint, PRD, design, MVP, test, sikkerhet, deploy og eget domene.</p>
+          <div class="track"></div><div class="meta"><span data-t>15 steg</span><span data-t>3 betal-sperrer</span></div>
+        </div>
+        <div class="pbc sr" style="--c:#b07cff" data-steps="14" data-pay="10,11,12,13">
+          <div class="pk">App · Expo</div><h3>app-expo</h3>
+          <p data-t>Fra app-blueprint til butikktekster, EAS-bygg og innsending til review.</p>
+          <div class="track"></div><div class="meta"><span data-t>14 steg</span><span data-t>4 betal-sperrer</span></div>
+        </div>
+        <div class="pbc new sr" style="--c:#f2c94c">
+          <div class="pk" data-t>Din egen</div><h3 data-t>Lag en playbook</h3>
+          <p data-t>Skriv stegene dine i én fil. Agenten følger dem på samme måte.</p>
+          <div class="plus">+</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3 · Kartet -->
+    <section class="sec">
+      <div class="sec-k sr" data-t>Kartet</div>
+      <h2 class="sr" data-t>Alt kobles til<br><span class="g">én agent.</span></h2>
+      <p class="lede sr" data-t>Velg hvilke modeller som tenker, hvilke verktøy som får handle, og hvilke standarder som alltid sjekkes. Agenten står i midten og holder oversikten.</p>
+      <div class="map sr" id="map"><svg viewBox="0 0 1000 540" id="mapSvg"></svg></div>
+      <div class="legend2 sr">
+        <span><i style="background:#D97757"></i><span data-t>Modeller</span></span>
+        <span><i style="background:#5aa9ff"></i><span data-t>Verktøy</span></span>
+        <span><i style="background:#b07cff"></i><span data-t>Standarder</span></span>
+        <span><i style="background:#f2c94c"></i><span data-t>Du godkjenner</span></span>
+      </div>
+    </section>
+
+    <!-- 4 · Kontroll -->
+    <section class="sec">
+      <div class="sec-k sr" data-t>Du har kontrollen</div>
+      <h2 class="sr" data-t>Den jobber.<br><span class="g">Du bestemmer.</span></h2>
+      <p class="lede sr" data-t>Agenten gjør det tunge arbeidet. Det som koster penger eller ikke kan angres, venter alltid på ditt ja.</p>
+      <div class="safe">
+        <div class="sf sr" style="--c:#f2c94c"><div class="n" data-t><em>0</em> kr</div><b data-t>uten ditt ja</b><p data-t>Domene, butikk-kontoer og live betaling legges i innboksen din. Ingenting kjøpes automatisk.</p></div>
+        <div class="sf sr" style="--c:#3ee0b5"><div class="n" data-t><em>$10</em>/døgn</div><b data-t>budsjettvakt</b><p data-t>Når dagsbudsjettet er brukt, stopper nye kjøringer til du hever det eller døgnet er over.</p></div>
+        <div class="sf sr" style="--c:#5aa9ff"><div class="n"><em>127</em>.0.0.1</div><b data-t>kjører lokalt</b><p data-t>Alt ligger på din maskin. Går skytokenene tomme, tar en lokal modell over.</p></div>
+      </div>
+    </section>
+
+    <!-- 5 · Avslutning -->
+    <section class="end">
+      <div class="sec-k sr" style="justify-content:center" data-t>Klar?</div>
+      <h2 class="sr" data-t>Gi agenten<br><span class="g">ditt første mål.</span></h2>
+      <p class="lede sr" data-t>Koble på modellene dine og se den gå playbooken live.</p>
+      <div class="btns sr">
+        <button class="enter" data-auth="demo"><span data-t>Gå inn og se deg rundt</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        <a class="ghost" href="#top" data-t>Til innlogging ↑</a>
+      </div>
+    </section>
+    <div class="endfoot"><span data-t>Maideon · lokal</span><span data-t>Én agent · mange playbooks</span></div>
+  </div>
+
+  <script src="/gh-connect.js"></script>
   <script type="module">
     import * as THREE from 'three';
     const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const T = window.T || ((s,v)=>v?String(s).replace(/\{(\w+)\}/g,(m,k)=>k in v?v[k]:m):s);
+    { const sw=document.getElementById('langSw'); if(sw && window.I18N) sw.innerHTML=I18N.switcher(); }
 
     /* ---------- entrance motion ---------- */
     const reveals = [...document.querySelectorAll('.reveal')];
@@ -359,20 +612,199 @@
     }
     frame();
 
+
+    /* ================= scroll-historie ================= */
+    // Bakgrunnen dempes når du scroller, så seksjonene står rent.
+    const bgEl=document.getElementById('bg');
+    const dim=()=>{ const k=Math.min(scrollY/innerHeight,1); bgEl.style.opacity=String(1-k*.72); };
+    addEventListener('scroll', dim, {passive:true}); dim();
+
+    // Seksjoner glir inn
+    const io=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('on'); io.unobserve(e.target); } }),{threshold:.18, rootMargin:'0px 0px -8% 0px'});
+    document.querySelectorAll('.sr').forEach((el,i)=>{ el.style.transitionDelay=((i%4)*80)+'ms'; io.observe(el); });
+
+    // 1 · Én agent går playbooken, styrt av scroll
+    const STEPS=[
+      {t:T('Prompt'),    r:T('du skriver målet'),              why:T('Ett mål, med dine egne ord.'),                                c:[]},
+      {t:T('Validér'),   r:T('rolle: produktsjef'),            why:T('Er ideen verdt å bygge? Lisens, risiko og marked sjekkes.'),  c:['validate']},
+      {t:T('PRD'),       r:T('rolle: produktsjef'),            why:T('Hva som bygges og hvorfor, skrevet ned før kode.'),           c:['prd']},
+      {t:T('Design'),    r:T('rolle: designer'),               why:T('Designsystemet ditt og en MiroFish-test av brukerne.'),       c:['design','mirofish']},
+      {t:T('Bygg'),      r:T('rolle: bygger'),                 why:T('MVP-en bygges i prosjektmappa di.'),                           c:['mvp']},
+      {t:T('Test'),      r:T('rolle: tester'),                 why:T('Testene må være grønne, og pre-launch-QA går gjennom.'),      c:['qa']},
+      {t:T('Sikkerhet'), r:T('rolle: sikkerhetsvakt'),         why:T('Sikkerhet, personvern og vern mot reversering.'),             c:['security','bla']},
+      {t:T('Deploy'),    r:T('verktøy: GitHub · Cloudflare'),  why:T('Privat repo, database og preview-deploy på gratis-laget.'),   c:['repo','deploy']},
+      {t:T('Lansering'), r:T('stopp: du godkjenner'),          why:T('Domene, butikk og betaling venter på ditt ja.'),              c:['brag',T('betal')], pay:true}
+    ];
+    const list=document.getElementById('stepList');
+    list.innerHTML=STEPS.map(s=>`<li class="${s.pay?'pay':''}"><b>${s.t}</b>${s.c.length?`<span class="chips">${s.c.map(c=>`<i>${c}</i>`).join('')}</span>`:''}<span class="why">${s.why}</span></li>`).join('');
+    const lis=[...list.children];
+    const NS='http://www.w3.org/2000/svg', C=260, RR=196, n=STEPS.length;
+    const ACC='#3ee0b5', WARN='#f2c94c';
+    const nodesG=document.getElementById('runNodes');
+    // Stegene ligger på ringen; siste steg ender like før toppen igjen.
+    const angOf=p=> -Math.PI/2 + (p/n)*Math.PI*2;
+    const nodeEls=STEPS.map((s,i)=>{
+      const a=angOf(i), x=C+Math.cos(a)*RR, y=C+Math.sin(a)*RR;
+      const lx=C+Math.cos(a)*(RR+36), ly=C+Math.sin(a)*(RR+36)+4;
+      const g=document.createElementNS(NS,'g');
+      g.innerHTML=`<circle cx="${x}" cy="${y}" r="13" fill="#121110"/><circle cx="${x}" cy="${y}" r="6" fill="#2a2928" stroke="rgba(246,244,242,.3)" stroke-width="1" class="nd-c"/>`
+        +`<text x="${lx}" y="${ly}" text-anchor="middle" style="font:500 10.5px 'Geist Mono',monospace;fill:#6d6a67;transition:fill .3s" class="nd-t">${s.t}</text>`;
+      nodesG.appendChild(g); return g;
+    });
+    const arc=document.getElementById('runArc'), circ=2*Math.PI*RR;
+    const agentG=document.getElementById('runAgent'), halo=document.getElementById('runHalo'), body=document.getElementById('runBody');
+    const runSec=document.getElementById('run');
+    let prog=0, shown=-1;
+    function runUpdate(){
+      const r=runSec.getBoundingClientRect(), total=runSec.offsetHeight-innerHeight;
+      prog=Math.min(Math.max(-r.top/total,0),1);
+      const pos=prog*(n-1), i=Math.round(pos), pay=STEPS[i].pay, col=pay?WARN:ACC;
+      arc.setAttribute('stroke-dasharray', `${(pos/n)*circ} ${circ}`);
+      nodeEls.forEach((g,k)=>{
+        const c=g.querySelector('.nd-c'), t=g.querySelector('.nd-t'), on=k<=i, kc=STEPS[k].pay&&k===i?WARN:ACC;
+        c.setAttribute('fill', on?kc:'#2a2928'); c.setAttribute('stroke', on?kc:'rgba(246,244,242,.3)'); c.setAttribute('r', k===i?8:6);
+        t.style.fill = k===i?'#f6f4f2':(on?'#93908d':'#6d6a67');
+      });
+      if(i!==shown){
+        shown=i; const s=STEPS[i];
+        document.getElementById('runNum').textContent=T('STEG {a} / {b}',{a:String(i+1).padStart(2,'0'), b:String(n).padStart(2,'0')});
+        document.getElementById('runTitle').textContent=s.t;
+        const role=document.getElementById('runRole'); role.textContent=s.r; role.style.fill=col;
+        body.setAttribute('fill',col); body.style.filter=`drop-shadow(0 0 14px ${col})`; halo.setAttribute('fill',col);
+        lis.forEach((li,k)=>{ li.classList.toggle('done',k<i); li.classList.toggle('now',k===i); });
+      }
+    }
+    addEventListener('scroll', runUpdate, {passive:true}); addEventListener('resize', runUpdate); runUpdate();
+
+    // Agenten glir langs ringen. Øynene ser seg rundt og blunker.
+    let ax=C, ay=C-RR, gz={x:0,y:0}, look={x:0,y:0}, lookT=0, blinkT=performance.now()+2500;
+    const pups=[...document.querySelectorAll('#runEyes .pup')], whites=[...document.querySelectorAll('#runEyes .eyeW')];
+    function agentFrame(now){
+      const a=angOf(prog*(n-1));
+      const tx=C+Math.cos(a)*RR, ty=C+Math.sin(a)*RR;
+      ax+=(tx-ax)*(reduce?1:.14); ay+=(ty-ay)*(reduce?1:.14);
+      agentG.setAttribute('transform',`translate(${ax.toFixed(1)} ${ay.toFixed(1)})`);
+      if(now>lookT){ const q=Math.random()*Math.PI*2, d=.4+Math.random()*.6; look={x:Math.cos(q)*d,y:Math.sin(q)*d*.8}; lookT=now+500+Math.random()*1600; }
+      gz.x+=(look.x-gz.x)*.12; gz.y+=(look.y-gz.y)*.12;
+      let open=1; const bt=now-blinkT;
+      if(!reduce && bt>0){ open=bt<140?Math.abs(1-bt/70):1; if(bt>=140) blinkT=now+2500+Math.random()*3500; }
+      open=Math.max(.08,open);
+      whites.forEach(w=>w.setAttribute('ry',(5.6*open).toFixed(2)));
+      pups.forEach((p,k)=>{ const cx=k?7.5:-7.5; p.setAttribute('cx',(cx+gz.x*2.4).toFixed(2)); p.setAttribute('cy',(-3+gz.y*2.4*open).toFixed(2)); p.style.opacity=open>.3?1:0; });
+      halo.setAttribute('r', (30+Math.sin(now/420)*3).toFixed(1));
+      requestAnimationFrame(agentFrame);
+    }
+    requestAnimationFrame(agentFrame);
+
+    // 2 · Playbook-kort: en liten kule går løypa og stopper ved første betal-sperre
+    document.querySelectorAll('.pbc[data-steps]').forEach(card=>{
+      const n2=+card.dataset.steps, pay=new Set((card.dataset.pay||'').split(',').map(Number));
+      const tr=card.querySelector('.track');
+      tr.innerHTML='<span class="rail"></span><span class="fill"></span>'+Array.from({length:n2},(_,k)=>`<span class="d ${pay.has(k)?'pay':''}" style="left:${(k/(n2-1))*100}%"></span>`).join('')+'<span class="o"></span>';
+      const fill=tr.querySelector('.fill'), o=tr.querySelector('.o'), ds=[...tr.querySelectorAll('.d')];
+      const stopAt=Math.min(...pay);
+      let k=0, timer=null, hold=0;
+      const show=()=>{ const pct=(k/(n2-1))*100; o.style.left=pct+'%'; fill.style.width=pct+'%'; ds.forEach((d,j)=>d.classList.toggle('on', j<=k));
+        o.style.background = k===stopAt ? '#f2c94c' : ''; o.style.boxShadow = k===stopAt ? '0 0 14px #f2c94c' : ''; };
+      const tick=()=>{
+        if(k===stopAt){ if(++hold<4) return; hold=0; k=0; o.style.transition=fill.style.transition='none'; show(); return; }
+        k++; o.style.transition=fill.style.transition='left .5s cubic-bezier(.2,.7,.2,1), width .5s cubic-bezier(.2,.7,.2,1)'; show();
+      };
+      show();
+      new IntersectionObserver(es=>es.forEach(e=>{ clearInterval(timer); if(e.isIntersecting && !reduce) timer=setInterval(tick,600); }),{threshold:.4}).observe(card);
+      card.addEventListener('pointermove',e=>{ const r=card.getBoundingClientRect(); card.style.setProperty('--mx',((e.clientX-r.left)/r.width*100)+'%'); card.style.setProperty('--my',((e.clientY-r.top)/r.height*100)+'%'); });
+    });
+
+    // 3 · Kartet over oppsettet
+    (function map(){
+      const svg=document.getElementById('mapSvg'), cx=500, cy=250;
+      const G=[
+        {k:T('Modeller'), x:110, items:[['Claude','#D97757'],['GPT','#f6f4f2'],['Gemini','#9B72CB'],['OpenCode · NVIDIA','#76B900'],[T('Lokal · Ollama'),'#e8c37a']]},
+        {k:T('Verktøy'),  x:890, items:[['GitHub','#5aa9ff'],['Cloudflare','#5aa9ff'],[T('E-post'),'#5aa9ff'],[T('Innboks · du'),'#f2c94c']]}
+      ];
+      const STD=['Testing',T('Sikkerhet'),T('Personvern'),'ISO','MiroFish'];
+      const node=(x,y,col,label,anchor,dx,dy=4)=>`<g class="nd"><circle cx="${x}" cy="${y}" r="7" fill="${col}"/><circle cx="${x}" cy="${y}" r="12" fill="none" stroke="${col}" stroke-opacity=".28"/>`
+        +`<text x="${x+dx}" y="${y+dy}" text-anchor="${anchor}">${label}</text></g>`;
+      const links=[], nodesH=[];
+      G.forEach((g,gi)=>{
+        const m=g.items.length, top=cy-((m-1)*60)/2;
+        nodesH.push(`<text class="grp nd" x="${g.x}" y="${top-34}" text-anchor="${gi?'end':'start'}">${g.k}</text>`);
+        g.items.forEach(([lab,col],j)=>{
+          const y=top+j*60, x=g.x;
+          links.push({d:`M${x} ${y} C ${gi?x-230:x+230} ${y}, ${gi?cx+150:cx-150} ${cy}, ${cx} ${cy}`, col});
+          nodesH.push(node(x,y,col,lab, gi?'end':'start', gi?-20:20));
+        });
+      });
+      nodesH.push(`<text class="grp nd" x="${cx}" y="408" text-anchor="middle">${T('Standarder · alltid på')}</text>`);
+      STD.forEach((lab,j)=>{
+        const x=cx-280+j*140, y=460, col='#b07cff';
+        links.push({d:`M${x} ${y} C ${x} ${y-80}, ${cx} ${cy+130}, ${cx} ${cy}`, col});
+        nodesH.push(node(x,y,col,lab,'middle',0,32));
+      });
+      let h=links.map((l,i)=>`<path class="lk" id="lk${i}" d="${l.d}"/>`).join('');
+      h+=links.map((l,i)=>`<circle class="pulse-dot" r="2.6" fill="${l.col}" style="filter:drop-shadow(0 0 4px ${l.col})"><animateMotion dur="${(2.6+((i*0.37)%1.8)).toFixed(2)}s" begin="${(i*0.23).toFixed(2)}s" repeatCount="indefinite"><mpath href="#lk${i}"/></animateMotion></circle>`).join('');
+      h+=nodesH.join('');
+      h+=`<g class="nd"><circle cx="${cx}" cy="${cy}" r="60" fill="#3ee0b5" opacity=".07"/><circle cx="${cx}" cy="${cy}" r="42" fill="none" stroke="#3ee0b5" stroke-opacity=".35"/>
+        <circle cx="${cx}" cy="${cy}" r="29" fill="#3ee0b5" style="filter:drop-shadow(0 0 18px #3ee0b5)"/>
+        <ellipse cx="${cx-10}" cy="${cy-4}" rx="7.4" ry="7.4" fill="#fbfaf8" class="mw"/><ellipse cx="${cx+10}" cy="${cy-4}" rx="7.4" ry="7.4" fill="#fbfaf8" class="mw"/>
+        <circle cx="${cx-10}" cy="${cy-4}" r="3.8" fill="#121110" class="mp"/><circle cx="${cx+10}" cy="${cy-4}" r="3.8" fill="#121110" class="mp"/>
+        <text x="${cx}" y="${cy+64}" text-anchor="middle" style="fill:#f6f4f2;font-size:11px;letter-spacing:.2em">${T('AGENTEN')}</text></g>`;
+      svg.innerHTML=h;
+      svg.querySelectorAll('.lk').forEach(p=>p.style.setProperty('--len', p.getTotalLength().toFixed(0)));
+      svg.querySelectorAll('.nd').forEach((g,i)=>g.style.transitionDelay=(500+i*55)+'ms');
+      const mapEl=document.getElementById('map');
+      new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting) mapEl.classList.add('on'); }),{threshold:.3}).observe(mapEl);
+      // Agentens blikk følger musa over kartet, ellers ser den seg rundt av seg selv.
+      const mps=[...svg.querySelectorAll('.mp')];
+      let target=null, g2={x:0,y:0}, idle={x:0,y:0}, idleT=0;
+      mapEl.addEventListener('pointermove',e=>{ const r=svg.getBoundingClientRect(); const mx=(e.clientX-r.left)/r.width*1000-cx, my=(e.clientY-r.top)/r.height*540-cy; const d=Math.hypot(mx,my)||1; target={x:mx/d, y:my/d}; });
+      mapEl.addEventListener('pointerleave',()=>{ target=null; });
+      (function eyeLoop(now){
+        if(!target && now>idleT){ const q=Math.random()*Math.PI*2, d=.4+Math.random()*.6; idle={x:Math.cos(q)*d,y:Math.sin(q)*d}; idleT=now+600+Math.random()*1500; }
+        const t=target||idle; g2.x+=(t.x-g2.x)*.12; g2.y+=(t.y-g2.y)*.12;
+        mps.forEach((p,j)=>{ p.setAttribute('cx',(cx+(j?10:-10)+g2.x*3).toFixed(1)); p.setAttribute('cy',(cy-4+g2.y*3).toFixed(1)); });
+        requestAnimationFrame(eyeLoop);
+      })(0);
+    })();
+
     /* ---------- auth ---------- */
     const fadeTo = url => {
-      const st=document.querySelector('.stage');
-      st.style.transition='opacity .5s ease, transform .5s ease'; st.style.opacity='0'; st.style.transform='translateY(-8px)';
+      for(const st of document.querySelectorAll('.stage,.story')){
+        st.style.transition='opacity .5s ease, transform .5s ease'; st.style.opacity='0'; st.style.transform='translateY(-8px)'; }
       setTimeout(()=>{ location.href=url; }, 520);
     };
+    // Demo-video: vises bare når fila finnes; spilles av når den er i bildet.
+    (()=>{
+      const v=document.getElementById('demoVid'), sec=document.getElementById('demo'); if(!v) return;
+      const L=(window.I18N?.lang)||'no', T2=(s)=>window.T?T(s):s;
+      // Videoen finnes på norsk og engelsk (med lyd). Fallback: den andre språkversjonen.
+      const tryV=async(l)=>{ const u=`/media/maideon-demo-${l}.mp4`; const r=await fetch(u,{method:'HEAD'}); return r.ok?l:null; };
+      (async()=>(await tryV(L))||(await tryV(L==='en'?'no':'en')))().then(l=>{ if(!l) return;
+        v.src=`/media/maideon-demo-${l}.mp4`; v.poster=`/media/maideon-demo-${l}.jpg`;
+        const b=document.getElementById('vSnd'); b.textContent=T2('Lyd på');
+        b.addEventListener('click',()=>{ v.muted=!v.muted; b.textContent=T2(v.muted?'Lyd på':'Lyd av'); if(v.paused) v.play().catch(()=>{}); });
+        sec.hidden=false; document.querySelector('.cue')?.setAttribute('href','#demo');
+        const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+        new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting && !reduce) v.play().catch(()=>{}); else v.pause(); }),{threshold:.35}).observe(v);
+        if(reduce){ v.controls=true; }
+      }).catch(()=>{});
+    })();
+
     // Allerede innlogget? Gå rett inn.
     (async()=>{ try{ const me=await (await fetch('/api/me')).json(); if(me?.user) location.href='/app.html'; }catch(e){} })();
 
     for(const b of document.querySelectorAll('[data-auth]')){
       b.addEventListener('click', ()=>{
         const how = b.dataset.auth;
-        sessionStorage.setItem('amind_login', how);
-        if(how==='google' || how==='github'){
+        sessionStorage.setItem('maideon_login', how);
+        if(how==='github'){
+          // GitHub via gh-CLI-en: engangskode + godkjenning i nettleseren, så rett inn.
+          const box=document.getElementById('ghBox'); const label=b.innerHTML;
+          b.disabled=true; b.innerHTML='<span style="opacity:.8">'+T('Kobler til GitHub …')+'</span>';
+          maideonGh.connect({ onCode:(c,u)=>{ box.innerHTML=maideonGh.codeBox(c,u); },
+                            onError:(e)=>{ box.innerHTML=`<p class="fine" style="color:#f2c94c">${e}</p>`; } })
+            .then(()=>fadeTo('/app.html')).catch(()=>{ b.disabled=false; b.innerHTML=label; });
+        } else if(how==='google'){
           // ekte OAuth — serveren redirecter til provider og tilbake til callback
           location.href = '/auth/'+how;
         } else {

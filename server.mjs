@@ -1,4 +1,4 @@
-// Amind 2.0 — server. Ingen avhengigheter: node server.mjs
+// Maideon 2.0 — server. Ingen avhengigheter: node server.mjs
 // Lytter bare på 127.0.0.1, så ingen andre på nettet når den.
 import http from 'node:http';
 import fs from 'node:fs';
@@ -13,12 +13,16 @@ import { pollInbound, inboundStatus } from './lib/inbound.mjs';
 import { runDoctor } from './lib/doctor.mjs';
 import { runDriver } from './lib/driver.mjs';
 import { tickLocalModel, localModelStatus, detectOllama } from './lib/localmodel.mjs';
-import { handleAuth, currentUser } from './lib/auth.mjs';
+import { handleAuth, currentUser, createSession } from './lib/auth.mjs';
+import { ghUser, ghLoginStart, ghLoginStatus, ghRepos, ghClone, localClones, guessTemplate, localFolders, readRemote, ghPublish } from './lib/github.mjs';
+import { providersStatus, setProvider } from './lib/providers.mjs';
+import { ensureContext, listContext } from './lib/context.mjs';
+import { profileOf } from './lib/profiles.mjs';
 
 loadEnv();
-const PORT = Number(process.env.AMIND_PORT || 4310);
+const PORT = Number(process.env.MAIDEON_PORT || 4310);
 const PUBLIC = path.join(ROOT, 'public');
-const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.svg': 'image/svg+xml', '.json': 'application/json', '.png': 'image/png', '.ico': 'image/x-icon' };
+const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.svg': 'image/svg+xml', '.json': 'application/json', '.png': 'image/png', '.ico': 'image/x-icon', '.jpg': 'image/jpeg', '.mp4': 'video/mp4', '.webm': 'video/webm' };
 
 function json(res, code, data) {
   res.writeHead(code, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' });
@@ -31,12 +35,71 @@ async function body(req) {
   try { return raw ? JSON.parse(raw) : {}; } catch { return {}; }
 }
 
-function snapshot() {
+// Prosjekter tilhører en bruker (GitHub-login). En ny bruker ser bare sine egne.
+// Eldre prosjekter uten eier vises bare for logins i MAIDEON_OWNER (kommaseparert, i .env).
+const ownerKey = (u) => (u ? (u.login || `${u.provider}:${u.id}`) : 'demo');
+function canSee(req, project) {
+  const k = ownerKey(currentUser(req));
+  if (project.owner) return project.owner.toLowerCase() === k.toLowerCase();
+  return (process.env.MAIDEON_OWNER || '').split(',').map((x) => x.trim().toLowerCase()).filter(Boolean).includes(k.toLowerCase());
+}
+// Eldre prosjekter uten eier tilhører den GitHub-kontoen som eier repoet til ett av dem.
+// Kobler den kontoen seg på, blir alle eierløse prosjekter hennes/hans — og forsvinner for alle andre.
+function claimLegacy(user) {
+  if (!user?.login) return 0;
+  const projects = seeds().projects;
+  const orphans = projects.filter((x) => !x.owner);
+  const login = user.login.toLowerCase();
+  const mine = orphans.some((x) => String(x.repo?.owner || '').toLowerCase() === login)
+    || (process.env.MAIDEON_OWNER || '').split(',').map((x) => x.trim().toLowerCase()).includes(login);
+  if (!mine || !orphans.length) return 0;
+  for (const x of orphans) x.owner = user.login;
+  saveJson('projects.json', projects);
+  logEvent({ kind: 'info', text: `${orphans.length} eksisterende prosjekter knyttet til GitHub-kontoen ${user.login}.` });
+  return orphans.length;
+}
+const PCOLORS = ['#3ee0b5', '#7c6cf0', '#f59e0b', '#38bdf8', '#f472b6', '#a3e635', '#fb7185', '#22d3ee'];
+const slug = (t) => String(t || 'prosjekt').toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/æ/g, 'ae').replace(/ø/g, 'o').replace(/å/g, 'a').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 40) || 'prosjekt';
+function createProject(req, { name, goal = '', template = 'web-cloudflare', repo = null, localPath = '' }) {
+  const sd = seeds();
+  const projects = sd.projects;
+  const tmpl = sd.pipelines[template] ? template : 'web-cloudflare';
+  const tsteps = sd.pipelines[tmpl].steps || [];
+  let id = slug(name); let i = 2; while (projects.some((x) => x.id === id)) id = `${slug(name)}-${i++}`;
+  const done = new Set();
+  if (localPath) done.add('scaffold');
+  if (repo) done.add('repo');
+  const steps = tsteps.map((t) => ({ n: t.n, id: t.id, state: done.has(t.id) ? 'done' : 'pending', ...(t.gate ? { gate: t.gate } : {}) }));
+  const firstOpen = steps.find((x) => x.state !== 'done');
+  const proj = {
+    id, name: String(name).slice(0, 80), owner: ownerKey(currentUser(req)), tagline: String(goal).slice(0, 200),
+    kind: tmpl === 'app-expo' ? 'Mobilapp' : 'Nettside', status: done.size ? 'i gang' : 'nytt',
+    progress: Math.round((steps.filter((x) => x.state === 'done').length / Math.max(steps.length, 1)) * 100),
+    color: PCOLORS[projects.length % PCOLORS.length], path: localPath || '', site: '', stack: [],
+    summary: goal ? `Mål: ${goal}` : '', next: firstOpen ? `Steg ${firstOpen.n}` : '', missing: [], tools: [], agents: [],
+    standards: Object.fromEntries((sd.standards || []).map((x) => [x.id, 'relevant'])),
+    repo: repo ? { provider: 'github', owner: repo.full.split('/')[0], name: repo.full.split('/')[1], private: !!repo.private, url: repo.url || `https://github.com/${repo.full}`, state: 'linked' }
+               : { provider: 'github', owner: null, name: null, private: true, url: null, state: 'none' },
+    infra: {}, secrets: { location: 'ikke satt', keys: [] },
+    pipeline: { template: tmpl, readyAt: sd.pipelines[tmpl].readyAt, youAreHere: firstOpen?.n || 1, steps },
+    createdAt: new Date().toISOString()
+  };
+  projects.push(proj);
+  saveJson('projects.json', projects);
+  try { ensureContext(proj); } catch { /* wikien kan mangle skrivetilgang; ikke kritisk */ }
+  logEvent({ kind: 'info', text: `Nytt prosjekt: ${proj.name}${repo ? ' (fra ' + repo.full + ')' : ''}.` });
+  return proj;
+}
+
+function snapshot(req) {
   const s = getState();
   const sd = seeds();
   return {
     ...sd,
-    agents: sd.agents.map((a) => ({ ...a, state: { status: 'idle', ...s.agentState[a.id], running: isRunning(a.id) } })),
+    projects: sd.projects.filter((pr) => canSee(req, pr)),
+    me: currentUser(req),
+    honeypot: s.honeypot || null,
+    agents: sd.agents.map((a) => ({ ...a, profile: profileOf(a), state: { status: 'idle', ...s.agentState[a.id], running: isRunning(a.id) } })),
     sessions: Object.values(s.sessions),
     inbox: s.inbox.slice(-100).reverse(),
     runs: s.runs.slice(-60).reverse(),
@@ -55,12 +118,12 @@ function snapshot() {
   };
 }
 
-// Test-pakke: samler alt Trym trenger for å teste ett prosjekt i én mappe (_amind-test)
+// Test-pakke: samler alt Trym trenger for å teste ett prosjekt i én mappe (_maideon-test)
 // inne i prosjektet — rapportene (wiki, QA, launch), en samlerapport og start-kommandoen.
 function makeTestPack(id) {
   const project = seeds().projects.find((p) => p.id === id);
   if (!project || !project.path || !fs.existsSync(project.path)) throw new Error('Prosjektet har ingen mappe på disk ennå.');
-  const dir = path.join(project.path, '_amind-test');
+  const dir = path.join(project.path, '_maideon-test');
   fs.mkdirSync(dir, { recursive: true });
   const copied = [];
   const wdir = path.join(WIKI, id);
@@ -79,7 +142,7 @@ function makeTestPack(id) {
   const devCmd = project.dev?.cmd || (project.kind === 'Mobilapp' ? 'npx expo start' : 'npm run dev');
   const lines = [
     `# ${project.name} — testpakke`, '',
-    `Samlet av Amind ${new Date().toLocaleString('no')}. Alt for å teste prosjektet ett sted.`, '',
+    `Samlet av Maideon ${new Date().toLocaleString('no')}. Alt for å teste prosjektet ett sted.`, '',
     '## Start prosjektet', '```', `cd ${project.path}`, devCmd, '```',
     project.dev?.port ? `Åpnes på http://localhost:${project.dev.port}` : '', '',
     '## Status', `- ${project.status} · ${project.progress} %`, `- Stack: ${(project.stack || []).join(', ')}`, '',
@@ -106,7 +169,7 @@ function listWiki(dir = WIKI, base = '') {
   return out;
 }
 
-// Amind er avskilt: bare økter som jobber I Amind eller et av VÅRE registrerte
+// Maideon er avskilt: bare økter som jobber I Maideon eller et av VÅRE registrerte
 // prosjekter vises i verdenen. En tilfeldig Claude-økt i en annen mappe (f.eks.
 // C:\Users\trymr\App2.2) skal ikke dukke opp her, selv om hooken er global.
 function sessionAllowed(cwd) {
@@ -121,7 +184,7 @@ function sessionAllowed(cwd) {
 
 // Hendelser fra Claude Code-hooks: dine egne, interaktive økter dukker opp i verdenen.
 function onHook(ev) {
-  // Hold Amind avskilt: ignorer økter utenfor Amind og de registrerte prosjektene.
+  // Hold Maideon avskilt: ignorer økter utenfor Maideon og de registrerte prosjektene.
   if (!sessionAllowed(ev.cwd)) return;
   const s = getState();
   const id = 'sesjon-' + String(ev.session_id || 'ukjent').slice(0, 8);
@@ -151,7 +214,7 @@ const server = http.createServer(async (req, res) => {
   const url = new URL(req.url, 'http://localhost');
   const p = url.pathname;
   try {
-    if (p === '/api/all' && req.method === 'GET') return json(res, 200, snapshot());
+    if (p === '/api/all' && req.method === 'GET') return json(res, 200, snapshot(req));
     if (p === '/api/wiki' && req.method === 'GET') return json(res, 200, listWiki());
 
     if (p === '/api/stream') {
@@ -162,6 +225,15 @@ const server = http.createServer(async (req, res) => {
       bus.on('change', send);
       req.on('close', () => { clearInterval(ping); bus.off('change', send); });
       return;
+    }
+
+    // Modell-kilder: Claude, GPT (Codex), Gemini, OpenCode. Ingen nøkler her — CLI-ene logger inn selv.
+    if (p === '/api/providers' && req.method === 'GET') return json(res, 200, { providers: await providersStatus() });
+    if (p === '/api/providers' && req.method === 'POST') {
+      const b = await body(req);
+      const saved = setProvider(String(b.id || ''), { enabled: b.enabled, model: b.model });
+      logEvent({ kind: 'info', text: `Modell-kilde «${b.id}» ${saved.enabled ? 'koblet på' : 'koblet av'}${saved.model ? ' (' + saved.model + ')' : ''}.` });
+      return json(res, 200, { ok: true, providers: await providersStatus() });
     }
 
     if (p === '/api/hook' && req.method === 'POST') { onHook(await body(req)); return json(res, 200, { ok: true }); }
@@ -185,6 +257,105 @@ const server = http.createServer(async (req, res) => {
     }
 
     let m;
+    // Prosjekt-ruter: bare eieren når prosjektet.
+    if ((m = p.match(/^\/api\/projects\/([\w-]+)\//))) {
+      const pr = seeds().projects.find((x) => x.id === m[1]);
+      if (pr && !canSee(req, pr)) return json(res, 404, { error: 'Fant ikke prosjektet.' });
+    }
+
+    // Kontekstkildene til et prosjekt, med tillitsnivå (vises i playbook-popupen).
+    if ((m = p.match(/^\/api\/projects\/([\w-]+)\/context$/)) && req.method === 'GET') {
+      const pr = seeds().projects.find((x) => x.id === m[1]);
+      if (!pr) return json(res, 404, { error: 'Fant ikke prosjektet.' });
+      ensureContext(pr);
+      return json(res, 200, { files: listContext(pr).map(({ kind, file, trust }) => ({ kind, file, trust })) });
+    }
+    if (p === '/api/honeypot/clear' && req.method === 'POST') {
+      const s = getState(); if (s.honeypot) { s.honeypot.tripped = false; saveState(); }
+      return json(res, 200, { ok: true });
+    }
+
+    // GitHub via gh-CLI: status, innlogging (device-flyt), repoer, import og kloning.
+    if (p === '/api/github' && req.method === 'GET') return json(res, 200, await ghLoginStatus());
+    if (p === '/api/github/connect' && req.method === 'POST') {
+      const r = await ghLoginStart();
+      if (r.loggedIn) {
+        claimLegacy(r.user);
+        const cookie = createSession(r.user);
+        res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store', 'Set-Cookie': cookie });
+        return res.end(JSON.stringify({ loggedIn: true, user: r.user }));
+      }
+      return json(res, r.error ? 400 : 200, r);
+    }
+    if (p === '/api/github/repos' && req.method === 'GET') {
+      const me = currentUser(req);
+      if (!me || me.provider !== 'github') return json(res, 200, { loggedIn: false, repos: [] });
+      const r = await ghRepos(url.searchParams.get('fresh') === '1');
+      const mine = seeds().projects.filter((pr) => canSee(req, pr));
+      const linked = new Map(mine.filter((pr) => pr.repo?.owner && pr.repo?.name).map((pr) => [`${pr.repo.owner}/${pr.repo.name}`.toLowerCase(), pr.id]));
+      return json(res, 200, { ...r, repos: (r.repos || []).map((x) => ({ ...x, projectId: linked.get(x.full.toLowerCase()) || null })) });
+    }
+    if (p === '/api/projects' && req.method === 'POST') {
+      const b = await body(req);
+      const name = String(b.name || '').trim();
+      if (!name) return json(res, 400, { error: 'Gi prosjektet et navn.' });
+      return json(res, 200, { project: createProject(req, { name, goal: String(b.goal || ''), template: b.template }) });
+    }
+    if (p === '/api/projects/import' && req.method === 'POST') {
+      const me = currentUser(req);
+      if (!me || me.provider !== 'github') return json(res, 401, { error: 'Koble til GitHub først.' });
+      const b = await body(req);
+      const r = await ghRepos();
+      const repo = (r.repos || []).find((x) => x.full.toLowerCase() === String(b.full || '').toLowerCase());
+      if (!repo) return json(res, 404, { error: 'Fant ikke repoet på kontoen din.' });
+      const localPath = repo.localPath || '';
+      return json(res, 200, { project: createProject(req, { name: repo.name, goal: repo.description, template: localPath ? guessTemplate(localPath) : (b.template || 'web-cloudflare'), repo, localPath }) });
+    }
+    // Lokale mapper: list det som ser ut som prosjekter, legg til en mappe, last den opp til GitHub.
+    if (p === '/api/local/folders' && req.method === 'GET') {
+      const mine = new Set(seeds().projects.filter((pr) => canSee(req, pr) && pr.path).map((pr) => path.resolve(pr.path).toLowerCase()));
+      return json(res, 200, { folders: localFolders().filter((f) => !mine.has(path.resolve(f.path).toLowerCase())) });
+    }
+    if (p === '/api/projects/local' && req.method === 'POST') {
+      const b = await body(req);
+      const dir = path.resolve(String(b.path || '').trim().replace(/^["']|["']$/g, ''));
+      if (!b.path || !fs.existsSync(dir) || !fs.statSync(dir).isDirectory()) return json(res, 400, { error: 'Fant ikke mappa. Lim inn hele stien, f.eks. C:\\Users\\deg\\Prosjekter\\min-app' });
+      if (path.resolve(dir) === path.resolve(ROOT)) return json(res, 400, { error: 'Det er Maideon selv.' });
+      const taken = seeds().projects.find((pr) => canSee(req, pr) && pr.path && path.resolve(pr.path).toLowerCase() === dir.toLowerCase());
+      if (taken) return json(res, 200, { project: taken });
+      const remote = readRemote(dir);
+      const repo = remote ? { full: remote, private: true, url: `https://github.com/${remote}` } : null;
+      return json(res, 200, { project: createProject(req, { name: b.name || path.basename(dir), goal: '', template: guessTemplate(dir), repo, localPath: dir }) });
+    }
+    if ((m = p.match(/^\/api\/projects\/([\w-]+)\/publish$/)) && req.method === 'POST') {
+      const me = currentUser(req);
+      if (!me || me.provider !== 'github') return json(res, 401, { error: 'Koble til GitHub først.' });
+      const projects = seeds().projects;
+      const pr = projects.find((x) => x.id === m[1]);
+      if (!pr?.path) return json(res, 400, { error: 'Prosjektet har ingen lokal mappe.' });
+      try {
+        const r = await ghPublish(pr.path, pr.id);
+        pr.repo = { provider: 'github', owner: r.full.split('/')[0], name: r.full.split('/')[1], private: true, url: r.url, state: 'linked' };
+        const st = pr.pipeline?.steps?.find((x) => x.id === 'repo'); if (st) st.state = 'done';
+        saveJson('projects.json', projects);
+        logEvent({ kind: 'info', text: `${pr.name} lastet opp til GitHub (${r.full}, privat).` });
+        return json(res, 200, { repo: pr.repo });
+      } catch (e) { return json(res, 400, { error: e.message }); }
+    }
+    if ((m = p.match(/^\/api\/projects\/([\w-]+)\/clone$/)) && req.method === 'POST') {
+      const projects = seeds().projects;
+      const pr = projects.find((x) => x.id === m[1]);
+      if (!pr?.repo?.owner || !pr?.repo?.name) return json(res, 400, { error: 'Prosjektet har ikke noe GitHub-repo.' });
+      if (pr.path && fs.existsSync(pr.path)) return json(res, 200, { path: pr.path });
+      try {
+        const dest = await ghClone(`${pr.repo.owner}/${pr.repo.name}`);
+        pr.path = dest;
+        const sc = pr.pipeline?.steps?.find((x) => x.id === 'scaffold'); if (sc) sc.state = 'done';
+        saveJson('projects.json', projects);
+        logEvent({ kind: 'info', text: `Klonet ${pr.repo.owner}/${pr.repo.name} til ${dest}.` });
+        return json(res, 200, { path: dest });
+      } catch (e) { return json(res, 400, { error: e.message }); }
+    }
     if ((m = p.match(/^\/api\/agents\/([\w-]+)\/run$/)) && req.method === 'POST') {
       const b = await body(req);
       return json(res, 200, runAgent(m[1], { task: b.task, reason: 'manuell', project: b.project || null }));
@@ -205,7 +376,7 @@ const server = http.createServer(async (req, res) => {
     }
     if ((m = p.match(/^\/api\/agents\/([\w-]+)\/ungrant$/)) && req.method === 'POST') {
       const s = getState();
-      if (s.grants[m[1]]) { delete s.grants[m[1]]; saveState(); logEvent({ agentId: m[1], kind: 'info', text: 'Amind-tillatelsen ble trukket tilbake.' }); emit('agent', { id: m[1] }); }
+      if (s.grants[m[1]]) { delete s.grants[m[1]]; saveState(); logEvent({ agentId: m[1], kind: 'info', text: 'Maideon-tillatelsen ble trukket tilbake.' }); emit('agent', { id: m[1] }); }
       return json(res, 200, { ok: true });
     }
     if ((m = p.match(/^\/api\/agents\/([\w-]+)\/toggle$/)) && req.method === 'POST') {
@@ -241,7 +412,7 @@ const server = http.createServer(async (req, res) => {
       const b = await body(req);
       const pack = makeTestPack(m[1]);
       if (b.start !== false) { try { startDev(m[1]); } catch { /* dev-start er valgfritt */ } }
-      logEvent({ kind: 'info', text: `Testpakke laget for ${m[1]}: ${pack.files.length} filer i _amind-test/` });
+      logEvent({ kind: 'info', text: `Testpakke laget for ${m[1]}: ${pack.files.length} filer i _maideon-test/` });
       return json(res, 200, pack);
     }
     // A1: prosjekt-tråd — hvert prosjekts «egen sesjon» = dets samlede kjøringer, notater og
@@ -297,7 +468,7 @@ const server = http.createServer(async (req, res) => {
       return json(res, 200, { ok: true, id: sid, state: st, standards: proj.standards });
     }
     if (p === '/api/mail/test' && req.method === 'POST') {
-      await sendMail({ subject: 'Test fra Amind 2.0', html: '<p>E-posten fungerer. Agentene kan nå skrive til deg.</p>' });
+      await sendMail({ subject: 'Test fra Maideon 2.0', html: '<p>E-posten fungerer. Agentene kan nå skrive til deg.</p>' });
       logEvent({ kind: 'mail', text: 'Test-e-post sendt.' });
       return json(res, 200, { ok: true });
     }
@@ -305,7 +476,26 @@ const server = http.createServer(async (req, res) => {
     // Statiske filer — no-store så nettleseren alltid henter friskt (slipper hard-refresh).
     let file = path.normalize(path.join(PUBLIC, p === '/' ? 'index.html' : p));
     if (!file.startsWith(PUBLIC)) return json(res, 403, { error: 'Nei' });
-    if (!fs.existsSync(file) || fs.statSync(file).isDirectory()) file = path.join(PUBLIC, 'index.html');
+    const ext = path.extname(p);
+    if (!fs.existsSync(file) || fs.statSync(file).isDirectory()) {
+      // Filer med endelse (bilde, video …) som mangler → 404, ikke forsiden.
+      if (ext && ext !== '.html') { res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' }); return res.end('Finnes ikke'); }
+      file = path.join(PUBLIC, 'index.html');
+    }
+    // Video: støtt Range så nettleseren kan spole og starte raskt.
+    if (/\.(mp4|webm)$/i.test(file)) {
+      const size = fs.statSync(file).size;
+      const rm = /bytes=(\d*)-(\d*)/.exec(req.headers.range || '');
+      if (rm) {
+        const start = rm[1] ? Number(rm[1]) : Math.max(0, size - Number(rm[2]));
+        const end = rm[1] && rm[2] ? Math.min(Number(rm[2]), size - 1) : size - 1;
+        if (start >= size || start > end) { res.writeHead(416, { 'Content-Range': `bytes */${size}` }); return res.end(); }
+        res.writeHead(206, { 'Content-Type': MIME[path.extname(file)], 'Content-Range': `bytes ${start}-${end}/${size}`, 'Accept-Ranges': 'bytes', 'Content-Length': end - start + 1, 'Cache-Control': 'public, max-age=3600' });
+        return fs.createReadStream(file, { start, end }).pipe(res);
+      }
+      res.writeHead(200, { 'Content-Type': MIME[path.extname(file)], 'Accept-Ranges': 'bytes', 'Content-Length': size, 'Cache-Control': 'public, max-age=3600' });
+      return fs.createReadStream(file).pipe(res);
+    }
     res.writeHead(200, {
       'Content-Type': MIME[path.extname(file)] || 'application/octet-stream',
       'Cache-Control': 'no-store, max-age=0'
@@ -324,7 +514,7 @@ function startBackgroundJobs() {
   for (const [id, st] of Object.entries(getState().agentState)) {
     if (st.status === 'working') getState().agentState[id] = { ...st, status: 'idle', activity: '' };
   }
-  // Fjern med en gang økter som ikke hører hjemme i Amind (fra før avskillingen).
+  // Fjern med en gang økter som ikke hører hjemme i Maideon (fra før avskillingen).
   for (const [id, sess] of Object.entries(getState().sessions)) {
     if (!sessionAllowed(sess.cwd)) { delete getState().sessions[id]; emit('session', { id, gone: true }); }
   }
@@ -334,7 +524,7 @@ function startBackgroundJobs() {
   setInterval(() => {
     const s = getState();
     for (const [id, sess] of Object.entries(s.sessions)) {
-      // Stille i 30 min, ELLER en økt som ikke hører hjemme i Amind (utenfor prosjektene våre) → fjern.
+      // Stille i 30 min, ELLER en økt som ikke hører hjemme i Maideon (utenfor prosjektene våre) → fjern.
       if (Date.now() - Date.parse(sess.updatedAt) > 30 * 60e3 || !sessionAllowed(sess.cwd)) { delete s.sessions[id]; emit('session', { id, gone: true }); }
     }
     saveState();
@@ -344,8 +534,8 @@ function startBackgroundJobs() {
   setTimeout(tickScheduler, 5e3);
 
   // Natt-modus: tikker ett og ett research-oppdrag når den er PÅ (no-op ellers).
-  // Arm den ved oppstart med miljøvariabel AMIND_NIGHT=1 (Trym velger det bevisst).
-  if (process.env.AMIND_NIGHT === '1') { try { setNightMode(true, process.env.AMIND_NIGHT_MAX ? Number(process.env.AMIND_NIGHT_MAX) : null); } catch { /* ignorer */ } }
+  // Arm den ved oppstart med miljøvariabel MAIDEON_NIGHT=1 (Trym velger det bevisst).
+  if (process.env.MAIDEON_NIGHT === '1') { try { setNightMode(true, process.env.MAIDEON_NIGHT_MAX ? Number(process.env.MAIDEON_NIGHT_MAX) : null); } catch { /* ignorer */ } }
   setInterval(tickNight, 60e3);
   setTimeout(tickNight, 20e3);
 
@@ -362,7 +552,7 @@ function startBackgroundJobs() {
 
 // To-veis e-post: les svar fra innboksen og koble dem til åpne spørsmål.
 // Et svar på varselet (emnet har [#id]) blir lagret og kjører agenten videre —
-// akkurat som å svare i Innboksen i Amind.
+// akkurat som å svare i Innboksen i Maideon.
 // La Postmannen reise seg og gå til posten mens han håndterer e-post,
 // så det synes i verdenen. Går tilbake til ro etter noen sekunder.
 let postmanRest = null;
@@ -381,7 +571,7 @@ function postmanWorks(activity) {
 let mailPollBusy = false;
 let mailPollLastErr = '';
 async function pollMailReplies() {
-  if (mailPollBusy || process.env.AMIND_MAIL_REPLIES === '0') return;
+  if (mailPollBusy || process.env.MAIDEON_MAIL_REPLIES === '0') return;
   if (!mailStatus().loggedIn) return;
   const s = getState();
   const open = s.inbox.filter((q) => q.status === 'open');
@@ -390,7 +580,7 @@ async function pollMailReplies() {
   try {
     const msgs = await readReplies();
     mailPollLastErr = '';
-    const mine = (process.env.AMIND_MAIL_TO || '').toLowerCase();
+    const mine = (process.env.MAIDEON_MAIL_TO || '').toLowerCase();
     for (const q of open) {
       const tag = `[#${q.id}]`;
       const m = msgs.find((x) =>
@@ -422,22 +612,22 @@ async function pollMailReplies() {
 // (Pollerne for e-post og innkommende kommandoer startes i startBackgroundJobs,
 //  slik at bare porteieren kjører dem.)
 
-// Ikke la Expo og tunnelen leve videre når Amind stoppes.
+// Ikke la Expo og tunnelen leve videre når Maideon stoppes.
 for (const sig of ['SIGINT', 'SIGTERM', 'SIGHUP']) process.on(sig, () => { stopAllDev(); setTimeout(() => process.exit(0), 300); });
 process.on('exit', stopAllDev);
 
-// Éninstans-vakt: får vi ikke porten, kjører det allerede en Amind-server.
+// Éninstans-vakt: får vi ikke porten, kjører det allerede en Maideon-server.
 // Avslutt STRAKS (før noen bakgrunnsjobb rekker å starte) så vi aldri får to
 // planleggere som slåss om samme state.json.
 server.on('error', (e) => {
   if (e.code === 'EADDRINUSE') {
-    console.error(`Port ${PORT} er allerede i bruk — en Amind-server kjører fra før. Avslutter denne kopien (ingen planlegger startet).`);
+    console.error(`Port ${PORT} er allerede i bruk — en Maideon-server kjører fra før. Avslutter denne kopien (ingen planlegger startet).`);
     process.exit(0);
   }
   throw e;
 });
 
 server.listen(PORT, '127.0.0.1', () => {
-  console.log(`Amind 2.0 kjører på http://localhost:${PORT}`);
+  console.log(`Maideon 2.0 kjører på http://localhost:${PORT}`);
   startBackgroundJobs(); // kun porteieren kjører planlegger, e-post og opprydding
 });

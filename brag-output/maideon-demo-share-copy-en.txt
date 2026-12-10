@@ -1,0 +1,1 @@
+One agent walks the whole path: it creates the project, commits to your private GitHub repo, steps in as tester and security guard, and stops before anything costs money. Maideon runs locally, and you own everything. maideon.com

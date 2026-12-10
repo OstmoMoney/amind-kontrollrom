@@ -188,7 +188,7 @@
     "path": "",
     "site": "",
     "stack": [],
-    "summary": "Eget prosjekt i Amind (ikke Amind 2.0). Skal vise arbeidsmåten. Den tidligere nettsiden er ikke funnet og er ikke koblet til ennå.",
+    "summary": "Eget prosjekt i Maideon (ikke Maideon 2.0). Skal vise arbeidsmåten. Den tidligere nettsiden er ikke funnet og er ikke koblet til ennå.",
     "next": "Trym oppgir URL eller mappe til den tidligere nettsiden, så kobles den til «site» og «path».",
     "missing": [
       "URL eller filsti til den tidligere nettsiden som viser arbeidsmåten"

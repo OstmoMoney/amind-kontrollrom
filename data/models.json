@@ -1,5 +1,5 @@
 {
-  "note": "API-priser per million tokens (inn / ut). Med Claude-abonnement går Claude Code under abonnementet ditt; kostnadene Amind viser er da et anslag, ikke en regning.",
+  "note": "API-priser per million tokens (inn / ut). Med Claude-abonnement går Claude Code under abonnementet ditt; kostnadene Maideon viser er da et anslag, ikke en regning.",
   "models": [
     {
       "id": "claude-fable-5-2",
@@ -38,7 +38,7 @@
       "name": "Lokal Ollama (llama3.2 3B)",
       "tier": "Gratis",
       "price": "0",
-      "use": ["Sortering av notater (Amind 1)"],
+      "use": ["Sortering av notater (Maideon 1)"],
       "avoid": "Alt tungt — kjører på CPU hos deg."
     },
     {

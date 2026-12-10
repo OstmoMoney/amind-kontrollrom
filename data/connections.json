@@ -1,5 +1,5 @@
 {
-  "_doc": "Hvilke leverandører er innlogget på denne maskinen. Amind LESER status (gh/wrangler), lagrer ALDRI tokens/nøkler. Spec: wiki/arkitektur/kontroll-plan.md §3.2. state: linked | none. Oppdateres av doctor.",
+  "_doc": "Hvilke leverandører er innlogget på denne maskinen. Maideon LESER status (gh/wrangler), lagrer ALDRI tokens/nøkler. Spec: wiki/arkitektur/kontroll-plan.md §3.2. state: linked | none. Oppdateres av doctor.",
   "updatedAt": "2026-12-08",
   "providers": {
     "github": {
@@ -31,7 +31,7 @@
       "state": "linked",
       "mode": "live",
       "publishableKey": "pk_live_51UkTKqKAzYj1uV0YqdODMYOkK6FwPkB88Lw9epiH1YfPZbULrnpnI1fQNZmRVXURvinjetzNtJsl25jLe9KSBaNi00wMnjGlXr",
-      "note": "Offentlig publishable live-nøkkel (trygg i klientkode). Hemmelig sk_live settes av Trym via wrangler secret ved paywall-live — ALDRI lagret i Amind."
+      "note": "Offentlig publishable live-nøkkel (trygg i klientkode). Hemmelig sk_live settes av Trym via wrangler secret ved paywall-live — ALDRI lagret i Maideon."
     },
     "revenuecat": {
       "state": "none"

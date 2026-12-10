@@ -31,7 +31,7 @@ En varm «venninne-feed»: hver bruker har en profil, kan følge andre, og poste
 3. **Hvem kan man følge:** søk på navn, eller kun via delt lenke?
 4. **Bilder:** krever det samtykke/retningslinjer? (Barnebilder osv. — vurder.)
 
-## Standarder som slår inn (fra Amind)
+## Standarder som slår inn (fra Maideon)
 - **Sikkerhetsvakten:** bildeopplasting (XXE/filtype), IDOR på posts/likes, rate-limit-bypass, SSRF ved bilde-URL.
 - **pre-launch-qa:** offline, tom feed, dobbelttrykk på hjerte (debounce), dark mode.
 - **BLA:** personvern for brukerinnhold + bilder.

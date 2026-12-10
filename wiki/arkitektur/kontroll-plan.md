@@ -1,4 +1,4 @@
-# Amind som kontroll-plan («parken»)
+# Maideon som kontroll-plan («parken»)
 
 **Skrevet:** 2026-12-08. **Status:** spec låst (ingen kode skrevet ennå — bygges i faser, §9).
 **Låste avgjørelser (2026-12-08):**
@@ -11,11 +11,11 @@
 
 > «Lage mange prosjekter som bare skal ligge klare — for å f.eks. flytte databasen / serveren, og at de får domene med kjappe knapper. Sørge for at alle connections og lesinger er riktige, og arkitekturen på hvordan ting fungerer.»
 
-Oversatt til arkitektur: Amind skal være en **kontroll-plan** (control plane) over prosjektene. Hvert prosjekt *erklærer* hvilken infrastruktur det skal ha. Amind *leser* hva som faktisk finnes hos GitHub/Cloudflare, viser gapet som grønt/rødt, og lukker gapet med **idempotente knapper**. Prosjekter kan ligge ferdig stemplet og «klare», og skrus på rad for rad når Trym vil.
+Oversatt til arkitektur: Maideon skal være en **kontroll-plan** (control plane) over prosjektene. Hvert prosjekt *erklærer* hvilken infrastruktur det skal ha. Maideon *leser* hva som faktisk finnes hos GitHub/Cloudflare, viser gapet som grønt/rødt, og lukker gapet med **idempotente knapper**. Prosjekter kan ligge ferdig stemplet og «klare», og skrus på rad for rad når Trym vil.
 
 ## 2. Prinsipper (ufravikelige)
 
-1. **Ingen hemmeligheter i Amind.** Amind lagrer aldri tokens/nøkler. Den *leser* status fra `gh` og `wrangler` (som har Tryms tokens i keyring). Manifestet holder bare *navn* på secrets, aldri verdier.
+1. **Ingen hemmeligheter i Maideon.** Maideon lagrer aldri tokens/nøkler. Den *leser* status fra `gh` og `wrangler` (som har Tryms tokens i keyring). Manifestet holder bare *navn* på secrets, aldri verdier.
 2. **Erklæring → virkelighet.** Manifestet er ønsket tilstand. Doctor leser faktisk tilstand. Knappene reconcilerer (desired → actual). Aldri omvendt.
 3. **Idempotent.** Hver action kan kjøres på nytt uten skade. «Create» sjekker først om den finnes. Avbrutt halvveis = trygt å trykke igjen.
 4. **Vokterskranken består.** Penger, domener, publisering og kontoer krever Tryms ferske ja — hver gang, aldri stående fullmakt. Agentene foreslår og klargjør; Trym trykker den siste knappen. Se §8.
@@ -166,7 +166,7 @@ Malene (web-cloudflare, app-expo fra §2c) bor i `data/pipelines.json` — én f
 Step-state: `pending` (ikke startet) · `doing` · `done` · `blocked` (venter på Trym — 🟡/🔴). Doctor (§5) setter `done` automatisk når den ser beviset (repo finnes, migrasjoner anvendt, deploy svarer). Driveren (§2b) leser `youAreHere` for å vite hva som er neste.
 
 ### 3.2 Connections-register (`data/connections.json`)
-Hvilke leverandører er innlogget på denne maskinen. Amind *leser* dette, lagrer ingen nøkler.
+Hvilke leverandører er innlogget på denne maskinen. Maideon *leser* dette, lagrer ingen nøkler.
 
 ```jsonc
 {
@@ -192,7 +192,7 @@ Hver knapp er en liten oppskrift som kaller CLI, er idempotent, og skriver resul
 | `domain.assign` | `wrangler … custom-domain add <domene>` + DNS | finnes domenet på workeren? | **Tryms ja** (domene/penger) |
 | `db.move` | dump → create nytt mål → import → bytt binding | verifiser rad-tall før/etter | **Tryms ja** (flytter data) |
 | `server.move` | bytt `target` + redeploy på nytt mål | gammel URL svarer fortsatt til ny er grønn | **Tryms ja** (publisering) |
-| `secret.set` | `wrangler secret put <NAVN>` (Trym limer verdi i terminal) | Amind ser bare navnet | **Trym skriver selv** (hemmelig) |
+| `secret.set` | `wrangler secret put <NAVN>` (Trym limer verdi i terminal) | Maideon ser bare navnet | **Trym skriver selv** (hemmelig) |
 
 Hver action returnerer `{ ok, before, after, log }` og oppdaterer `health`. En feilet action fryser ikke resten — den markerer raden rød med årsak.
 
@@ -215,7 +215,7 @@ Doctor skriver **aldri** til virkeligheten — bare leser. Alt som endrer noe er
 
 **Hus-stack (valgt):** Cloudflare — Astro + Workers + D1 + R2 + better-auth + Turnstile. Samme som knittingbysiri. Nettside OG app i samme kodebase (web-appen får wake-lock + offline, så den funker som app).
 
-- **Mal-mappe:** `blueprint/web-app/` — en ferdig, tom-men-komplett Cloudflare-app (bygger, tester grønt, egen UI fra `design.json`, ikke scaffold-tema). Følger standardene fra `templates.json` (web) + alle Amind-standarder.
+- **Mal-mappe:** `blueprint/web-app/` — en ferdig, tom-men-komplett Cloudflare-app (bygger, tester grønt, egen UI fra `design.json`, ikke scaffold-tema). Følger standardene fra `templates.json` (web) + alle Maideon-standarder.
 - **`project.new <navn>`:** stempler ut malen til `Prosjekter/<navn>`, lager manifest med all `infra` = `none`, status `planlagt`. Prosjektet «ligger klart»: du ser panelet med alle rader grå og knappene venter.
 - **Fra klar → live:** trykk radene i rekkefølge — Repo → DB → (R2) → Deploy → Domene. Doctor bekrefter hver.
 
@@ -245,7 +245,7 @@ knittingbysiri · infrastruktur                 [Kjør doctor]
 | **Deploy / publisering** | **Tryms ferske ja** | Gjør noe offentlig |
 | **Domene / kjøp / penger** | **Tryms ferske ja** | Koster / irreversibelt |
 | **Flytte database (data)** | **Tryms ferske ja** | Rører ekte data |
-| **Secrets (verdier)** | **Trym skriver selv** i terminal | Amind ser aldri hemmeligheter |
+| **Secrets (verdier)** | **Trym skriver selv** i terminal | Maideon ser aldri hemmeligheter |
 | Endre `.claude`-settings, så-grants i state.json | **Blokkert** | Oversikts-/klassifiser-vern |
 
 Agentene kan klargjøre alt (bygge, teste, skrive manifest, kjøre doctor) og *foreslå* de gatede stegene — men den siste knappen på penger/domene/publisering/dataflytt er alltid Tryms. Gatede steg som dukker opp uten at Trym er der, legges i innboksen og venter (produktiv pause-pivot: agenter jobber videre på det ugatede).

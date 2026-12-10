@@ -3,7 +3,7 @@
     "id": "bla",
     "name": "BLA — Blind LLM Agents (vern mot AI-reversering)",
     "type": "finn-lenke",
-    "found": "Funnet. BLA = Blind LLM Agents: herder binær/Electron/JS/Python/WASM så AI-reverseringsagenter (som REA) bruker opp tokens og hallusinerer, mens appen kjører likt. «Poison → Exhaust → Hallucinate», via npx bla-agents. Nå en standard i Amind (se Standarder).",
+    "found": "Funnet. BLA = Blind LLM Agents: herder binær/Electron/JS/Python/WASM så AI-reverseringsagenter (som REA) bruker opp tokens og hallusinerer, mens appen kjører likt. «Poison → Exhaust → Hallucinate», via npx bla-agents. Nå en standard i Maideon (se Standarder).",
     "need": "Ingenting. ⚠️ Tallene er selvrapporterte og det finnes mange like forks — behandle som ekstra lag, ikke garanti.",
     "candidates": [
       "https://github.com/SairajMN/bla"
@@ -33,7 +33,7 @@
     "id": "hairline",
     "name": "Hairline-animasjoner",
     "type": "finn-lenke",
-    "found": "Trolig emilkowalski/css-effects-snippets (MIT) — samme Emil Kowalski som design-skillet. Det finnes også et eget Claude-skill «hairline» (lucasmarkes), men den siden var sperret. Amind bruker allerede hårstreker og kantlys fra Bklit.",
+    "found": "Trolig emilkowalski/css-effects-snippets (MIT) — samme Emil Kowalski som design-skillet. Det finnes også et eget Claude-skill «hairline» (lucasmarkes), men den siden var sperret. Maideon bruker allerede hårstreker og kantlys fra Bklit.",
     "need": "Bekreft hvilken du mente.",
     "candidates": [
       "https://github.com/emilkowalski/css-effects-snippets",

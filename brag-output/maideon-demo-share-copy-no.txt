@@ -1,0 +1,1 @@
+Én agent går hele løypa: oppretter prosjektet, committer til ditt private GitHub-repo, tar på seg rollen som tester og sikkerhetsvakt, og stopper før noe koster penger. Maideon kjører lokalt, og du eier alt. maideon.com

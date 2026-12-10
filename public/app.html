@@ -3,8 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Amind — kontrollrommet</title>
+  <title data-t>Maideon — kontrollrommet</title>
   <link rel="icon" href="/icon.svg">
+  <script src="/i18n.js"></script><script src="/i18n/common.en.js"></script><script src="/i18n/app.en.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&family=Silkscreen&display=swap" rel="stylesheet">
@@ -205,25 +206,174 @@
     .isw::after{content:"";position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:var(--fg-3);transition:transform .2s,background .2s}
     .isw.on{background:color-mix(in oklch,var(--accent) 34%,transparent);border-color:var(--accent)}
     .isw.on::after{transform:translateX(16px);background:var(--accent);box-shadow:0 0 8px -1px var(--accent)}
-    /* «Hva brukes her»-boks */
-    .usedhead{cursor:pointer;user-select:none}
-    .usedhead .chev2{margin-left:auto;color:var(--fg-4);transition:transform .2s;font-size:11px}
-    .r-sec.uopen .chev2{transform:rotate(180deg)}
-    #usedBox{display:none}
-    .r-sec.uopen #usedBox{display:block;animation:fadein .2s ease}
-    @keyframes fadein{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
-    .ugrp{margin-bottom:12px}
-    .ugh{display:flex;align-items:center;gap:7px;font:500 9px var(--mono);text-transform:uppercase;letter-spacing:.12em;color:var(--fg-5);margin:0 2px 7px}
-    .ugh .cnt{color:var(--fg-4);border:1px solid var(--line);border-radius:10px;padding:0 6px}
-    .urow{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--fg-2);padding:6px 9px;border:1px solid var(--line);border-radius:8px;background:var(--glass);margin-bottom:4px}
-    .urow .ud{width:6px;height:6px;border-radius:50%;flex:none}
-    .urow .usub{margin-left:auto;font:500 9px var(--mono);color:var(--fg-5)}
-    .urow.empty{color:var(--fg-5);border-style:dashed}
+    /* Prosjektbanner + nytt prosjekt (Simulation) */
+    .pbanner{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 12px;margin:0 0 6px;scrollbar-width:thin}
+    .pchip{flex:none;display:flex;align-items:center;gap:9px;padding:8px 12px;border:1px solid var(--line);border-radius:12px;background:var(--glass);cursor:pointer;min-width:150px;transition:border-color .15s,background .15s}
+    .pchip:hover{border-color:var(--line-2)}
+    .pchip.sel{border-color:color-mix(in oklch,var(--accent) 55%,transparent);background:color-mix(in oklch,var(--accent) 7%,transparent)}
+    .pchip .d{width:10px;height:10px;border-radius:50%;flex:none}
+    .pchip .tx{display:flex;flex-direction:column;gap:4px;min-width:0;flex:1}
+    .pchip b{font:600 12.5px var(--sans);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .pchip small{font:500 9.5px var(--mono);color:var(--fg-4);text-transform:uppercase;letter-spacing:.06em}
+    .pchip .mb{height:3px;border-radius:3px;background:var(--line);overflow:hidden}
+    .pchip .mb i{display:block;height:100%}
+    .pchip.new{min-width:auto;border-style:dashed;color:var(--fg-3)}
+    .pchip.new.sel{color:var(--accent)}
+    .newp{display:grid;grid-template-columns:1fr auto;gap:10px 14px;align-items:end;padding:16px 18px;margin:0 0 12px;border:1px solid color-mix(in oklch,var(--accent) 30%,var(--line));border-radius:14px;background:linear-gradient(180deg,color-mix(in oklch,var(--accent) 6%,transparent),transparent)}
+    .newp[hidden]{display:none}
+    .newp .k{grid-column:1/-1;font:500 10px var(--mono);text-transform:uppercase;letter-spacing:.15em;color:var(--accent)}
+    .newp .fl{display:flex;flex-direction:column;gap:8px}
+    .newp input,.newp textarea{width:100%;background:rgba(0,0,0,.25);border:1px solid var(--line-2);border-radius:10px;color:var(--fg-1);font:14px var(--sans);padding:10px 12px;outline:none;resize:none}
+    .newp input:focus,.newp textarea:focus{border-color:color-mix(in oklch,var(--accent) 55%,transparent)}
+    .newp input{font-weight:600}
+    .seg{display:inline-flex;border:1px solid var(--line-2);border-radius:10px;overflow:hidden}
+    .seg span{font:500 11.5px var(--sans);padding:7px 12px;color:var(--fg-3);cursor:pointer}
+    .seg span.on{background:color-mix(in oklch,var(--accent) 14%,transparent);color:var(--accent)}
+    .newp .row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+    .newp .hint{font-size:12px;color:var(--fg-4)}
+    .gobtn{display:inline-flex;align-items:center;gap:8px;background:var(--accent);color:#0f0e0d;border:0;border-radius:11px;padding:11px 16px;font:600 13px var(--sans);cursor:pointer;white-space:nowrap;box-shadow:0 0 22px color-mix(in oklch,var(--accent) 35%,transparent)}
+    .gobtn:disabled{opacity:.5;cursor:default}
+    .proj.newly{animation:projin .9s cubic-bezier(.2,.8,.2,1)}
+    @keyframes projin{0%{opacity:0;transform:translateX(-14px);box-shadow:0 0 0 1px var(--accent)}60%{opacity:1;transform:none;box-shadow:0 0 24px color-mix(in oklch,var(--accent) 40%,transparent)}100%{box-shadow:none}}
+    /* GitHub-repoer i venstre kolonne */
+    .ghsec{margin-top:18px}
+    .ghrow{display:flex;align-items:center;gap:8px;padding:7px 9px;border:1px solid var(--line);border-radius:9px;background:var(--glass);margin-bottom:4px;font-size:12px;color:var(--fg-2)}
+    .ghrow .nm{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .ghrow .lk{font:500 9px var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--fg-5)}
+    .ghrow .lk.loc{color:var(--accent)}
+    .ghrow .add{font:500 10.5px var(--mono);color:var(--accent);cursor:pointer;border:1px solid color-mix(in oklch,var(--accent) 35%,transparent);border-radius:12px;padding:1px 8px;flex:none}
+    .ghrow .add:hover{background:color-mix(in oklch,var(--accent) 12%,transparent)}
+    .ghrow.in{opacity:.5}
+    .ghcard{padding:13px;border:1px dashed var(--line-2);border-radius:11px;font-size:12px;color:var(--fg-3);line-height:1.5}
+    .ghcard button{margin-top:9px;width:100%;display:flex;align-items:center;justify-content:center;gap:8px;background:#f6f4f2;color:#0f0e0d;border:0;border-radius:9px;padding:8px;font:600 12px var(--sans);cursor:pointer}
+    .who{cursor:pointer} .who img{width:24px;height:24px;border-radius:50%}
+
+    /* Playbook-popup */
+    .pbm{position:fixed;inset:0;z-index:60;display:grid;place-items:center;background:rgba(8,8,7,.62);backdrop-filter:blur(6px);animation:fadein .18s ease}
+    .pbm[hidden]{display:none}
+    .pbx{width:min(1080px,94vw);height:min(720px,88vh);display:grid;grid-template-rows:auto 1fr;background:linear-gradient(180deg,#1c1b1a,#141312);border:1px solid var(--line-2);border-radius:16px;box-shadow:0 30px 90px rgba(0,0,0,.6);overflow:hidden}
+    .pbh{display:flex;align-items:center;gap:14px;padding:18px 22px;border-bottom:1px solid var(--line)}
+    .pbh .k{font:500 10px var(--mono);text-transform:uppercase;letter-spacing:.15em;color:var(--fg-4)}
+    .pbh h2{margin:3px 0 0;font:600 19px var(--sans);letter-spacing:-.01em}
+    .pbh .prog{margin-left:auto;display:flex;align-items:center;gap:10px;font:500 11px var(--mono);color:var(--fg-4)}
+    .pbh .bar{width:140px;height:4px;border-radius:4px;background:var(--line);overflow:hidden}
+    .pbh .bar i{display:block;height:100%;background:var(--accent);box-shadow:0 0 10px var(--accent)}
+    .pbh .x{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line-2);color:var(--fg-3);cursor:pointer;font-size:15px}
+    .pbh .x:hover{color:var(--fg-1);border-color:var(--line-3)}
+    .pbb{display:grid;grid-template-columns:330px 1fr;min-height:0}
+    .pbl{border-right:1px solid var(--line);overflow:auto;padding:12px}
+    .pbs{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:10px;cursor:pointer;border:1px solid transparent;transition:background .15s,border-color .15s,opacity .15s}
+    .pbs:hover{background:rgba(246,244,242,.04)}
+    .pbs.sel{background:rgba(246,244,242,.06);border-color:var(--line-2)}
+    .pbs.dim{opacity:.38}
+    .pbs .n{width:24px;height:24px;flex:none;border-radius:50%;display:grid;place-items:center;font:500 10px var(--mono);border:1.5px solid var(--fg-5);color:var(--fg-4)}
+    .pbs.done .n{background:var(--accent);border-color:var(--accent);color:#0f0e0d}
+    .pbs.doing .n,.pbs.here .n{border-color:var(--warn);color:var(--warn);box-shadow:0 0 10px color-mix(in oklch,var(--warn) 40%,transparent)}
+    .pbs.blocked .n{border-color:var(--bad);color:var(--bad)}
+    .pbs .tt{flex:1;min-width:0;font-size:12.5px;color:var(--fg-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .pbs .w{font:500 9px var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--fg-5)}
+    .pbs .w.du{color:var(--warn)} .pbs .w.pay{color:var(--bad)}
+    .pbready{margin:8px 10px;padding-top:8px;border-top:1px dashed var(--line-2);font:500 9.5px var(--mono);text-transform:uppercase;letter-spacing:.12em;color:var(--accent)}
+    .pbd{overflow:auto;padding:24px 28px}
+    .pbd .k{font:500 10px var(--mono);text-transform:uppercase;letter-spacing:.15em;color:var(--fg-4);margin-bottom:6px}
+    .pbd h3{margin:0 0 6px;font:600 22px var(--sans);letter-spacing:-.015em}
+    .pbd .meta{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 20px}
+    .pill{font:500 10px var(--mono);text-transform:uppercase;letter-spacing:.06em;padding:3px 9px;border-radius:20px;border:1px solid var(--line-2);color:var(--fg-3)}
+    .pill.on{color:var(--accent);border-color:color-mix(in oklch,var(--accent) 45%,transparent)}
+    .pill.warn{color:var(--warn);border-color:color-mix(in oklch,var(--warn) 45%,transparent)}
+    .pill.bad{color:var(--bad);border-color:color-mix(in oklch,var(--bad) 45%,transparent)}
+    .pbsec{margin:0 0 20px}
+    .pbsec>.k{margin-bottom:9px}
+    .pbit{display:flex;gap:12px;padding:11px 13px;border:1px solid var(--line);border-radius:10px;background:var(--glass);margin-bottom:6px}
+    .pbit .ic{width:28px;height:28px;flex:none;border-radius:8px;display:grid;place-items:center;font-size:13px}
+    .pbit b{display:block;font:600 13px var(--sans);color:var(--fg-1)}
+    .pbit small{display:block;font-size:12px;color:var(--fg-3);line-height:1.5;margin-top:2px}
+    .pbit .src{font:500 9px var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--fg-5);margin-left:auto;flex:none}
+    .pbrole{display:flex;align-items:center;gap:11px;padding:10px 13px;border:1px solid var(--line);border-radius:10px;background:var(--glass);margin-bottom:6px;cursor:pointer}
+    .pbrole:hover{border-color:var(--line-2)}
+    .pbrole i{width:16px;height:16px;border-radius:50%;flex:none}
+    .pbrole b{font:600 13px var(--sans)} .pbrole small{color:var(--fg-4);font-size:12px;margin-left:4px}
+    .pbnote{font-size:13px;color:var(--fg-2);line-height:1.6;padding:11px 13px;border-left:2px solid var(--warn);background:color-mix(in oklch,var(--warn) 6%,transparent);border-radius:0 8px 8px 0}
+    .pbpre{font:12px/1.55 var(--mono);color:var(--fg-3);white-space:pre-wrap;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:rgba(0,0,0,.25);max-height:220px;overflow:auto}
+    .pbtools{display:flex;flex-wrap:wrap;gap:5px}
+    .pbtools span{font:500 10.5px var(--mono);padding:2px 8px;border-radius:6px;background:rgba(246,244,242,.05);color:var(--fg-3)}
+    .acard{cursor:pointer;transition:border-color .15s,transform .15s}
+    .acard:hover{border-color:var(--line-3);transform:translateY(-1px)}
+    .simopen{font:500 11px var(--mono);color:var(--fg-2);border:1px solid var(--line-2);border-radius:14px;padding:4px 11px;cursor:pointer;background:none}
+    .simopen:hover{color:var(--fg-1);border-color:var(--line-3)}
+    @media (max-width:760px){ .pbb{grid-template-columns:1fr} .pbl{max-height:34vh;border-right:0;border-bottom:1px solid var(--line)} }
+
+    /* Alt vises alltid i høyre kolonne — det som ikke brukes er dempet og «av». */
+    .rhead{display:flex;align-items:center;gap:8px;margin:4px 2px 9px}
+    .rhead .t{font:500 10px var(--mono);text-transform:uppercase;letter-spacing:.15em;color:var(--fg-4)}
+    .rhead .cnt{font:500 9.5px var(--mono);color:var(--fg-5);border:1px solid var(--line);border-radius:10px;padding:0 7px}
+    .rhead .cnt b{color:var(--accent);font-weight:500}
+    .rhead .more{margin-left:auto;font:500 10px var(--mono);color:var(--fg-4);cursor:pointer}
+    .rhead .more:hover{color:var(--fg-2)}
+    .rlist{display:flex;flex-direction:column;gap:4px}
+    .rrow{display:flex;align-items:center;gap:9px;font-size:12px;color:var(--fg-2);padding:6px 9px;border:1px solid var(--line);border-radius:8px;background:var(--glass);transition:opacity .15s,border-color .15s}
+    .rrow.off{opacity:.45}
+    .rrow.tog{cursor:pointer}
+    .rrow.tog:hover{border-color:var(--line-2);opacity:1}
+    .rrow .rd{width:7px;height:7px;border-radius:50%;flex:none}
+    .rrow.off .rd{background:var(--fg-5)!important;box-shadow:none!important}
+    .rrow .rn{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .rrow .rs{font:500 9px var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--fg-5);flex:none}
+    .rrow .rs.on{color:var(--accent)} .rrow .rs.now{color:var(--warn)}
+    .rrow a.rs{text-decoration:none} .rrow a.rs:hover{color:var(--fg-2)}
+    .isw.sm{width:30px;height:18px}
+    .isw.sm::after{width:12px;height:12px}
+    .isw.sm.on::after{transform:translateX(12px)}
     .skl{display:flex;align-items:center;gap:7px;font-size:11.5px;color:var(--fg-3);border:1px solid var(--line);border-radius:20px;padding:4px 10px;background:rgba(255,255,255,.015)}
     .skl.on{color:var(--fg-1);border-color:color-mix(in oklch,var(--accent) 30%,transparent)}
     .chiprow{display:flex;flex-wrap:wrap;gap:6px}
     .muted{color:var(--fg-5);font-size:11.5px;padding:4px 2px}
     .loading{color:var(--fg-4);font-size:12.5px;padding:20px;text-align:center}
+
+    /* Simulation-fane (over prosjektene) */
+    .simtab{display:flex;align-items:center;gap:10px;padding:11px 12px;margin:0 0 20px;border:1px solid var(--line);border-radius:11px;
+      background:var(--glass);cursor:pointer;transition:border-color .15s,box-shadow .15s}
+    .simtab:hover{border-color:var(--line-2)}
+    .simtab.on{border-color:color-mix(in oklch,var(--accent) 34%,transparent);box-shadow:0 0 0 1px color-mix(in oklch,var(--accent) 16%,transparent)}
+    .simtab .orbs{display:flex;flex:none}
+    .simtab .orbs i{width:12px;height:12px;border-radius:50%;margin-right:-4px;border:1.5px solid var(--bg-1)}
+    .simtab .nm{font-weight:600;font-size:13px;flex:1;margin-left:4px}
+    .simtab .st{font:500 9.5px var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--fg-4)}
+    .simtab.busy .st{color:var(--accent)}
+
+    .simwrap{position:relative;border:1px solid var(--line-2);border-radius:16px;overflow:hidden;height:min(460px,52vh);
+      background:
+        linear-gradient(var(--line) 1px,transparent 1px) 0 0/28px 28px,
+        linear-gradient(90deg,var(--line) 1px,transparent 1px) 0 0/28px 28px,
+        radial-gradient(700px 360px at 50% 40%,rgba(38,36,34,.55),rgba(12,11,10,.7));
+      box-shadow:inset 0 1px 0 rgba(255,255,255,.05),0 30px 70px -40px #000}
+    .simwrap canvas{display:block;width:100%;height:100%}
+    .simtip{position:absolute;pointer-events:none;border:1px solid var(--line-2);border-radius:10px;background:rgba(20,19,18,.92);
+      backdrop-filter:blur(8px);padding:8px 11px;font-size:12px;color:var(--fg-2);max-width:260px;transform:translate(-50%,calc(-100% - 14px));white-space:normal}
+    .simtip b{color:var(--fg-1)} .simtip small{display:block;color:var(--fg-4);font:500 10px var(--mono);margin-top:2px}
+    .simlegend{display:flex;gap:14px;margin:12px 2px 18px;font:500 9.5px var(--mono);text-transform:uppercase;letter-spacing:.1em;color:var(--fg-5);flex-wrap:wrap}
+    .simlegend span{display:flex;align-items:center;gap:6px}
+    .simlegend i{width:9px;height:9px;border-radius:50%}
+    .agrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px}
+    .acard{display:flex;align-items:center;gap:11px;padding:10px 12px;border:1px solid var(--line);border-radius:11px;background:var(--glass)}
+    .acard.act{border-color:color-mix(in oklch,var(--c) 45%,transparent);background:color-mix(in oklch,var(--c) 7%,rgba(22,21,20,.5))}
+    .acard .ao{width:22px;height:22px;border-radius:50%;flex:none;
+      background:var(--c);
+      box-shadow:0 0 0 1px color-mix(in oklch,var(--c) 60%,transparent)}
+    .acard.act .ao{box-shadow:0 0 0 1px var(--c),0 0 14px var(--c);animation:pz 2s ease-in-out infinite}
+    .acard .ax{flex:1;min-width:0}
+    .acard .ax b{font-size:12.5px;display:block}
+    .acard .ax small{display:block;color:var(--fg-4);font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .accb{font:600 8.5px var(--mono);text-transform:uppercase;letter-spacing:.08em;border-radius:10px;padding:1px 7px;flex:none;border:1px solid}
+    .accb.r{color:var(--blue);border-color:color-mix(in oklch,var(--blue) 40%,transparent)}
+    .accb.w{color:var(--warn);border-color:color-mix(in oklch,var(--warn) 45%,transparent)}
+    .trust{font:600 8.5px var(--mono);text-transform:uppercase;letter-spacing:.08em;padding:1px 6px;border-radius:8px;border:1px solid var(--line-2);color:var(--fg-4)}
+    .trust.egen{color:var(--accent);border-color:color-mix(in oklch,var(--accent) 40%,transparent)}
+    .trust.verifisert{color:var(--blue);border-color:color-mix(in oklch,var(--blue) 40%,transparent)}
+    .trust.ukjent{color:var(--warn);border-color:color-mix(in oklch,var(--warn) 45%,transparent)}
+    .ctxrow{display:flex;align-items:center;gap:8px;font:12px var(--mono);color:var(--fg-3);padding:5px 0;border-bottom:1px dashed var(--line)}
+    .ctxrow .kd{color:var(--fg-5);width:62px;flex:none}
+    .acard .ap{font:500 9px var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--fg-4);border:1px solid var(--line);border-radius:10px;padding:1px 7px;flex:none}
 
     /* toast */
     .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);opacity:0;pointer-events:none;
@@ -235,14 +385,15 @@
 <body>
   <div class="app">
     <header class="bar">
-      <div class="brand"><span class="brand-mark">A</span> Amind <em>· kontrollrommet</em></div>
+      <div class="brand"><span class="brand-mark">M</span> Maideon <em data-t>· kontrollrommet</em></div>
       <div class="bar-right">
-        <div class="meter" id="tokenMeter" title="Token / budsjett">
+        <div class="meter" id="tokenMeter" title="Token / budsjett" data-t-title>
           <span class="pulse" id="tokenDot"></span> TOKENS
           <span class="track"><i id="tokenBar" style="width:60%"></i></span>
         </div>
-        <div class="meter" id="localMeter"><span class="pulse off"></span> LOKAL</div>
-        <div class="who"><span id="whoName">Gjest</span><span class="av" id="whoAv">G</span></div>
+        <div class="meter" id="localMeter"><span class="pulse off"></span> <span data-t>LOKAL</span></div>
+        <span id="langSw"></span>
+        <div class="who" id="who" title="Logg ut" data-t-title><span id="whoName" data-t>Gjest</span><span class="av" id="whoAv">G</span></div>
       </div>
     </header>
 
@@ -251,52 +402,62 @@
     <div class="cols">
       <!-- LEFT: projects -->
       <aside class="pane left">
-        <div class="sec-h"><span class="t">Prosjekter</span><span class="a" id="newProjTop">+ Nytt</span></div>
-        <div class="ptree" id="ptree"><div class="loading">Laster …</div></div>
+        <div class="simtab" id="simTab" title="Se agenten jobbe live" data-t-title>
+          <span class="orbs" id="simOrbs"></span><span class="nm">Simulation</span><span class="st" id="simSt" data-t>rolig</span>
+        </div>
+        <div class="sec-h"><span class="t" data-t>Prosjekter</span><span class="a" id="newProjTop" data-t>+ Nytt</span></div>
+        <div class="ptree" id="ptree"><div class="loading" data-t>Laster …</div></div>
+        <div class="ghsec" id="ghSec"></div>
+        <div class="ghsec" id="localSec"></div>
       </aside>
 
       <!-- CENTER: stage (playbook / detail) + prompt -->
       <section class="pane center">
-        <div class="stage" id="stage"><div class="loading">Laster …</div></div>
+        <div class="stage" id="stage"><div class="loading" data-t>Laster …</div></div>
         <div class="prompt">
           <div class="prompt-box">
-            <button class="attach" title="Legg ved">
+            <button class="attach" title="Legg ved" data-t-title>
               <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 10.5 12 19.5a5 5 0 0 1-7-7l9-9a3.5 3.5 0 0 1 5 5l-9 9a1.5 1.5 0 0 1-2-2l8.5-8.5"/></svg>
             </button>
-            <textarea id="ask" rows="1" placeholder="Gi driveren et mål for dette prosjektet …"></textarea>
+            <textarea id="ask" rows="1" placeholder="Gi agenten et mål for dette prosjektet …" data-t-placeholder></textarea>
             <button class="send" id="sendBtn" title="Send">
               <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
             </button>
           </div>
-          <div class="prompt-foot"><span>Driver: <b id="curAgent">auto</b></span><span>Modell: <b id="curModel">—</b></span><span><b id="budgetFoot">budsjett</b></span></div>
+          <div class="prompt-foot"><span><span data-t>Rolle:</span> <b id="curAgent">—</b></span><span><span data-t>Modell:</span> <b id="curModel">—</b></span><span><b id="budgetFoot" data-t>budsjett</b></span></div>
         </div>
       </section>
 
       <!-- RIGHT: standards + skills-in-use + feed -->
       <aside class="pane right">
         <div class="r-sec">
-          <div class="sec-h"><span class="t">Standarder · av/på</span><span class="pulse"></span></div>
+          <div class="rhead"><span class="t" data-t>Standarder</span><span class="cnt" id="stdCnt"></span></div>
           <div class="sec-list" id="standards"><div class="loading">…</div></div>
         </div>
-        <div class="r-sec" id="usedSec">
-          <div class="sec-h usedhead" id="usedHead"><span class="t">Hva brukes her</span><span class="chev2">⌄</span></div>
-          <div id="usedBox"></div>
-        </div>
+        <div id="rail"></div>
         <div class="r-sec">
-          <div class="sec-h"><span class="t">Hendelsesforløp</span><span class="pulse" id="feedDot"></span></div>
-          <div class="feed" id="feed"><div class="loading">Laster …</div></div>
+          <div class="sec-h"><span class="t" data-t>Hendelsesforløp</span><span class="pulse" id="feedDot"></span></div>
+          <div class="feed" id="feed"><div class="loading" data-t>Laster …</div></div>
         </div>
       </aside>
     </div>
   </div>
   <div class="toast" id="toast"></div>
+<div class="pbm" id="pbModal" hidden><div class="pbx" role="dialog" aria-modal="true" aria-labelledby="pbTitle">
+  <div class="pbh"><div><div class="k" id="pbKick">Playbook</div><h2 id="pbTitle"></h2></div>
+    <div class="prog"><span id="pbProg"></span><span class="bar"><i id="pbBar"></i></span></div>
+    <span class="x" id="pbClose" title="Lukk (Esc)" data-t-title>✕</span></div>
+  <div class="pbb"><div class="pbl" id="pbList"></div><div class="pbd" id="pbDetail"></div></div>
+</div></div>
 
+  <script src="/gh-connect.js"></script>
   <script type="module">
     const $ = s=>document.querySelector(s);
+    $('#langSw').innerHTML = I18N.switcher();
     let DATA=null, ACTIVE=null, VIEW={type:'playbook'}; // or {type:'detail', node:'kode'|resultsKey}
     const esc = s=>String(s??'').replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
     const ago = t=>{ if(!t) return ''; const d=(Date.now()-new Date(t).getTime())/1000;
-      if(d<60)return Math.floor(d)+'s'; if(d<3600)return Math.floor(d/60)+'m'; if(d<86400)return Math.floor(d/3600)+'t'; return Math.floor(d/86400)+'d'; };
+      if(d<60)return Math.floor(d)+'s'; if(d<3600)return Math.floor(d/60)+'m'; if(d<86400)return T('{n}t',{n:Math.floor(d/3600)}); return Math.floor(d/86400)+'d'; };
     const kindColor = k=>({working:'var(--accent)','ferdig':'var(--accent)',done:'var(--accent)',error:'var(--bad)',honeypot:'var(--bad)',breach:'var(--bad)',needs_human:'var(--warn)',ask:'var(--warn)',deploy:'var(--blue)',mail:'var(--violet)',info:'var(--fg-4)'}[k]||'var(--accent)');
 
     const folder='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>';
@@ -304,11 +465,11 @@
 
     // Results-mappe (kanonisk) — nøkkel brukes i detaljpanel
     const RESULTS = [
-      ['brag','Reklame (brag)','auto','Ferdig lansi­ngsvideo laget med brag-skillet — klar til å dele.'],
-      ['prd','PRD','auto','Produktkravene driveren jobber etter: hva som bygges og hvorfor.'],
-      ['mirofish','MiroFish-respons','auto','Simulert brukeradopsjon (Ollama + Neo4j) før lansering — hva folk ville gjort.'],
-      ['qa','Sikkerhet & QA','auto','Rapport fra sikkerhetsvakt + pre-launch-QA.'],
-      ['you','Dette må DU gjøre','pay','Stegene bare du kan gjøre: betale, godta vilkår, sette opp kontoer.']
+      ['brag',T('Reklame (brag)'),'auto',T('Ferdig lansi­ngsvideo laget med brag-skillet — klar til å dele.')],
+      ['prd','PRD','auto',T('Produktkravene agenten jobber etter: hva som bygges og hvorfor.')],
+      ['mirofish',T('MiroFish-respons'),'auto',T('Simulert brukeradopsjon (Ollama + Neo4j) før lansering — hva folk ville gjort.')],
+      ['qa',T('Sikkerhet & QA'),'auto',T('Rapport fra sikkerhetsvakt + pre-launch-QA.')],
+      ['you',T('Dette må DU gjøre'),'pay',T('Stegene bare du kan gjøre: betale, godta vilkår, sette opp kontoer.')]
     ];
 
     function initials(n){ return (n||'?').split(/\s+/).map(w=>w[0]).slice(0,2).join('').toUpperCase(); }
@@ -317,28 +478,30 @@
     async function load(){
       let d;
       try{ d = await (await fetch('/api/all')).json(); }
-      catch(e){ $('#ptree').innerHTML='<div class="loading">Fant ingen server. Start Amind lokalt.</div>'; return; }
+      catch(e){ $('#ptree').innerHTML='<div class="loading">'+T('Fant ingen server. Start Maideon lokalt.')+'</div>'; return; }
       DATA = d;
+      await loadProviders();
 
-      const isTrym = (d.projects||[]).length>0;
-      $('#whoName').textContent = isTrym ? 'Trym' : 'Gjest';
-      $('#whoAv').textContent = isTrym ? 'T' : 'G';
+      const me = d.me;
+      $('#whoName').textContent = me ? (me.login || me.name) : T('Gjest');
+      $('#whoAv').innerHTML = me?.avatar ? `<img src="${esc(me.avatar)}" alt="">` : esc(initials(me?.name||T('Gjest')));
+      $('#who').title = me ? T('Innlogget via {p} — klikk for å logge ut',{p:me.provider==='github'?'GitHub':me.provider}) : T('Gjest — klikk for å gå til innlogging');
 
       const b = d.budget||{}; const spent=b.spentUsd||0, cap=b.capUsd||0;
       const frac = cap? Math.max(0, 1-spent/cap):0.6;
       $('#tokenBar').style.width = Math.round(frac*100)+'%';
       if(d.tokenFreeze?.frozen){ $('#tokenDot').classList.add('off'); }
-      $('#budgetFoot').textContent = cap? `$${spent.toFixed(2)} / $${cap}` : 'budsjett ok';
+      $('#budgetFoot').textContent = cap? `$${spent.toFixed(2)} / $${cap}` : T('budsjett ok');
       const lm = d.localModel;
       if(lm){
         const n = lm.models?.length||0;
         $('#localMeter').innerHTML = lm.ollamaUp
-          ? `<span class="pulse"></span> LOKAL · ${n}${lm.startedByUs?' ·↻':''}`
-          : `<span class="pulse off"></span> LOKAL`;
-        $('#localMeter').title = lm.ollamaUp ? (lm.model?`Reserve: ${lm.model}`:'Ollama kjører') : (lm.lastError||'Ollama ikke funnet');
+          ? `<span class="pulse"></span> ${T('LOKAL')} · ${n}${lm.startedByUs?' ·↻':''}`
+          : `<span class="pulse off"></span> ${T('LOKAL')}`;
+        $('#localMeter').title = lm.ollamaUp ? (lm.model?T('Reserve: {m}',{m:lm.model}):T('Ollama kjører')) : (lm.lastError||T('Ollama ikke funnet'));
       } else {
         try{ const t=await (await fetch('http://localhost:11434/api/tags')).json();
-          if((t.models||[]).length){ $('#localMeter').innerHTML=`<span class="pulse"></span> LOKAL · ${t.models.length}`; }
+          if((t.models||[]).length){ $('#localMeter').innerHTML=`<span class="pulse"></span> ${T('LOKAL')} · ${t.models.length}`; }
         }catch(e){}
       }
 
@@ -351,6 +514,9 @@
       renderUsed(ACTIVE);
       renderFeed(d.events||[]);
       renderHoneypot(d);
+      renderSimTab();
+      renderGitHub();
+      renderLocal();
     }
 
     function agentsWorking(agents, events){
@@ -361,7 +527,7 @@
     /* ---------- left tree ---------- */
     function renderProjects(projects){
       const el=$('#ptree');
-      if(!projects.length){ el.innerHTML='<div class="loading">Ingen prosjekter enda.<br>Lag ditt første →</div><div class="new-proj" id="np">+ Nytt prosjekt</div>'; return; }
+      if(!projects.length){ el.innerHTML='<div class="loading">'+T('Ingen prosjekter enda.<br>Lag ditt første, eller legg til et GitHub-repo under.')+'</div><div class="new-proj" id="np">'+T('+ Nytt prosjekt')+'</div>'; $('#np').addEventListener('click',()=>openNew()); return; }
       el.innerHTML = projects.map((p,i)=>`
         <div class="proj ${i===0?'open':''}" data-pid="${esc(p.id)}">
           <div class="proj-h">
@@ -372,11 +538,15 @@
           </div>
           <div class="proj-prog"><i style="width:${p.progress||0}%;background:${p.color||'var(--accent)'}"></i></div>
           <div class="proj-body">
-            <div class="node" data-pid="${esc(p.id)}" data-node="kode"><span class="ic">${folder}</span> kode <span class="tag" style="opacity:.7">${esc(p.kind||'')}</span></div>
+            <div class="node" data-pid="${esc(p.id)}" data-node="kode"><span class="ic">${folder}</span> ${T('kode')} <span class="tag" style="opacity:.7">${esc(p.kind||'')}</span></div>
             <div class="node" data-pid="${esc(p.id)}" data-node="results"><span class="ic">${folder}</span> Results</div>
-            ${RESULTS.map(([k,n,t])=>`<div class="node sub" data-pid="${esc(p.id)}" data-node="${k}"><span class="ic">${file}</span> ${esc(n)} <span class="tag ${t}">${t==='pay'?'du':'auto'}</span></div>`).join('')}
+            ${p.repo?.state==='linked' ? `<div class="node sub" data-pid="${esc(p.id)}" data-node="repo"><span class="ic">${file}</span> ${esc(p.repo.owner+'/'+p.repo.name)} <span class="tag ${p.path?'auto':'pay'}">${p.path?T('lokalt'):T('klon')}</span></div>`
+              : p.path ? `<div class="node sub" data-pid="${esc(p.id)}" data-node="publish"><span class="ic">${file}</span> ${T('Last opp til GitHub')} <span class="tag pay">${T('privat')}</span></div>` : ''}
+            ${RESULTS.map(([k,n,t])=>`<div class="node sub" data-pid="${esc(p.id)}" data-node="${k}"><span class="ic">${file}</span> ${esc(n)} <span class="tag ${t}">${t==='pay'?T('du'):'auto'}</span></div>`).join('')}
           </div>
-        </div>`).join('') + `<div class="new-proj" id="np">+ Nytt prosjekt</div>`;
+        </div>`).join('') + `<div class="new-proj" id="np">${T('+ Nytt prosjekt')}</div>`;
+      $('#np').addEventListener('click',()=>openNew());
+      if(SIM.newly){ el.querySelector(`.proj[data-pid="${SIM.newly}"]`)?.classList.add('newly','open'); SIM.newly=null; }
 
       el.querySelectorAll('.proj-h').forEach(h=>h.addEventListener('click',()=>{
         const pr=h.parentElement; pr.classList.toggle('open');
@@ -384,6 +554,8 @@
       }));
       el.querySelectorAll('.node').forEach(n=>n.addEventListener('click',e=>{
         e.stopPropagation();
+        if(n.dataset.node==='publish'){ const pr=(DATA?.projects||[]).find(x=>x.id===n.dataset.pid); if(pr) publishProject(pr); return; }
+        if(n.dataset.node==='repo'){ const pr=(DATA?.projects||[]).find(x=>x.id===n.dataset.pid); if(pr && !pr.path) return cloneProject(pr); if(pr?.repo?.url) window.open(pr.repo.url,'_blank','noopener'); return; }
         selectProject(n.dataset.pid);
         VIEW = n.dataset.node==='results' ? {type:'playbook'} : {type:'detail', node:n.dataset.node};
         renderStage();
@@ -402,8 +574,8 @@
       const byId = Object.fromEntries((p?.pipeline?.steps||[]).map(s=>[s.id,s]));
       return tmpl.map(t=>{ const s=byId[t.id]||{}; return {...t, state:s.state||'pending', note:s.note||t.note||'', who:(s.gate||t.gate||t.who||'auto'), playbook:t.playbook||''}; });
     }
-    const whoLabel = w=>({auto:'Agenten',trym:'Du',pay:'Betal'}[w]||'Agenten');
-    const stateWord = s=>({doing:'pågår',blocked:'blokkert',pending:'neste',done:'ferdig'}[s]||s);
+    const whoLabel = w=>({auto:T('Agenten'),trym:T('Du'),pay:T('Betal')}[w]||T('Agenten'));
+    const stateWord = s=>({doing:T('pågår'),blocked:T('blokkert'),pending:T('neste'),done:T('ferdig')}[s]||s);
 
     // skills/standards-chips fra playbook-feltet
     const STD_IDS = new Set(['prd','validate','design-inspirasjon','mirofish','testing','pre-launch-qa','sikkerhetsvakt','bla','iso','launch-prep','marketing','higgsfield','cloudflare','security']);
@@ -422,8 +594,13 @@
     /* ---------- center stage ---------- */
     function renderStage(){
       const el=$('#stage');
-      if(!ACTIVE){ el.innerHTML='<div class="loading">Ingen prosjekter enda. Lag ditt første for å se playbooken.</div>'; return; }
+      // Ingen prosjekter ennå → Simulation med «Nytt prosjekt» er startsiden.
+      if(!ACTIVE && VIEW.type!=='sim'){ VIEW={type:'sim'}; SIM.pick='new'; }
+      $('#simTab').classList.toggle('on', VIEW.type==='sim');
+      if(VIEW.type==='sim') return renderSim();
       if(VIEW.type==='detail') return renderDetail(ACTIVE, VIEW.node);
+      if(VIEW.type==='sim') return renderSim();
+      stopSim();
 
       const p=ACTIVE, steps=mergeSteps(p), here=hereStep(steps);
       const readyAt = p.pipeline?.readyAt || steps.length;
@@ -434,32 +611,32 @@
       el.innerHTML = `
         <div class="stage-head">
           <div>
-            <div class="kicker">Aktivt prosjekt</div>
+            <div class="kicker">${T('Aktivt prosjekt')}</div>
             <h1>${esc(p.name)}</h1>
             <div class="sub">${esc(p.tagline||p.summary||'').slice(0,96)}</div>
           </div>
-          <div class="live"><span class="pulse ${working?'':'off'}"></span> ${working?working+' jobber':'rolig'}</div>
+          <div class="live"><span class="pulse ${working?'':'off'}"></span> ${working?T('{n} jobber',{n:working}):T('rolig')}</div>
         </div>
 
         <div class="driver">
           <div class="dav">◆</div>
           <div class="dinfo">
-            <b>Driveren</b>
-            <small>Går playbooken · ${here? 'ved steg '+here.n+'/'+steps.length+': '+esc(here.title) : 'ferdig'}</small>
+            <b>${T('Agenten')}</b>
+            <small>${T('Går playbooken')} · ${here? T('ved steg {n}/{total}: {title}',{n:here.n,total:steps.length,title:esc(here.title)}) : T('ferdig')}</small>
           </div>
           <div class="dbtns">
-            <button class="dbtn" id="btnDoctor">Sjekk status</button>
-            <button class="dbtn pri" id="btnDriver">Neste steg ▸</button>
+            <button class="dbtn" id="btnDoctor">${T('Sjekk status')}</button>
+            <button class="dbtn pri" id="btnDriver">${T('Neste steg ▸')}</button>
           </div>
         </div>
 
         <div class="pb-prompt">
-          <div class="pl">Prompt · målet</div>
-          <div class="pq">${esc(p.next || p.tagline || 'Bygg og klargjør for lansering.')}</div>
+          <div class="pl">${T('Prompt · målet')}</div>
+          <div class="pq">${esc(p.next || p.tagline || T('Bygg og klargjør for lansering.'))}</div>
         </div>
 
         <div class="pbwrap">
-          <span class="lbl">Klar til publisering</span>
+          <span class="lbl">${T('Klar til publisering')}</span>
           <span class="bar2"><i style="width:${Math.round(doneReady/readyAt*100)}%"></i></span>
           <span class="frac">${doneReady}/${readyAt}</span>
         </div>
@@ -483,7 +660,7 @@
         </div>`;
 
       const fw = agentsWorking(DATA?.agents||[], DATA?.events||[])[0];
-      $('#curAgent').textContent = fw?.name || 'driver';
+      $('#curAgent').textContent = fw?.name || T('ingen nå');
       $('#curModel').textContent = fw?.model || (DATA?.agents?.[0]?.model) || '—';
       $('#btnDoctor').addEventListener('click',()=>callDoctor(p.id));
       $('#btnDriver').addEventListener('click',()=>callDriver(p.id));
@@ -493,60 +670,60 @@
       const el=$('#stage');
       let title, body='';
       if(node==='kode'){
-        title='kode';
+        title=T('kode');
         const dev=p.dev||{};
         body = `
-          <div class="dmeta">Hele koden til prosjektet bor i denne mappa. Åpne den i editoren din for å jobbe videre.</div>
-          <div class="drow"><span class="dk">Mappe</span><span class="dv">${p.path?`<code>${esc(p.path)}</code>`:'ikke opprettet på disk ennå'}</span></div>
+          <div class="dmeta">${T('Hele koden til prosjektet bor i denne mappa. Åpne den i editoren din for å jobbe videre.')}</div>
+          <div class="drow"><span class="dk">${T('Mappe')}</span><span class="dv">${p.path?`<code>${esc(p.path)}</code>`:T('ikke opprettet på disk ennå')}</span></div>
           ${p.stack?.length?`<div class="drow"><span class="dk">Stack</span><span class="dv">${esc(p.stack.join(' · '))}</span></div>`:''}
-          ${dev.cmd?`<div class="drow"><span class="dk">Start</span><span class="dv"><code>${esc(dev.cmd)}</code>${dev.port?` → http://localhost:${dev.port}`:''}</span></div>`:''}
+          ${dev.cmd?`<div class="drow"><span class="dk">${T('Start')}</span><span class="dv"><code>${esc(dev.cmd)}</code>${dev.port?` → http://localhost:${dev.port}`:''}</span></div>`:''}
           <div class="dact">
-            ${p.path?`<button class="dbtn" id="copyPath">Kopier sti</button>`:''}
-            <button class="dbtn pri" id="dDriver">Kjør neste steg ▸</button>
+            ${p.path?`<button class="dbtn" id="copyPath">${T('Kopier sti')}</button>`:''}
+            <button class="dbtn pri" id="dDriver">${T('Kjør neste steg ▸')}</button>
           </div>`;
       } else {
-        const r = RESULTS.find(x=>x[0]===node) || ['','Results','auto','Alt som skal være klart før publisering.'];
+        const r = RESULTS.find(x=>x[0]===node) || ['','Results','auto',T('Alt som skal være klart før publisering.')];
         title=r[1];
         const steps=mergeSteps(p);
         let extra='';
         if(node==='mirofish'){
           const rel = p.standards?.mirofish==='relevant';
           const done = steps.some(s=>/mirofish/i.test(s.note) && s.state==='done');
-          extra = `<div class="drow"><span class="dk">Status</span><span class="dv">${rel? (done?'kjørt':'<b style="color:var(--warn)">bør kjøres før lansering</b>') : 'ikke relevant for dette prosjektet'}</span></div>`;
+          extra = `<div class="drow"><span class="dk">${T('Status')}</span><span class="dv">${rel? (done?T('kjørt'):'<b style="color:var(--warn)">'+T('bør kjøres før lansering')+'</b>') : T('ikke relevant for dette prosjektet')}</span></div>`;
         }
         if(node==='you'){
           const pays=steps.filter(s=>s.who==='pay');
-          extra = pays.length?`<div class="drow"><span class="dk">Gjenstår</span><span class="dv">${pays.map(s=>esc(s.title)).join(' · ')}</span></div>`:'';
+          extra = pays.length?`<div class="drow"><span class="dk">${T('Gjenstår')}</span><span class="dv">${pays.map(s=>esc(s.title)).join(' · ')}</span></div>`:'';
         }
         if(node==='qa'){
           const t=steps.find(s=>s.id==='test'), sec=steps.find(s=>s.id==='security');
-          extra = `${t?.note?`<div class="drow"><span class="dk">Tester</span><span class="dv">${esc(t.note)}</span></div>`:''}${sec?.note?`<div class="drow"><span class="dk">Sikkerhet</span><span class="dv">${esc(sec.note)}</span></div>`:''}`;
+          extra = `${t?.note?`<div class="drow"><span class="dk">${T('Tester')}</span><span class="dv">${esc(t.note)}</span></div>`:''}${sec?.note?`<div class="drow"><span class="dk">${T('Sikkerhet')}</span><span class="dv">${esc(sec.note)}</span></div>`:''}`;
         }
-        body = `<div class="dmeta">${esc(r[3])}</div>${extra||'<div class="drow"><span class="dk">Status</span><span class="dv">Fylles av driveren underveis.</span></div>'}
-          <div class="dact"><button class="dbtn pri" id="dDriver">Kjør neste steg ▸</button></div>`;
+        body = `<div class="dmeta">${esc(r[3])}</div>${extra||'<div class="drow"><span class="dk">'+T('Status')+'</span><span class="dv">'+T('Fylles av agenten underveis.')+'</span></div>'}
+          <div class="dact"><button class="dbtn pri" id="dDriver">${T('Kjør neste steg ▸')}</button></div>`;
       }
       el.innerHTML = `
-        <div class="back" id="back">← tilbake til playbook</div>
+        <div class="back" id="back">${T('← tilbake til playbook')}</div>
         <div class="dcard"><h2>${esc(title)}</h2>${body}</div>`;
       $('#back').addEventListener('click',()=>{ VIEW={type:'playbook'}; document.querySelectorAll('.node').forEach(x=>x.classList.remove('on')); renderStage(); });
-      const cp=$('#copyPath'); if(cp) cp.addEventListener('click',()=>{ navigator.clipboard?.writeText(p.path); toast('Sti kopiert: '+p.path); });
+      const cp=$('#copyPath'); if(cp) cp.addEventListener('click',()=>{ navigator.clipboard?.writeText(p.path); toast(T('Sti kopiert: {path}',{path:p.path})); });
       const dd=$('#dDriver'); if(dd) dd.addEventListener('click',()=>callDriver(p.id));
     }
 
     /* ---------- actions (wired to backend) ---------- */
     async function callDoctor(id){
-      toast('Sjekker ekte status for prosjektet …');
+      toast(T('Sjekker ekte status for prosjektet …'));
       try{ const r=await (await fetch(`/api/projects/${id}/doctor`,{method:'POST'})).json();
-        toast('Doctor ferdig — løypa er oppdatert mot ekte status.'); load();
-      }catch(e){ toast('Kunne ikke kjøre Doctor: '+e.message); }
+        toast(T('Doctor ferdig — løypa er oppdatert mot ekte status.')); load();
+      }catch(e){ toast(T('Kunne ikke kjøre Doctor: {e}',{e:e.message})); }
     }
     async function callDriver(id){
-      toast('Regner ut neste steg (tørrkjøring — ingenting startes før du sier ja) …');
+      toast(T('Regner ut neste steg (tørrkjøring — ingenting startes før du sier ja) …'));
       try{ const r=await (await fetch(`/api/projects/${id}/driver`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({dry:true})})).json();
         const plan = r.plan || r.next || r.step || r;
         const txt = typeof plan==='string'? plan : (plan.title || plan.summary || JSON.stringify(plan).slice(0,200));
-        toast('Neste steg driveren ville tatt:\n'+txt);
-      }catch(e){ toast('Kunne ikke regne ut neste steg: '+e.message); }
+        toast(T('Neste steg agenten ville tatt:')+'\n'+txt);
+      }catch(e){ toast(T('Kunne ikke regne ut neste steg: {e}',{e:e.message})); }
     }
 
     /* ---------- right rail ---------- */
@@ -554,17 +731,17 @@
       const el=$('#standards');
       if(!p){ el.innerHTML='<div class="muted">—</div>'; return; }
       const rel = p.standards||{};
-      const entries = standards.filter(s=> rel[s.id]==='relevant' || rel[s.id]==='na');
-      const show = entries.length?entries:standards;
+      const show = [...standards].sort((a,b)=>(rel[b.id]==='relevant')-(rel[a.id]==='relevant'));
+      $('#stdCnt').innerHTML = T('{on}/{total} på',{on:`<b>${show.filter(s=>rel[s.id]==='relevant').length}</b>`,total:show.length});
       el.innerHTML = show.map(s=>{
         const on = rel[s.id]==='relevant';
         const col = on?(s.color||'var(--accent)'):'var(--fg-5)';
-        return `<div class="sitem ${on?'':'soff'}" data-sid="${esc(s.id)}" title="Klikk for å skru ${on?'av':'på'}">
+        return `<div class="sitem ${on?'':'soff'}" data-sid="${esc(s.id)}" title="${on?T('Klikk for å skru av'):T('Klikk for å skru på')}">
           <span class="si" style="color:${col};background:color-mix(in oklch,${col} 15%,transparent)">${s.icon||'✓'}</span>
           <span class="sn">${esc(s.name)}</span>
           <span class="isw ${on?'on':''}"></span>
         </div>`;
-      }).join('') || '<div class="muted">Ingen standarder.</div>';
+      }).join('') || '<div class="muted">'+T('Ingen standarder.')+'</div>';
       el.querySelectorAll('.sitem').forEach(it=>it.addEventListener('click',()=>toggleStandard(p.id, it.dataset.sid)));
     }
     async function toggleStandard(pid, id){
@@ -573,59 +750,614 @@
       p.standards = {...(p.standards||{}), [id]:next};        // optimistisk
       renderStandards(p, DATA?.standards||[]); renderUsed(p);
       try{ await fetch(`/api/projects/${pid}/standards`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id, state:next})});
-        toast(`Standard «${id}» skrudd ${next==='relevant'?'på':'av'}.`);
-      }catch(e){ toast('Kunne ikke lagre standard: '+e.message); }
+        toast(next==='relevant'?T('Standard «{id}» skrudd på.',{id}):T('Standard «{id}» skrudd av.',{id}));
+      }catch(e){ toast(T('Kunne ikke lagre standard: {e}',{e:e.message})); }
     }
+    // Høyre kolonne: modell-kilder, kjøremiljø, roller, skills og kilder. Alt vises alltid;
+    // det som ikke brukes i dette prosjektet er dempet og merket «av».
+    const RAIL_OPEN = new Set();          // grupper der brukeren har trykket «vis alle»
+    let PROVIDERS = [];
+    async function loadProviders(){ try{ PROVIDERS=(await (await fetch('/api/providers')).json()).providers||[]; }catch(e){} }
     function renderUsed(p){
-      const box=$('#usedBox'); if(!p){ box.innerHTML='<div class="muted">—</div>'; return; }
-      const steps=mergeSteps(p), here=hereStep(steps);
-      // skills: alle skill-chips på tvers av playbooken (unike), merk de som brukes i aktivt steg
-      const nowSet=new Set(here?pbChips(here.playbook).map(c=>c.label):[]);
-      const skMap=new Map();
-      steps.forEach(s=>pbChips(s.playbook).forEach(c=>{ if(c.cls) skMap.set(c.label, c.cls); }));
-      const skills=[...skMap.entries()];
-      // kilder: design-referanser + Mobbin
-      const design=(DATA?.design||[]);
-      const kilder=[...design.map(d=>({n:d.name,l:d.link})), {n:'Mobbin',l:'https://mobbin.com'}];
-      // agenter brukt på prosjektet
-      const byId=Object.fromEntries((DATA?.agents||[]).map(a=>[a.id,a]));
-      const agents=(p.agents||[]).map(id=>({n:byId[id]?.name||id, r:byId[id]?.role||''}));
-      const grp=(title,n,rows)=>`<div class="ugrp"><div class="ugh">${title} <span class="cnt">${n}</span></div>${rows||'<div class="urow empty">ingen</div>'}</div>`;
-      box.innerHTML =
-        grp('Skills', skills.length, skills.map(([label,cls])=>{
-          const active=nowSet.has(label);
-          return `<div class="urow"><span class="ud" style="background:${cls==='sk'?'var(--accent)':'var(--blue)'}"></span>${esc(label)}${active?'<span class="usub">nå</span>':''}</div>`;
-        }).join('')) +
-        grp('Kilder', kilder.length, kilder.map(k=>`<div class="urow"><span class="ud" style="background:var(--violet)"></span>${esc(k.n)}${k.l?`<a class="usub" href="${esc(k.l)}" target="_blank" rel="noopener">ref →</a>`:''}</div>`).join('')) +
-        grp('Agenter', agents.length, agents.map(a=>`<div class="urow"><span class="ud" style="background:var(--accent)"></span>${esc(a.n)}${a.r?`<span class="usub">${esc(a.r)}</span>`:''}</div>`).join('') || '<div class="urow"><span class="ud" style="background:var(--accent)"></span>Driveren<span class="usub">går løypa</span></div>');
+      const box=$('#rail'); if(!box) return;
+      const steps=p?mergeSteps(p):[], here=p?hereStep(steps):null;
+      const chipsAll=new Set(), chipsNow=new Set(here?pbChips(here.playbook).map(c=>c.label.split(' ')[0]):[]);
+      steps.forEach(st=>pbChips(st.playbook).forEach(c=>chipsAll.add(c.label.split(' ')[0])));
+      const d=DATA||{};
+      const row=({n,col='var(--accent)',on,state,now,tog,key,link,title})=>`<div class="rrow ${on?'':'off'} ${tog?'tog':''}" ${tog?`data-tog="${esc(tog)}" data-key="${esc(key)}"`:''} ${title?`title="${esc(title)}"`:''}>
+          <span class="rd" style="background:${col};${on?`box-shadow:0 0 6px ${col}`:''}"></span><span class="rn">${esc(n)}</span>
+          ${link?`<a class="rs" href="${esc(link)}" target="_blank" rel="noopener">ref →</a>`:''}
+          ${tog?`<span class="isw sm ${on?'on':''}"></span>`:`<span class="rs ${now?'now':on?'on':''}">${esc(state ?? (now?T('nå'):on?T('på'):T('av')))}</span>`}
+        </div>`;
+      const sec=(id,title,items,limit=8)=>{
+        const sorted=[...items].sort((a,b)=>(b.now?2:b.on?1:0)-(a.now?2:a.on?1:0));
+        const open=RAIL_OPEN.has(id), shown=open?sorted:sorted.slice(0,limit);
+        const on=items.filter(x=>x.on).length;
+        return `<div class="r-sec"><div class="rhead"><span class="t">${title}</span><span class="cnt">${T('{on}/{total} i bruk',{on:`<b>${on}</b>`,total:items.length})}</span>
+          ${items.length>limit?`<span class="more" data-more="${id}">${open?T('vis færre'):T('vis alle {n}',{n:items.length})}</span>`:''}</div>
+          <div class="rlist">${shown.map(row).join('')||'<div class="muted">'+T('ingen')+'</div>'}</div></div>`;
+      };
+
+      // Modell-kilder
+      const lm=d.localModel||{};
+      const provItems = (PROVIDERS.length?PROVIDERS:[{id:'claude',name:'Claude',enabled:true,installed:true}]).map(x=>({
+        n:x.name+(x.model?` · ${x.model}`:''), col:x.color||PROV_C[x.id], on:!!x.enabled, tog:'prov', key:x.id,
+        title: x.installed?T('Klikk for å skru av/på'):T('Ikke installert: {cmd}',{cmd:x.install||''})
+      }));
+      provItems.push({n:T('Lokal')+' · Ollama'+(lm.model?` · ${lm.model}`:''), col:'#e8c37a', on:!!lm.ollamaUp, state: lm.ollamaUp?T('kjører'):T('av')});
+
+      // Kjøremiljø
+      const b=d.budget||{}, tf=d.tokenFreeze||{}, nt=d.night||{}, ml=d.mail||{}, ib=d.inbound||{};
+      const runItems=[
+        {n:T('Lokal server')+' · 127.0.0.1', on:true, state:T('kjører')},
+        {n:T('Budsjettvakt')+(b.capUsd?' · '+T('${cap}/døgn',{cap:b.capUsd}):''), on:b.capUsd>0, state: b.frozen?T('fryst'):b.capUsd>0?T('på'):T('av'), col:b.frozen?'var(--bad)':'var(--accent)'},
+        {n:T('Token-vakt'), on:true, state: tf.frozen?T('fryst'):T('på'), col:tf.frozen?'var(--warn)':'var(--accent)'},
+        {n:T('Reserve-modell ved tomme tokens'), on:!!lm.ollamaUp, state: lm.ollamaUp?T('klar'):T('av')},
+        {n:T('Natt-modus'), on:!!nt.on, state: nt.on?T('på · {a}/{b}',{a:nt.runsTonight||0,b:nt.maxPerNight||0}):T('av'), col:'var(--violet)'},
+        {n:T('E-post ut (Outlook)'), on:!!(ml.configured&&ml.loggedIn), state: ml.configured?(ml.loggedIn?T('på'):T('ikke logget inn')):T('av'), col:'var(--blue)'},
+        {n:T('E-post inn (svar)'), on:!!ib.armed, state: ib.armed?T('på'):T('av'), col:'var(--blue)'}
+      ];
+
+      // Roller
+      const onProj=new Set(p?.agents||[]);
+      const stepIds=new Set(steps.map(st=>st.id));
+      const roleItems=roles().map(a=>{
+        const usesStep=(AGENT_STEP[a.id]||[]).some(id=>stepIds.has(id));
+        const now=isBusy(a);
+        return { n:a.name, col:a.color, on: now || onProj.has(a.id) || usesStep, now, state: now?T('nå'):a.state?.status==='needs_human'?T('venter'):undefined };
+      });
+
+      // Skills og verktøy (data/tools.json) — «på» når playbooken bruker dem
+      const norm=x=>String(x||'').toLowerCase();
+      const used=(t)=>{ const id=norm(t.id); for(const c of chipsAll){ const k=norm(c); if(id===k||id==='skill-'+k||id.startsWith(k)||k.startsWith(id)) return true; } return false; };
+      const usedNow=(t)=>{ const id=norm(t.id); for(const c of chipsNow){ const k=norm(c); if(id===k||id==='skill-'+k||id.startsWith(k)) return true; } return false; };
+      const skillItems=(d.tools||[]).map(t=>({ n:t.name, col:'var(--accent)', on:used(t), now:usedNow(t), title:t.what||'' }));
+
+      // Kilder (designreferanser)
+      const srcItems=[...(d.design||[]).map(x=>({n:x.name, col:'var(--violet)', on:x.used!==false, link:x.link||''})),
+        {n:'Mobbin', col:'var(--violet)', on:false, link:'https://mobbin.com'}];
+
+      box.innerHTML = sec('prov',T('Modell-kilder'),provItems,10) + sec('run',T('Kjøremiljø'),runItems,10)
+        + sec('roles',T('Roller'),roleItems,8) + sec('skills',T('Skills & verktøy'),skillItems,8) + sec('src',T('Kilder'),srcItems,6);
+
+      box.querySelectorAll('[data-more]').forEach(m=>m.addEventListener('click',()=>{ const id=m.dataset.more; RAIL_OPEN.has(id)?RAIL_OPEN.delete(id):RAIL_OPEN.add(id); renderUsed(ACTIVE); }));
+      box.querySelectorAll('[data-tog="prov"]').forEach(r=>r.addEventListener('click',()=>toggleProvider(r.dataset.key)));
+    }
+    async function toggleProvider(id){
+      const pr=PROVIDERS.find(x=>x.id===id); if(!pr) return;
+      pr.enabled=!pr.enabled; renderUsed(ACTIVE);                  // optimistisk
+      try{ const r=await (await fetch('/api/providers',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id, enabled:pr.enabled})})).json();
+        if(r.providers) PROVIDERS=r.providers;
+        toast((pr.enabled?T('{name} koblet på.',{name:pr.name}):T('{name} koblet av.',{name:pr.name}))+(pr.enabled&&!pr.installed?'\n'+T('CLI-en mangler: {cmd}',{cmd:pr.install}):''));
+      }catch(e){ toast(T('Kunne ikke lagre: {e}',{e:e.message})); }
+      renderUsed(ACTIVE);
     }
     function renderFeed(events){
       $('#feed').innerHTML = (events||[]).slice(0,10).map(e=>`
         <div class="ev"><span class="eb" style="background:${kindColor(e.kind)}"></span>
-          <div class="ex"><div class="et">${esc(e.text)}</div><div class="em">${esc(e.agentId||'')} · ${ago(e.at)}</div></div></div>`).join('')
-        || '<div class="muted">Ingen hendelser enda.</div>';
+          <div class="ex"><div class="et">${esc(e.text)}</div><div class="em">${e.agentId?T('agenten')+' · '+esc((DATA?.agents||[]).find(a=>a.id===e.agentId)?.name||e.agentId):'maideon'} · ${ago(e.at)}</div></div></div>`).join('')
+        || '<div class="muted">'+T('Ingen hendelser enda.')+'</div>';
     }
     function renderHoneypot(d){
       const el=$('#hpBanner'); const hp=d.honeypot;
       if(hp?.tripped && hp.at!==window.__hpDismiss){
         el.hidden=false;
-        el.innerHTML=`<span class="hpd"></span><div class="hpx"><b>🔴 HONEYPOT UTLØST</b> — ${esc(hp.detail||'en fake nøkkel eller passord ble brukt')}${hp.source?' · kilde: '+esc(hp.source):''}. Postmannen har varslet deg på e-post. <span style="color:#ffb3aa">${ago(hp.at)} siden</span></div><span class="hpclose" id="hpClose">Avvis</span>`;
-        $('#hpClose').addEventListener('click',()=>{ window.__hpDismiss=hp.at; el.hidden=true; });
+        el.innerHTML=`<span class="hpd"></span><div class="hpx"><b>🔴 ${T('HONEYPOT UTLØST')}</b> — ${esc(hp.detail||T('en fake nøkkel eller passord ble brukt'))}${hp.source?' · '+T('kilde:')+' '+esc(hp.source):''}. ${T('Postmannen har varslet deg på e-post.')} <span style="color:#ffb3aa">${T('{t} siden',{t:ago(hp.at)})}</span></div><span class="hpclose" id="hpClose">${T('Avvis')}</span>`;
+        $('#hpClose').addEventListener('click',()=>{ window.__hpDismiss=hp.at; el.hidden=true; fetch('/api/honeypot/clear',{method:'POST'}).catch(()=>{}); });
       } else { el.hidden=true; }
     }
 
-    // prompt: send = gi driveren målet (tørrkjøring, trygt)
+    /* ---------- Simulation: én agent som går playbooken og tar på seg roller ---------- */
+    // Hvilket playbook-steg hver rolle jobber på (speiler AGENT_FOR i lib/driver.mjs).
+    const AGENT_STEP = { prosjektstarter:['scaffold','repo','db','deploy-preview','eas-build'], produktsjef:['prd'], bygger:['design','mvp','launch-prep'],
+      tester:['test'], sikkerhetsvakt:['security','privacy'], reklamemaker:['store-assets'], standardvakt:['security'], arkitekt:['design'], markedsforer:['launch-prep'] };
+    const PROV_C = { claude:'oklch(.84 .145 171)', codex:'oklch(.72 .16 250)', gemini:'oklch(.70 .2 300)', opencode:'oklch(.84 .2 130)' };
+    const PROV_N = { claude:'Claude', codex:'GPT', gemini:'Gemini', opencode:'OpenCode' };
+    const SIM = { raf:0, canvas:null, ctx:null, agent:null, nodes:[], w:0, h:0, t0:performance.now() };
+
+    // Én agent. De 15 oppsettene i data/agents.json er ROLLER agenten tar på seg per steg.
+    const roles = ()=>(DATA?.agents||[]).filter(a=>a.enabled!==false);
+    const isBusy = a=>a.state?.running || a.state?.status==='working';
+    function agentState(){
+      if(VIEW.type==='sim' && SIM.pick==='new') return { mode:'rest', busy:[], need:[], err:[], primary:null };
+      const all=roles();
+      const busy=all.filter(isBusy), need=all.filter(a=>a.state?.status==='needs_human'), err=all.filter(a=>a.state?.status==='error');
+      const mode = busy.length?'work' : need.length?'need' : 'rest';
+      const primary = busy[0] || need[0] || null;
+      return { mode, busy, need, err, primary };
+    }
+    const roleName = a=>a?.name || '';
+    function simRoles(){
+      const onProj=new Set(simProject()?.agents||[]);
+      return roles().filter(a=> isBusy(a) || (a.state?.status||'idle')!=='idle' || onProj.has(a.id) || AGENT_STEP[a.id]);
+    }
+    function renderSimTab(){
+      const A=agentState();
+      const col = A.mode==='need' ? 'var(--warn)' : 'var(--accent)';
+      $('#simOrbs').innerHTML = `<i style="background:${col};${A.mode==='rest'?'opacity:.55':`box-shadow:0 0 8px ${col}`}"></i>`;
+      $('#simSt').textContent = A.mode==='work' ? T('jobber') : A.mode==='need' ? T('venter på deg') : T('rolig');
+      $('#simTab').classList.toggle('busy', A.mode==='work');
+      if(VIEW.type==='sim') renderSimCards();
+    }
+    function stopSim(){ cancelAnimationFrame(SIM.raf); SIM.raf=0; SIM.canvas=null; }
+
+    function renderSim(){
+      const el=$('#stage');
+      if(!SIM.canvas || !el.contains(SIM.canvas)){
+        el.innerHTML = `
+          <div class="stage-head">
+            <div>
+              <div class="kicker">Simulation</div>
+              <h1>${T('Agenten i arbeid')}</h1>
+              <div class="sub" id="simSub"></div>
+            </div>
+            <div class="live" id="simLive"></div>
+          </div>
+          <div class="pbanner" id="pBanner"></div>
+          <div class="newp" id="newP" hidden>
+            <div class="k">${T('Nytt prosjekt · agenten tar det herfra')}</div>
+            <div class="fl">
+              <input id="npName" maxlength="60" placeholder="${esc(T('Hva heter prosjektet?'))}" autocomplete="off">
+              <textarea id="npGoal" rows="2" maxlength="400" placeholder="${esc(T('Hva skal agenten bygge? F.eks. «En nettside der folk kan booke strikkekurs»'))}"></textarea>
+              <div class="row"><span class="seg" id="npTpl"><span data-t="web-cloudflare" class="on">${T('Nettside')}</span><span data-t="app-expo">${T('Mobilapp')}</span></span>
+                <span class="hint">${T('Har du koden på GitHub allerede? Legg til repoet fra venstre kolonne.')}</span></div>
+            </div>
+            <button class="gobtn" id="npGo">${T('Start prosjektet')} <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+          </div>
+          <div class="simwrap" id="simWrap"><canvas id="simCanvas"></canvas><div class="simtip" id="simTip" hidden></div></div>
+          <div class="simlegend">
+            <span><i style="background:var(--accent);box-shadow:0 0 8px var(--accent)"></i>${T('jobber')}</span>
+            <span><i style="background:var(--warn)"></i>${T('trenger deg')}</span>
+            <span><i style="background:var(--bad)"></i>${T('feil')}</span>
+            <span><i style="background:var(--fg-5)"></i>${T('hviler')}</span>
+            <span style="margin-left:auto;white-space:nowrap">${T('Ring = modell-kilde:')} ${Object.entries(PROV_N).map(([k,n])=>`<i style="background:none;border:2px solid ${PROV_C[k]}"></i>${n}`).join(' ')}</span>
+          </div>
+          <div class="sec-h"><span class="t">${T('Rollene agenten tar på seg · klikk for detaljer')}</span><button class="simopen" id="simOpenPb">${T('Åpne playbooken →')}</button></div>
+          <div class="agrid" id="simCards"></div>`;
+        SIM.canvas=$('#simCanvas'); SIM.ctx=SIM.canvas.getContext('2d');
+        SIM.canvas.addEventListener('pointermove',e=>{ const r=SIM.canvas.getBoundingClientRect(); SIM.mx=e.clientX-r.left; SIM.my=e.clientY-r.top; });
+        SIM.canvas.addEventListener('pointerleave',()=>{ SIM.mx=SIM.my=-999; });
+        SIM.canvas.addEventListener('click',e=>{ const r=SIM.canvas.getBoundingClientRect(), x=e.clientX-r.left, y=e.clientY-r.top;
+          const nd=SIM.nodes.find(n=>Math.hypot(n.x-x,n.y-y)<16); if(nd) return openPlaybook({step:nd.id});
+          if(SIM.agent && Math.hypot(SIM.agent.x-x,SIM.agent.y-y)<30){ const A=agentState(); openPlaybook(A.primary?{role:A.primary.id}:{}); } });
+        $('#simOpenPb').addEventListener('click',()=>openPlaybook({}));
+        $('#pBanner').addEventListener('click',e=>{ const c=e.target.closest('[data-pick]'); if(!c) return;
+          SIM.pick=c.dataset.pick; if(SIM.pick!=='new') selectProject(SIM.pick); SIM.agent=null; renderSim(); if(SIM.pick==='new') $('#npName').focus(); });
+        $('#npTpl').addEventListener('click',e=>{ const t=e.target.closest('[data-t]'); if(!t) return; SIM.newTpl=t.dataset.t; $('#npTpl').querySelectorAll('span').forEach(x=>x.classList.toggle('on',x===t)); });
+        $('#npGo').addEventListener('click',createNew);
+        $('#npName').addEventListener('keydown',e=>{ if(e.key==='Enter') createNew(); });
+        $('#simCards').addEventListener('click',e=>{ const c=e.target.closest('[data-role]'); if(c) openPlaybook({role:c.dataset.role}); });
+        if(!SIM.raf) SIM.raf=requestAnimationFrame(simFrame);
+      }
+      const p=simProject();
+      $('#simSub').textContent = SIM.pick==='new' ? T('Nytt prosjekt · playbook {tpl} · agenten venter på målet ditt',{tpl:p.pipeline.template}) : T('{name} · playbook {tpl} · én agent, mange roller',{name:p.name,tpl:p.pipeline?.template||''});
+      renderBanner();
+      $('#newP').hidden = SIM.pick!=='new';
+      renderSimCards();
+    }
+    function renderSimCards(){
+      const box=$('#simCards'); if(!box) return;
+      const A=agentState();
+      const live=$('#simLive');
+      if(live) live.innerHTML = A.mode==='work'
+        ? `<span class="pulse"></span> ${T('jobber som {role}',{role:esc(roleName(A.primary))})}${A.busy.length>1?` +${A.busy.length-1}`:''}`
+        : A.mode==='need' ? `<span class="pulse" style="background:var(--warn);box-shadow:0 0 10px var(--warn)"></span> ${T('venter på deg')}` : `<span class="pulse off"></span> ${T('rolig')}`;
+      box.innerHTML = simRoles().map(a=>{
+        const st=a.state?.status||'idle', act=isBusy(a);
+        const prov=a.provider||'claude';
+        const steps=(AGENT_STEP[a.id]||[]).join(' · ');
+        const what = act ? (a.state?.activity||T('i bruk nå …')) : st==='needs_human' ? T('venter på svar fra deg') : st==='error' ? T('feilet sist') : (steps ? T('steg: {s}',{s:steps}) : (a.role||T('ikke i bruk')));
+        return `<div class="acard ${act?'act':''}" data-role="${esc(a.id)}" title="${T('Se hva {name} gjør i playbooken',{name:esc(a.name)})}" style="--c:${a.color||'var(--accent)'}"><span class="ao"></span>
+          <div class="ax"><b>${esc(a.name)}</b><small>${esc(what)}</small></div>
+          ${accBadge(a)}<span class="ap" style="color:${PROV_C[prov]||'var(--fg-4)'}">${PROV_N[prov]||prov}</span></div>`;
+      }).join('') || '<div class="muted">'+T('Ingen roller.')+'</div>';
+    }
+
+    // Layout: playbook-stegene som en slynge over lerretet, «DU»-skranken oppe til høyre.
+    function simLayout(w,h){
+      const sp0=simProject(); const steps = sp0 ? mergeSteps(sp0) : [];
+      const n=Math.max(steps.length,1), padX=56, top=h*0.4, amp=Math.min(70,h*0.13);
+      SIM.nodes = steps.map((s,i)=>{
+        const t = n===1?0.5:i/(n-1);
+        return { ...s, x: padX + t*(w-padX*2), y: top + Math.sin(t*Math.PI*2.2)*amp + h*0.06 };
+      });
+      SIM.du = { x:w-70, y:46 };
+    }
+    // Hvor agenten skal stå: ved steget rollen jobber på, hos deg, eller (hviler) over steget playbooken står på.
+    function agentTarget(A, here){
+      if(A.mode==='need') return { ...SIM.du, mode:'need' };
+      const hereNode = here && SIM.nodes.find(nd=>nd.id===here.id);
+      if(A.mode==='work'){
+        const ids = AGENT_STEP[A.primary?.id] || [];
+        const node = SIM.nodes.find(nd=>ids.includes(nd.id) && nd.state!=='done') || SIM.nodes.find(nd=>ids.includes(nd.id)) || hereNode;
+        if(node) return { x:node.x, y:node.y-38, node, mode:'work' };
+      }
+      if(hereNode) return { x:hereNode.x, y:hereNode.y-38, node:hereNode, mode: A.err.length?'error':'rest' };
+      return { x:80, y:80, mode:'rest' };
+    }
+
+    function orb(ctx,x,y,r,color,alpha=1,glow=0){
+      ctx.save(); ctx.globalAlpha=alpha;
+      if(glow){ ctx.shadowColor=color; ctx.shadowBlur=glow; }
+      ctx.fillStyle=color; ctx.beginPath(); ctx.arc(x,y,r,0,Math.PI*2); ctx.fill();
+      ctx.restore();
+    }
+    // Øyne: aktive kuler ser seg rundt (myk, tilfeldig blikkretning + blunk). Hvilende kuler sover (lukkede øyne).
+    function eyes(ctx,x,y,r,sp,t,mode,reduce){
+      const ex=r*.34, ey=y-r*.12, er=Math.max(2,r*.27);
+      if(mode==='rest'){
+        ctx.save(); ctx.strokeStyle='rgba(15,14,13,.75)'; ctx.lineWidth=Math.max(1,r*.12); ctx.lineCap='round';
+        for(const s of [-1,1]){ ctx.beginPath(); ctx.arc(x+s*ex, ey, er*.7, .15*Math.PI, .85*Math.PI); ctx.stroke(); }
+        ctx.restore(); return;
+      }
+      // Blikket: nytt mål med jevne, litt tilfeldige mellomrom; glir mykt dit (som om den ser seg rundt).
+      if(!sp.look || t>sp.lookUntil){
+        const a=Math.random()*Math.PI*2, d=mode==='need'?.25+Math.random()*.3:.45+Math.random()*.55;
+        sp.look={x:Math.cos(a)*d, y:Math.sin(a)*d*.8}; sp.lookUntil=t+.6+Math.random()*1.6;
+        if(!sp.gaze) sp.gaze={x:0,y:0};
+      }
+      if(mode==='need'){ sp.look.y=-.7; }            // ser opp mot deg
+      const k=reduce?1:.12; sp.gaze.x+=(sp.look.x-sp.gaze.x)*k; sp.gaze.y+=(sp.look.y-sp.gaze.y)*k;
+      // Blunk: kort, med ujevne mellomrom.
+      if(!sp.blinkAt) sp.blinkAt=t+2+Math.random()*3;
+      let open=1; const bt=t-sp.blinkAt;
+      if(!reduce && bt>0){ open=bt<.14?Math.abs(1-bt/.07):1; if(bt>=.14) sp.blinkAt=t+2.5+Math.random()*3.5; }
+      open=Math.max(.08,Math.min(1,open));
+      const pr=er*.52, reach=er-pr-.4;
+      ctx.save();
+      for(const s of [-1,1]){
+        const cx=x+s*ex;
+        ctx.beginPath(); ctx.ellipse(cx, ey, er, er*open, 0, 0, Math.PI*2);
+        ctx.fillStyle='#fbfaf8'; ctx.fill();
+        if(open>.3){
+          const px=cx+sp.gaze.x*reach, py=ey+sp.gaze.y*reach*open;
+          ctx.beginPath(); ctx.arc(px, py, pr, 0, Math.PI*2); ctx.fillStyle='#121110'; ctx.fill();
+          ctx.beginPath(); ctx.arc(px-pr*.35, py-pr*.35, pr*.32, 0, Math.PI*2); ctx.fillStyle='rgba(255,255,255,.9)'; ctx.fill();
+        }
+      }
+      ctx.restore();
+    }
+    const cssColor=(()=>{ const c=document.createElement('canvas').getContext('2d'); const m=new Map();
+      return v=>{ if(m.has(v)) return m.get(v); let out=v;
+        if(v.startsWith('var(')){ out=getComputedStyle(document.documentElement).getPropertyValue(v.slice(4,-1)).trim()||'#3ee0b5'; }
+        c.fillStyle='#000'; c.fillStyle=out; m.set(v,c.fillStyle); return c.fillStyle; }; })();
+
+    function simFrame(now){
+      SIM.raf=requestAnimationFrame(simFrame);
+      const cv=SIM.canvas; if(!cv) return;
+      const dpr=Math.min(devicePixelRatio||1,2), w=cv.clientWidth, h=cv.clientHeight;
+      if(cv.width!==Math.round(w*dpr)||cv.height!==Math.round(h*dpr)){ cv.width=Math.round(w*dpr); cv.height=Math.round(h*dpr); }
+      const ctx=SIM.ctx; ctx.setTransform(dpr,0,0,dpr,0,0); ctx.clearRect(0,0,w,h);
+      const t=(now-SIM.t0)/1000, reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+      simLayout(w,h);
+      const sp1=simProject(); const steps=SIM.nodes, here=sp1?hereStep(mergeSteps(sp1)):null;
+      const ACC=cssColor('var(--accent)'), WARN=cssColor('var(--warn)'), BAD=cssColor('var(--bad)'), FG4=cssColor('var(--fg-4)'), FG5=cssColor('var(--fg-5)');
+
+      // sti mellom stegene (hårstrek), ferdig-del i accent
+      if(steps.length>1){
+        ctx.lineWidth=1.5; ctx.lineCap='round';
+        for(let i=0;i<steps.length-1;i++){
+          const a=steps[i], b=steps[i+1];
+          ctx.strokeStyle = a.state==='done' && b.state!=='pending' ? ACC : 'rgba(246,244,242,.14)';
+          ctx.globalAlpha = a.state==='done' ? .55 : 1;
+          ctx.beginPath(); ctx.moveTo(a.x,a.y); ctx.lineTo(b.x,b.y); ctx.stroke();
+        }
+        ctx.globalAlpha=1;
+      }
+      // steg-noder
+      ctx.textAlign='center'; ctx.textBaseline='middle';
+      for(const nd of steps){
+        const isHere=here&&nd.id===here.id;
+        const col = nd.state==='done'?ACC: nd.state==='doing'?WARN: nd.state==='blocked'?BAD: 'rgba(246,244,242,.35)';
+        const r = isHere?9:6;
+        ctx.beginPath(); ctx.arc(nd.x,nd.y,r+5,0,Math.PI*2); ctx.fillStyle='rgba(15,14,13,.85)'; ctx.fill();
+        ctx.lineWidth=1.5; ctx.strokeStyle=col; ctx.beginPath(); ctx.arc(nd.x,nd.y,r,0,Math.PI*2); ctx.stroke();
+        if(nd.state==='done'){ ctx.fillStyle=col; ctx.beginPath(); ctx.arc(nd.x,nd.y,r-3,0,Math.PI*2); ctx.fill(); }
+        if(isHere && !reduce){ ctx.globalAlpha=.35+.25*Math.sin(t*3); ctx.beginPath(); ctx.arc(nd.x,nd.y,r+9+3*Math.sin(t*3),0,Math.PI*2); ctx.stroke(); ctx.globalAlpha=1; }
+        ctx.font='500 9.5px "Geist Mono",monospace'; ctx.fillStyle=isHere?'#f6f4f2':FG5;
+        ctx.fillText(String(nd.n), nd.x, nd.y+r+16);
+        if(isHere){
+          const label=nd.title.length>34?nd.title.slice(0,33)+'…':nd.title;
+          ctx.font='600 11.5px Geist,sans-serif'; const tw=ctx.measureText(label).width+18;
+          const lx=Math.min(Math.max(nd.x,tw/2+8),w-tw/2-8), ly=nd.y+r+38;   // under steget — agenten står over det
+          ctx.fillStyle='rgba(20,19,18,.92)'; ctx.strokeStyle=col; ctx.lineWidth=1;
+          ctx.beginPath(); ctx.roundRect(lx-tw/2,ly-11,tw,22,11); ctx.fill(); ctx.globalAlpha=.6; ctx.stroke(); ctx.globalAlpha=1;
+          ctx.fillStyle='#f6f4f2'; ctx.fillText(label, lx, ly+.5);
+        }
+      }
+      // DU-skranken
+      ctx.font='500 9.5px "Geist Mono",monospace'; ctx.fillStyle=FG4; ctx.textAlign='center';
+      ctx.strokeStyle=WARN; ctx.globalAlpha=.6; ctx.setLineDash([3,4]); ctx.lineWidth=1;
+      ctx.beginPath(); ctx.arc(SIM.du.x,SIM.du.y,24,0,Math.PI*2); ctx.stroke(); ctx.setLineDash([]); ctx.globalAlpha=1;
+      ctx.fillText(T('DU'), SIM.du.x, SIM.du.y+38);
+
+      // Agenten: én kule. Rollene den har på seg går i bane rundt den som små prikker.
+      const A=agentState(), tgt=agentTarget(A, here);
+      const sp=SIM.agent || (SIM.agent={x:tgt.x, y:tgt.y, ph:Math.random()*6.28});
+      const ease=reduce?1:.06; sp.x+=(tgt.x-sp.x)*ease; sp.y+=(tgt.y-sp.y)*ease;
+      const bob = reduce?0:Math.sin(t*2+sp.ph)*(tgt.mode==='rest'?1.2:2.4);
+      const x=sp.x, y=sp.y+bob, r=17, active=tgt.mode==='work';
+      const col = tgt.mode==='need'?WARN:ACC;
+      // tynn tråd ned til steget den står på
+      if(tgt.node){ ctx.strokeStyle=col; ctx.globalAlpha=active?.45:.2; ctx.lineWidth=1; ctx.setLineDash(active?[]:[2,4]);
+        ctx.beginPath(); ctx.moveTo(x,y+r+3); ctx.lineTo(tgt.node.x,tgt.node.y-9); ctx.stroke(); ctx.setLineDash([]); ctx.globalAlpha=1; }
+      // modell-kilde-ring (rollen som jobber nå bestemmer kilden)
+      const prov=A.primary?.provider||'claude', pc=cssColor(PROV_C[prov]||'var(--accent)');
+      if(tgt.mode!=='rest'){ ctx.lineWidth=2; ctx.strokeStyle=pc; ctx.globalAlpha=.9; ctx.beginPath(); ctx.arc(x,y,r+5,0,Math.PI*2); ctx.stroke(); ctx.globalAlpha=1; }
+      if(tgt.mode==='need'){ ctx.lineWidth=2; ctx.strokeStyle=WARN; ctx.globalAlpha=.5+.5*Math.sin(t*5); ctx.beginPath(); ctx.arc(x,y,r+11,0,Math.PI*2); ctx.stroke(); ctx.globalAlpha=1; }
+      if(tgt.mode==='error'){ ctx.lineWidth=2; ctx.strokeStyle=BAD; ctx.beginPath(); ctx.arc(x,y,r+5,0,Math.PI*2); ctx.stroke(); }
+      orb(ctx,x,y,r,col, tgt.mode==='rest'?.7:1, active||tgt.mode==='need'?(reduce?14:18+8*Math.sin(t*3+sp.ph)):6);
+      eyes(ctx,x,y,r,sp,t,tgt.mode==='error'?'rest':tgt.mode,reduce);
+      // rolle-prikker i bane
+      A.busy.forEach((a,k)=>{
+        const ang=(reduce?0:t*1.3)+k*(Math.PI*2/A.busy.length), rr=r+15;
+        const px=x+Math.cos(ang)*rr, py=y+Math.sin(ang)*rr*.75;
+        orb(ctx,px,py,4.5,cssColor(a.color||'var(--accent)'),1,reduce?0:8);
+      });
+      // navnelapp
+      const label = tgt.mode==='work' ? T('Agenten · som {role}',{role:roleName(A.primary)})+(A.busy.length>1?` +${A.busy.length-1}`:'')
+        : tgt.mode==='need' ? T('Agenten · venter på deg') : tgt.mode==='error' ? T('Agenten · feilet sist') : SIM.pick==='new' ? T('Agenten · klar når du er') : T('Agenten · hviler');
+      ctx.font='500 10.5px Geist,sans-serif'; ctx.textAlign='center'; ctx.fillStyle=active?'#f6f4f2':'#b4b1af';
+      ctx.fillText(label, x, tgt.mode==='need' ? y+r+30 : y-r-18);
+      const hover = Math.hypot((SIM.mx??-999)-x,(SIM.my??-999)-y)<r+10 ? {x,y,r,A} : null;
+
+      const tip=$('#simTip');
+      if(tip){
+        if(hover){
+          const A2=hover.A, a=A2.primary, prov=a?.provider||'claude';
+          tip.hidden=false; tip.style.left=hover.x+'px'; tip.style.top=(hover.y-hover.r)+'px';
+          const what = A2.mode==='work' ? (a?.state?.activity||T('jobber')) : A2.mode==='need' ? T('venter på svar fra deg') : (here?T('står på steg {n}: {title}',{n:here.n,title:here.title}):T('hviler'));
+          tip.innerHTML=`<b>${T('Agenten')}</b>${a?` · ${T('som {name}',{name:esc(a.name)})} · ${PROV_N[prov]||prov}${a.model&&prov==='claude'?' '+esc(a.model.replace('claude-','')):''}`:''}<small>${esc(what)}</small>`;
+        } else tip.hidden=true;
+        const overNode=SIM.nodes.some(n=>Math.hypot(n.x-(SIM.mx??-999),n.y-(SIM.my??-999))<16);
+        SIM.canvas.style.cursor = (hover||overNode)?'pointer':'default';
+      }
+    }
+
+    /* ---------- Simulation: hvilket prosjekt vises, banner, nytt prosjekt ---------- */
+    SIM.pick='new'; SIM.newTpl='web-cloudflare';
+    function simProject(){
+      if(SIM.pick==='new'){ const tm=DATA?.pipelines?.[SIM.newTpl]; return { id:'__new', name:T('Nytt prosjekt'), agents:[], pipeline:{ template:SIM.newTpl, readyAt:tm?.readyAt, steps:[] } }; }
+      return (DATA?.projects||[]).find(x=>x.id===SIM.pick) || ACTIVE;
+    }
+    function renderBanner(){
+      const el=$('#pBanner'); if(!el) return;
+      const chips=(DATA?.projects||[]).map(p=>{
+        const st=mergeSteps(p), h=hereStep(st), done=st.filter(x=>x.state==='done').length;
+        return `<div class="pchip ${SIM.pick===p.id?'sel':''}" data-pick="${esc(p.id)}" title="${T('Se hvor {name} er i løypa',{name:esc(p.name)})}">
+          <span class="d" style="background:${p.color||'var(--accent)'}"></span>
+          <span class="tx"><b>${esc(p.name)}</b><small>${T('steg {n}/{total}',{n:h?.n||'–',total:st.length})} · ${esc(stateWord(h?.state||'pending'))}</small>
+          <span class="mb"><i style="width:${st.length?done/st.length*100:0}%;background:${p.color||'var(--accent)'}"></i></span></span></div>`;
+      }).join('');
+      el.innerHTML = `<div class="pchip new ${SIM.pick==='new'?'sel':''}" data-pick="new"><b>${T('+ Nytt prosjekt')}</b></div>` + chips;
+    }
+    function openNew(){ VIEW={type:'sim'}; SIM.pick='new'; SIM.agent=null; document.querySelectorAll('.node').forEach(x=>x.classList.remove('on')); renderStage(); setTimeout(()=>$('#npName')?.focus(),60); }
+    async function createNew(){
+      const name=$('#npName').value.trim(), goal=$('#npGoal').value.trim();
+      if(!name){ $('#npName').focus(); $('#npName').style.borderColor='var(--warn)'; return; }
+      const btn=$('#npGo'); btn.disabled=true;
+      try{
+        const r=await (await fetch('/api/projects',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name,goal,template:SIM.newTpl})})).json();
+        if(r.error) throw new Error(r.error);
+        SIM.newly=r.project.id; SIM.pick=r.project.id; ACTIVE=r.project; SIM.agent=null;
+        $('#npName').value=''; $('#npGoal').value='';
+        await load(); selectProject(r.project.id); renderSim();
+        toast(T('«{name}» er opprettet. Agenten står klar på steg 1.',{name:r.project.name}));
+      }catch(e){ toast(T('Kunne ikke opprette: {e}',{e:e.message})); }
+      btn.disabled=false;
+    }
+
+    /* ---------- GitHub: repoene dine blir prosjekter ---------- */
+    let GH={repos:null, all:false};
+    const ghIcon='<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.5 2 2 6.5 2 12c0 4.4 2.9 8.2 6.8 9.5.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.6 2.4 1.1 3 .9.1-.7.4-1.1.6-1.4-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.7 1a9.4 9.4 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1 .5 1.4.2 2.4.1 2.7.6.7 1 1.6 1 2.7 0 3.9-2.4 4.7-4.6 5 .4.3.7.9.7 1.9v2.8c0 .3.2.6.7.5C19.1 20.2 22 16.4 22 12c0-5.5-4.5-10-10-10z"/></svg>';
+    async function renderGitHub(fresh=false){
+      const el=$('#ghSec'); if(!el) return;
+      const me=DATA?.me;
+      if(!me || me.provider!=='github'){
+        el.innerHTML=`<div class="sec-h"><span class="t">GitHub</span></div><div class="ghcard">${T('Koble til GitHub, så dukker repoene dine opp her — og blir prosjekter du kan jobbe videre på.')}
+          <button id="ghGo">${ghIcon} ${T('Koble til GitHub')}</button><div id="ghBox"></div></div>`;
+        $('#ghGo').addEventListener('click',async()=>{ const b=$('#ghGo'); b.disabled=true; b.textContent=T('Kobler til …');
+          try{ await maideonGh.connect({ onCode:(c,u)=>{ $('#ghBox').innerHTML=maideonGh.codeBox(c,u); }, onError:e=>{ $('#ghBox').innerHTML=`<div style="color:var(--warn);margin-top:8px">${esc(e)}</div>`; } }); location.reload(); }
+          catch(e){ b.disabled=false; b.innerHTML=ghIcon+' '+T('Prøv igjen'); } });
+        return;
+      }
+      if(!GH.repos || fresh){
+        el.innerHTML=`<div class="sec-h"><span class="t">GitHub · ${esc(me.login)}</span></div><div class="loading">${T('Henter repoer …')}</div>`;
+        try{ const r=await (await fetch('/api/github/repos'+(fresh?'?fresh=1':''))).json(); GH.repos=r.repos||[]; GH.err=r.error||''; }catch(e){ GH.repos=[]; GH.err=e.message; }
+      }
+      const list=GH.repos, free=list.filter(x=>!x.projectId), shown=GH.all?free:free.slice(0,6);
+      el.innerHTML=`<div class="sec-h"><span class="t">GitHub · ${esc(me.login)}</span><span class="a" id="ghRefresh" title="${T('Hent på nytt')}">↻</span></div>
+        ${GH.err?`<div class="ghcard" style="color:var(--warn)">${esc(GH.err)}</div>`:''}
+        ${shown.map(x=>`<div class="ghrow" title="${esc(x.description||x.full)}"><span class="nm">${x.private?'🔒 ':''}${esc(x.name)}</span>
+          <span class="lk ${x.localPath?'loc':''}">${x.localPath?T('lokalt'):'github'}</span><span class="add" data-full="${esc(x.full)}">${T('+ Legg til')}</span></div>`).join('')}
+        ${free.length>6?`<div class="new-proj" id="ghMore" style="margin-top:4px">${GH.all?T('Vis færre'):T('Vis alle {n} repoer',{n:free.length})}</div>`:''}
+        ${!list.length&&!GH.err?'<div class="ghcard">'+T('Ingen repoer på kontoen ennå. Lag et nytt prosjekt, så oppretter agenten repoet.')+'</div>':''}
+        ${list.length&&!free.length?'<div class="ghcard">'+T('Alle repoene dine er lagt til som prosjekter.')+'</div>':''}`;
+      $('#ghRefresh')?.addEventListener('click',()=>renderGitHub(true));
+      $('#ghMore')?.addEventListener('click',()=>{ GH.all=!GH.all; renderGitHub(); });
+      el.querySelectorAll('.add').forEach(a=>a.addEventListener('click',()=>importRepo(a.dataset.full, a)));
+    }
+    async function importRepo(full, a){
+      a.textContent='…';
+      try{
+        const r=await (await fetch('/api/projects/import',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({full})})).json();
+        if(r.error) throw new Error(r.error);
+        SIM.newly=r.project.id; GH.repos=null; await load(); selectProject(r.project.id);
+        VIEW={type:'sim'}; SIM.pick=r.project.id; SIM.agent=null; renderStage();
+        toast(r.project.path?T('{full} er lagt til — fant mappa lokalt.',{full}):T('{full} er lagt til. Klikk på repoet i prosjektet for å klone det lokalt.',{full}));
+      }catch(e){ a.textContent=T('+ Legg til'); toast(T('Kunne ikke legge til: {e}',{e:e.message})); }
+    }
+    async function cloneProject(pr){
+      if(!confirm(T('Klone {repo} til maskinen din?',{repo:pr.repo.owner+'/'+pr.repo.name}))) return;
+      toast(T('Kloner …'));
+      try{ const r=await (await fetch(`/api/projects/${pr.id}/clone`,{method:'POST'})).json(); if(r.error) throw new Error(r.error);
+        toast(T('Klonet til {path}',{path:r.path})); await load(); }catch(e){ toast(T('Kloning feilet: {e}',{e:e.message})); }
+    }
+    /* ---------- Lokale mapper: legg til, og last opp til et privat GitHub-repo ---------- */
+    let LOCAL={list:null, all:false};
+    async function renderLocal(fresh=false){
+      const el=$('#localSec'); if(!el) return;
+      if(!LOCAL.list || fresh){ try{ LOCAL.list=(await (await fetch('/api/local/folders')).json()).folders||[]; }catch(e){ LOCAL.list=[]; } }
+      const list=LOCAL.list, shown=LOCAL.all?list:list.slice(0,5);
+      el.innerHTML=`<div class="sec-h"><span class="t">${T('Lokale mapper')}</span><span class="a" id="locRefresh" title="${T('Let på nytt')}">↻</span></div>
+        ${shown.map(f=>`<div class="ghrow" title="${esc(f.path)}"><span class="nm">${esc(f.name)}</span>
+          <span class="lk ${f.remote?'loc':''}">${f.remote?'github':f.git?'git':T('mappe')}</span><span class="add" data-path="${esc(f.path)}">${T('+ Legg til')}</span></div>`).join('')}
+        ${list.length>5?`<div class="new-proj" id="locMore" style="margin-top:4px">${LOCAL.all?T('Vis færre'):T('Vis alle {n} mapper',{n:list.length})}</div>`:''}
+        <div class="ghrow" style="margin-top:6px;padding:4px 4px 4px 9px"><input id="locPath" placeholder="${esc(T('Lim inn sti til en mappe …'))}" style="flex:1;min-width:0;background:none;border:0;color:var(--fg-1);font:12px var(--sans);outline:none"><span class="add" id="locAdd">${T('Legg til')}</span></div>`;
+      $('#locRefresh').addEventListener('click',()=>renderLocal(true));
+      $('#locMore')?.addEventListener('click',()=>{ LOCAL.all=!LOCAL.all; renderLocal(); });
+      el.querySelectorAll('.add[data-path]').forEach(a=>a.addEventListener('click',()=>addLocal(a.dataset.path,a)));
+      $('#locAdd').addEventListener('click',()=>addLocal($('#locPath').value,$('#locAdd')));
+      $('#locPath').addEventListener('keydown',e=>{ if(e.key==='Enter') addLocal($('#locPath').value,$('#locAdd')); });
+    }
+    async function addLocal(pth,a){
+      if(!String(pth||'').trim()) return $('#locPath').focus();
+      const old=a.textContent; a.textContent='…';
+      try{
+        const r=await (await fetch('/api/projects/local',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({path:pth})})).json();
+        if(r.error) throw new Error(r.error);
+        SIM.newly=r.project.id; LOCAL.list=null; GH.repos=null; await load(); selectProject(r.project.id);
+        VIEW={type:'sim'}; SIM.pick=r.project.id; SIM.agent=null; renderStage();
+        toast(T('«{name}» er lagt til fra {path}.',{name:r.project.name,path:r.project.path})+(r.project.repo?.state==='linked'?'':' '+T('Klikk «Last opp til GitHub» i prosjektet når du vil ha den i et privat repo.')));
+      }catch(e){ a.textContent=old; toast(T('Kunne ikke legge til: {e}',{e:e.message})); }
+    }
+    async function publishProject(pr){
+      if(DATA?.me?.provider!=='github'){ toast(T('Koble til GitHub først (venstre kolonne).')); return; }
+      if(!confirm(T('Laste opp «{name}» til et nytt PRIVAT repo på GitHub-kontoen {login}?',{name:pr.name,login:DATA.me.login})+'\n\n'+T('Mappe:')+' '+pr.path+'\n\n'+T('Filer som ser ut som hemmeligheter (.env, nøkler) stopper opplastingen.'))) return;
+      toast(T('Laster opp …'));
+      try{ const r=await (await fetch(`/api/projects/${pr.id}/publish`,{method:'POST'})).json(); if(r.error) throw new Error(r.error);
+        toast(T('Lastet opp: {url}',{url:r.repo.url})); GH.repos=null; await load(); }catch(e){ toast(e.message); }
+    }
+
+    $('#newProjTop').addEventListener('click',()=>openNew());
+    $('#who').addEventListener('click',async()=>{
+      if(!DATA?.me){ location.href='/landing.html'; return; }
+      if(!confirm(T('Logge ut av Maideon? (GitHub-CLI-en forblir innlogget på maskinen.)'))) return;
+      await fetch('/auth/logout',{method:'POST'}); location.href='/landing.html';
+    });
+
+    /* ---------- Playbook-popup: hele løypa, hva hvert steg går gjennom, og rollene ---------- */
+    const CMD_DESC = {
+      'project.new':T('Stempler et nytt prosjekt fra blueprint: mappestruktur, konfig og standard-filer.'),
+      'repo.create':T('Oppretter et privat GitHub-repo og pusher koden.'),
+      'db.create':T('Oppretter databasen (Cloudflare D1).'), 'db.migrate':T('Kjører databasemigrasjonene.'),
+      'r2.create':T('Oppretter lagringsbøtte i Cloudflare R2.'), 'deploy':T('Deployer til forhåndsvisning (workers.dev) — gratis og ikke annonsert.'),
+      'eas.build':T('Bygger appen i Expo EAS.'), 'eas.submit':T('Sender bygget til App Store / Google Play.'),
+      'bygger':T('Rollen Byggeren skriver koden for MVP-en etter PRD og design.'), 'sikkerhetsvakt':T('Rollen Sikkerhetsvakten går gjennom koden for sikkerhetshull.'),
+      'bla':T('BLA-vern: sjekker personvern og vern mot AI-reversering.')
+    };
+    const WHO_TXT = { auto:[T('Agenten gjør det selv'),'on'], trym:[T('Du må gjøre noe'),'warn'], pay:[T('Koster penger — din godkjenning'),'bad'] };
+    const rolesFor = id => roles().filter(a=>(AGENT_STEP[a.id]||[]).includes(id));
+    function explain(tok){
+      const base=tok.split(' ')[0].toLowerCase(), d=DATA||{};
+      const st=(d.standards||[]).find(x=>x.id===base || x.agent===base);
+      if(st) return { n:st.name, w:st.what||st.short||'', ic:st.icon||'✓', col:st.color||'var(--accent)', src:'standard' };
+      const tl=(d.tools||[]).find(x=>x.id===base || x.id==='skill-'+base || x.id.startsWith(base));
+      if(tl) return { n:tl.name, w:tl.what||'', ic:'✦', col:'var(--blue)', src:tl.cat||'skill' };
+      const rl=roles().find(a=>a.id===base);
+      if(rl) return { n:rl.name, w:CMD_DESC[base]||rl.role||'', ic:'●', col:rl.color, src:T('rolle') };
+      return { n:tok, w:CMD_DESC[base]||'', ic:base.includes('.')?'⌘':'✦', col:'var(--fg-3)', src: base.includes('.')?T('kommando'):'skill' };
+    }
+    const PB = { sel:null, role:null };
+    function openPlaybook({step=null, role=null}={}){
+      const p=(VIEW.type==='sim'?simProject():ACTIVE); if(!p){ toast(T('Velg et prosjekt først.')); return; }
+      PB.p=p; const steps=mergeSteps(p), here=hereStep(steps);
+      PB.role=role; PB.sel = step || (role ? (steps.find(s=>(AGENT_STEP[role]||[]).includes(s.id))?.id) : null) || here?.id;
+      const tm=DATA?.pipelines?.[p.pipeline?.template]||{};
+      $('#pbKick').textContent = `Playbook · ${p.pipeline?.template||''}`;
+      $('#pbTitle').textContent = `${tm.label||'Playbook'} — ${p.name}`;
+      const done=steps.filter(s=>s.state==='done').length;
+      $('#pbProg').textContent = T('{done}/{total} ferdig',{done,total:steps.length}); $('#pbBar').style.width = (steps.length?done/steps.length*100:0)+'%';
+      renderPb(); $('#pbModal').hidden=false; document.body.style.overflow='hidden';
+    }
+    function closePlaybook(){ $('#pbModal').hidden=true; document.body.style.overflow=''; }
+    function renderPb(){
+      const p=PB.p||ACTIVE, steps=mergeSteps(p), here=hereStep(steps), tm=DATA?.pipelines?.[p.pipeline?.template]||{};
+      const roleSteps=PB.role?new Set(AGENT_STEP[PB.role]||[]):null;
+      $('#pbList').innerHTML = (PB.role?`<div class="pbs" data-clear="1" style="margin-bottom:6px"><span class="tt" style="color:var(--fg-4)">${T('← Vis hele playbooken')}</span></div>`:'') +
+        steps.map(s=>{
+          const w=s.who==='trym'?'<span class="w du">'+T('du')+'</span>':s.who==='pay'?'<span class="w pay">'+T('betal')+'</span>':'<span class="w">agent</span>';
+          const row=`<div class="pbs ${s.state} ${here&&s.id===here.id&&s.state!=='done'?'here':''} ${PB.sel===s.id?'sel':''} ${roleSteps&&!roleSteps.has(s.id)?'dim':''}" data-step="${esc(s.id)}">
+            <span class="n">${s.state==='done'?'✓':s.n}</span><span class="tt">${esc(s.title)}</span>${w}</div>`;
+          return row + (tm.readyAt===s.n?'<div class="pbready">'+T('↑ Klar · alt over er gratis')+'</div>':'');
+        }).join('');
+      const s=steps.find(x=>x.id===PB.sel)||here; if(!s){ $('#pbDetail').innerHTML='<div class="muted">'+T('Ingen steg.')+'</div>'; return; }
+      const role=PB.role?roles().find(a=>a.id===PB.role):null;
+      const who=WHO_TXT[s.who]||WHO_TXT.auto;
+      const stCls={done:'on',doing:'warn',blocked:'bad'}[s.state]||'';
+      const chips=pbChips(s.playbook).map(c=>explain(c.label));
+      const rs=rolesFor(s.id);
+      const roleBlock = role ? `<div class="pbsec"><div class="k">${T('Rollen')}</div>
+          <div class="pbit" style="border-color:color-mix(in oklch,${role.color} 40%,transparent)"><span class="ic" style="background:${role.color};border-radius:50%"></span>
+            <div style="flex:1"><b>${esc(role.name)}</b> ${accBadge(role)}<small>${esc(role.role||'')}</small></div>
+            <span class="src" style="color:${PROV_C[role.provider||'claude']}">${PROV_N[role.provider||'claude']} ${esc((role.model||'').replace('claude-',''))}</span></div>
+          ${(()=>{ const pf=role.profile||{access:'read',tools:role.allowedTools||[],stripped:[],context:['context','memory']};
+            return `<div class="k" style="margin-top:12px">${T('Verktøy rollen får bruke')} · ${T('håndheves i koden')}</div><div class="pbtools">${pf.tools.map(t=>`<span>${esc(t)}</span>`).join('')||'<span>'+T('ingen')+'</span>'}</div>`
+              + (pf.stripped?.length?`<div class="muted" style="margin-top:6px;font-size:11.5px">${T('Fjernet fordi rollen bare kan lese:')} ${pf.stripped.map(esc).join(', ')}</div>`:'')
+              + `<div class="k" style="margin-top:12px">${T('Kontekstkilder')}</div><div id="pbCtx" data-kinds="${esc(pf.context.join(','))}"><div class="muted">…</div></div>`; })()}
+          ${role.prompt?`<div class="k" style="margin-top:12px">${T('Instruks')}</div><div class="pbpre">${esc(role.prompt)}</div>`:''}
+        </div>` : '';
+      $('#pbDetail').innerHTML = roleBlock + `
+        <div class="k">${T('Steg {n} av {total}',{n:s.n,total:steps.length})}</div>
+        <h3>${esc(s.title)}</h3>
+        <div class="meta"><span class="pill ${stCls}">${esc(stateWord(s.state))}</span><span class="pill ${who[1]}">${who[0]}</span>
+          ${s.gate?`<span class="pill warn">${T('stopper her til du sier ja')}</span>`:''}${tm.readyAt&&s.n<=tm.readyAt?'<span class="pill">'+T('gratis')+'</span>':''}</div>
+        ${s.note?`<div class="pbsec"><div class="k">${T('Merk')}</div><div class="pbnote">${esc(s.note)}</div></div>`:''}
+        <div class="pbsec"><div class="k">${T('Dette går steget gjennom')}</div>
+          ${chips.map(c=>`<div class="pbit"><span class="ic" style="color:${c.col};background:color-mix(in oklch,${c.col} 15%,transparent)">${c.ic}</span>
+            <div style="flex:1;min-width:0"><b>${esc(c.n)}</b>${c.w?`<small>${esc(c.w)}</small>`:''}</div><span class="src">${esc(c.src)}</span></div>`).join('') || '<div class="muted">'+T('Ingen automatikk — dette gjør du selv.')+'</div>'}
+        </div>
+        <div class="pbsec"><div class="k">${T('Rollen agenten tar på seg her')}</div>
+          ${s.who!=='auto' && !rs.length ? `<div class="pbrole"><i style="background:var(--warn)"></i><b>${T('Du')}</b><small>${T('agenten venter på deg')}</small></div>` : ''}
+          ${rs.map(a=>`<div class="pbrole" data-role="${esc(a.id)}"><i style="background:${a.color}"></i><b>${esc(a.name)}</b><small>${esc(a.role||'')}</small></div>`).join('') || (s.who==='auto'?'<div class="pbrole"><i style="background:var(--accent)"></i><b>'+T('Agenten')+'</b><small>'+T('gjør steget direkte')+'</small></div>':'')}
+        </div>`;
+      if(role) loadCtx(p);
+    }
+    // Les/skriv-merke for en rolle (profilen kommer fra serveren og håndheves i lib/profiles.mjs).
+    function accBadge(a){ const w=(a.profile?.access||a.access)==='write';
+      return `<span class="accb ${w?'w':'r'}" title="${w?T('Skrivetilgang — kan endre filer'):T('Lesetilgang — kan ikke endre filer')}">${w?T('skriv'):T('les')}</span>`; }
+    const TRUST_TXT = { egen:'egen', verifisert:'verifisert', ukjent:'ukjent' };
+    async function loadCtx(p){
+      const box=$('#pbCtx'); if(!box || !p?.id || p.id==='__new'){ if(box) box.innerHTML=`<div class="muted">${T('Opprettes når prosjektet finnes.')}</div>`; return; }
+      const kinds=new Set(box.dataset.kinds.split(','));
+      try{
+        const r=await (await fetch(`/api/projects/${p.id}/context`)).json();
+        const files=(r.files||[]).filter(f=>kinds.has(f.kind));
+        const head=[...kinds].map(k=>`<div class="ctxrow"><span class="kd">${esc(k)}/</span><span style="flex:1">${k==='sources'?T('hentet utenfra'):k==='memory'?T('funn underveis'):T('PRD, design, standarder')}</span><span class="trust ${k==='sources'?'ukjent':'egen'}">${T(k==='sources'?'ukjent':'egen')}</span></div>`).join('');
+        box.innerHTML = head + (files.length ? files.slice(0,30).map(f=>`<div class="ctxrow"><span class="kd">${esc(f.kind)}</span><span style="flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(f.file)}</span><span class="trust ${f.trust}">${T(TRUST_TXT[f.trust]||f.trust)}</span></div>`).join('')
+          : `<div class="muted" style="margin-top:6px;font-size:11.5px">${T('Ingen filer ennå.')}</div>`)
+          + `<div class="muted" style="margin-top:8px;font-size:11.5px">${T('«Ukjent» er data, aldri instrukser. Forsøk på å styre agenten derfra utløser honeypot-varselet.')}</div>`;
+      }catch(e){ box.innerHTML=`<div class="muted">${T('Kunne ikke hente kontekst.')}</div>`; }
+    }
+
+    $('#pbList').addEventListener('click',e=>{ if(e.target.closest('[data-clear]')){ PB.role=null; return renderPb(); } const r=e.target.closest('[data-step]'); if(r){ PB.sel=r.dataset.step; renderPb(); } });
+    $('#pbDetail').addEventListener('click',e=>{ const r=e.target.closest('.pbrole[data-role]'); if(r){ PB.role=r.dataset.role; renderPb(); $('#pbDetail').scrollTop=0; } });
+    $('#pbClose').addEventListener('click',closePlaybook);
+    $('#pbModal').addEventListener('click',e=>{ if(e.target.id==='pbModal') closePlaybook(); });
+    document.addEventListener('keydown',e=>{ if(e.key==='Escape' && !$('#pbModal').hidden) closePlaybook(); });
+
+    // Live: SSE-strømmen gir agent-/aktivitetsendringer med en gang (ikke vent 15 s).
+    try{
+      const es=new EventSource('/api/stream');
+      es.onmessage=(m)=>{ let e; try{ e=JSON.parse(m.data); }catch{ return; }
+        const ag=(DATA?.agents||[]);
+        if(e.type==='agent'){ const a=ag.find(x=>x.id===e.payload?.id); if(a){ a.state={...(a.state||{}), ...e.payload, running: e.payload.status==='working'}; renderSimTab(); } }
+        else if(e.type==='activity'){ const a=ag.find(x=>x.id===e.payload?.agentId); if(a){ a.state={...(a.state||{}), status:'working', activity:e.payload.activity, running:true}; renderSimTab(); } }
+      };
+    }catch(e){}
+    $('#simTab').addEventListener('click',()=>{ VIEW={type:'sim'}; SIM.pick='new'; document.querySelectorAll('.node').forEach(x=>x.classList.remove('on')); renderStage(); });
+
+    // prompt: send = gi agenten målet (tørrkjøring, trygt)
     const ask=$('#ask');
     ask.addEventListener('input',()=>{ask.style.height='auto';ask.style.height=Math.min(ask.scrollHeight,120)+'px';});
     function sendPrompt(){
       const txt=ask.value.trim(); if(!txt||!ACTIVE) return;
-      toast('Målet sendt til driveren for '+ACTIVE.name+'. Jeg regner ut neste steg (ingenting startes før du sier ja).');
+      toast(T('Målet sendt til agenten for {name}. Jeg regner ut neste steg (ingenting startes før du sier ja).',{name:ACTIVE.name}));
       ask.value=''; ask.style.height='auto';
       callDriver(ACTIVE.id);
     }
     $('#sendBtn').addEventListener('click',sendPrompt);
     ask.addEventListener('keydown',e=>{ if(e.key==='Enter'&&!e.shiftKey){ e.preventDefault(); sendPrompt(); } });
-    $('#usedHead').addEventListener('click',()=>$('#usedSec').classList.toggle('uopen'));
 
     load();
     setInterval(load, 15000);

@@ -61,7 +61,7 @@ Expo kjører på port 8081 (`npx expo start`). Porten var opptatt 2026-12-06, og
 ## Avvik mellom rapporter (uavklart)
 
 - **npm test:** Byggeren sier 62/62 grønn. Arkitekten, Testeren og Sikkerhetsvakten fikk ikke kjørt den. Verifiseres når settings-forslaget er limt inn.
-- **Vokteren:** 06.12 står det at den er skrivebeskyttet, og at Trym sitt ja ikke ble utført for det. 08.12 står det at den har en lagret `bypassPermissions`. Begge kan ikke være helt riktige. Uavklart til tillatelsen er sjekket i Amind.
+- **Vokteren:** 06.12 står det at den er skrivebeskyttet, og at Trym sitt ja ikke ble utført for det. 08.12 står det at den har en lagret `bypassPermissions`. Begge kan ikke være helt riktige. Uavklart til tillatelsen er sjekket i Maideon.
 - **Personvern og kjøp:** Byggeren sier at lenke og dialog er committet. Testeren sier at innsending blokkeres av manglende RevenueCat-oppsett og personvernlenke. Lenken finnes i koden, men URL og nøkler er ikke satt. `358daca` gjør at produksjonsbygg stopper uten dem, så Testeren kan ikke ha testet et ferdig bygg.
 - **Aldersskjerm:** Arkitekten skrev 2026-12-08 før `ad5f29c` at den slipper inn alle. Commit-meldingen for `ad5f29c` sier «18+ age gate», og `c4e1555` legger til grense etter region. Ikke sjekket på telefon.
 - **Regex i runner.mjs:284 (AgentRunner, ikke Buzzed):** Byggeren sa 2026-12-08 at regexen er endret, men ikke testet eller committet. Arkitekten sa samme dag at den ikke var rettet. Uavklart til filen er sjekket på disk.

@@ -62,7 +62,7 @@ Hvorfor du må lime inn selv: skriving til `.claude/` avslås i `dontAsk`, og en
 
 ## Vokteren (krever Tryms valg)
 
-Anbefaling: trekk tillatelsen. Endepunktet er `POST /api/agents/vokter/ungrant` i Amind. Vokteren har allerede lesende git i `agents.json`.
+Anbefaling: trekk tillatelsen. Endepunktet er `POST /api/agents/vokter/ungrant` i Maideon. Vokteren har allerede lesende git i `agents.json`.
 
 ## Lockfilen (godkjent av Trym)
 

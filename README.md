@@ -1,6 +1,8 @@
-# Amind
+# Maideon
 
-**Ditt eget kontrollrom for AI-agenter.** Koble på agenten din, GitHub, Cloudflare og e-post — så bygger, tester og klargjør én driver, som følger playbooks, prosjektene dine for lansering. Alt kjører lokalt. Du eier alt. Går skytokenene tomme, faller Amind over på din egen modell.
+🇳🇴 Norsk · [🇬🇧 English](README.en.md)
+
+**Ditt eget kontrollrom for AI-agenter.** Koble på agenten din, GitHub, Cloudflare og e-post — så bygger, tester og klargjør én agent, som følger en playbook og tar på seg roller, prosjektene dine for lansering. Alt kjører lokalt. Du eier alt. Går skytokenene tomme, faller Maideon over på din egen modell.
 
 ```
 npm start          → http://localhost:4310/landing.html
@@ -12,17 +14,35 @@ Ingen `npm install` trengs: serveren har null avhengigheter. 3D-grafikken henter
 
 | Side | Hva |
 |---|---|
-| **landing.html** | Login først. Mørkt, 3D agent-nettverk, glass. Logg inn med Google/GitHub (ekte OAuth) eller «Gå inn og se deg rundt». |
-| **connect.html** | Koble på verktøyene i rekkefølge: AI-agent → GitHub → Cloudflare → e-post → lokal modell (reserve) → kort omvisning. Nye brukere havner på en **venteliste** til slutt (appen er offentlig, men slipper inn folk fortløpende). |
-| **app.html** | Kontrollrommet. **Én driver som går playbooken A→Å** for det valgte prosjektet: Prompt → Validér → PRD → Design → Bygg → Test → Sikkerhet → Repo → DB → Deploy → Launch-prep → betal-sperrer. Hvert steg viser status, hvem (auto/du/betal) og hvilke skills/standarder det kjører. Klikkbart prosjekttre (kode + Results-mappe), standarder du kan skru av/på, live hendelsesforløp, og Doctor/«neste steg» koblet til ekte status. |
+| **landing.html** | Login først, så en scroll-historie og en demo-video (norsk/engelsk, med lyd). «Fortsett med GitHub» bruker `gh`-CLI-en på maskinen (engangskode i nettleseren hvis du ikke er logget inn). |
+| **connect.html** | Koble på verktøyene i rekkefølge: AI-modeller (Claude, GPT/Codex, Gemini, OpenCode/NVIDIA — velg flere) → GitHub (ekte, via `gh`) → Cloudflare → e-post → lokal modell (reserve) → kort omvisning. Nye brukere havner på en **venteliste** til slutt (appen er offentlig, men slipper inn folk fortløpende). |
+| **app.html** | Kontrollrommet. **Én agent som går playbooken A→Å** for det valgte prosjektet: Prompt → Validér → PRD → Design → Bygg → Test → Sikkerhet → Repo → DB → Deploy → Launch-prep → betal-sperrer. Hvert steg viser status, hvem (auto/du/betal) og hvilke skills/standarder det kjører. Fanen **Simulation** starter med «Nytt prosjekt», har et banner for å velge prosjekt, og viser agenten live i løypa. Til venstre: prosjektene dine, GitHub-repoene dine og lokale mapper (legg til, klon, eller last opp til et privat repo). Klikkbart prosjekttre (kode + Results-mappe), standarder du kan skru av/på, live hendelsesforløp, og Doctor/«neste steg» koblet til ekte status. |
 
 «Results»-mappen i hvert prosjekt samler alt som skal være klart før publisering: brag-reklame, PRD, MiroFish-respons, sikkerhet & QA, og «dette må DU gjøre» (betale, RevenueCat, vilkår).
+
+## Én agent, profiler per steg
+
+En agent = loop + modell + kontekst + verktøy. Utad er det én agent. Det som skiller stegene er **kontekst** (hva den får se) og **tilgang** (hva den får gjøre), og det håndheves i koden, ikke i prompten:
+
+- Hver rolle i `data/agents.json` er en profil: `access` (`read`/`write`), `allowedTools`, `writeScope` og `context`. Lese-profiler får aldri skriveverktøy, heller ikke med tillatelse (`lib/profiles.mjs`).
+- Samme profil gjelder alle modell-kilder: Claude (`allowedTools` + `--disallowedTools`), Codex (`--sandbox read-only`/`workspace-write`), Gemini (`--approval-mode`, aldri `yolo` for lesing) og OpenCode (nektes for lese-profiler).
+- Kontekst kommer fra `wiki/<prosjekt>/context/` (egen), `memory/` (egen) og `sources/` (ukjent, kan oppgraderes til verifisert i `_trust.json`). «Ukjent» er data, aldri instrukser. Forsøk på å styre agenten derfra, eller bruk av fellenøkkelen, utløser honeypot-varselet (`lib/context.mjs`).
+
+## Brukere og prosjekter
+
+- Hver bruker ser bare sine egne prosjekter (eier = GitHub-login). Uten innlogging er du «gjest».
+- Eldre prosjekter uten eier knyttes automatisk til den GitHub-kontoen som eier repoet til ett av dem, første gang den kobler seg på. Alternativt: `MAIDEON_OWNER=<login>` i `.env`.
+- Gamle `AMIND_*`-variabler i `.env` virker fortsatt.
+
+## Språk
+
+Alle sidene finnes på norsk og engelsk (`public/i18n.js` + `public/i18n/*.en.js`). Standard følger nettleserens språk; NO/EN-bryteren lagrer valget.
 
 ## Kjernebegreper
 
 - **Launch-løypa (playbook)** er ryggraden. Malene ligger i `data/pipelines.json` (web-cloudflare, app-expo). Hvert prosjekt har sin egen tilstand per steg.
 - **Standarder** (`data/standards.json`) går alltid gjennom: testing, sikkerhet, BLA/personvern, ISO, MiroFish m.fl. Kan skrus av/på per prosjekt.
-- **Driveren** leser ekte status (Doctor), går neste arbeids-steg (Driver) og legger betal-/vilkårs-sperrer i innboksen din.
+- **Agenten** leser ekte status (Doctor), går neste arbeids-steg (Driver) og legger betal-/vilkårs-sperrer i innboksen din.
 - **Lokal modell som reserve:** token-watcheren starter Ollama når skytokenene tømmes, og holder serveren våken.
 
 ## Filene
@@ -34,8 +54,10 @@ lib/store.mjs         JSON-lagring, minnestrøm per agent.
 lib/mail.mjs          E-post fra Outlook via Microsoft Graph.
 lib/doctor.mjs        Leser ekte status (gh/wrangler/deploy) og krysser av løype-steg.
 lib/driver.mjs        Går løypa for ett prosjekt — starter neste steg, legger sperrer i innboks.
+lib/github.mjs        GitHub via `gh`: innlogging, repoer, kloning, lokale mapper og opplasting til privat repo (stopper hvis hemmeligheter ville blitt med).
+lib/providers.mjs     Modell-kilder: Claude, GPT (Codex CLI), Gemini CLI, OpenCode. Ingen nøkler lagres — CLI-ene logger inn selv.
 lib/localmodel.mjs    Token-watcher: starter/varmer Ollama som reserve, keep-alive-ping.
-hooks/amind-hook.mjs  Melder dine egne Claude Code-økter inn i oversikten.
+hooks/maideon-hook.mjs  Melder dine egne Claude Code-økter inn i oversikten.
 data/*.json           Agenter, modeller, prosjekter, standarder, pipelines, design — rediger fritt.
 public/               Grensesnittet: landing.html, connect.html, app.html.
 wiki/                 Kunnskapen agentene samler.
@@ -53,14 +75,16 @@ Det appen skriver (`data/state.json`), hemmeligheter (`data/secrets/`, `.env`, `
 
 Definert i `data/agents.json`. Hver har `model`, `schedule` (`daily 08:00`, `weekly mon 08:00` eller `manual`), `cwd` (`{project}`, `wiki` eller `.`), og `allowedTools`. De kjører med `--permission-mode dontAsk`: alt som ikke står i `allowedTools` blir nektet.
 
-Hver agent avslutter med en `amind`-blokk (status, oppsummering, spørsmål, mangler, neste steg). `needs_human` legger spørsmålet i innboksen og sender e-post hvis det er satt opp. Planlagte agenter kjører bare mens serveren går.
+Valgfritt per agent: `provider` (`claude` standard, ellers `codex`, `gemini` eller `opencode`) og `providerModel`. Kilden må være koblet på i oppsettet. OpenCode kjører bare med Maideon-tillatelse, fordi den ikke har en egen tillatelses-sperre. Andre kilder enn Claude er ikke testet mot ekte CLI-er ennå.
+
+Hver agent avslutter med en `maideon`-blokk (status, oppsummering, spørsmål, mangler, neste steg). `needs_human` legger spørsmålet i innboksen og sender e-post hvis det er satt opp. Planlagte agenter kjører bare mens serveren går.
 
 ## E-post fra Outlook
 
-1. [entra.microsoft.com](https://entra.microsoft.com) → App registrations → New registration. Navn «Amind», kontotype **Personal Microsoft accounts only**.
+1. [entra.microsoft.com](https://entra.microsoft.com) → App registrations → New registration. Navn «Maideon», kontotype **Personal Microsoft accounts only**.
 2. Authentication → slå på **Allow public client flows**.
 3. API permissions → Microsoft Graph → Delegated → **Mail.Send** (+ **Mail.Read** for svar).
-4. `copy .env.example .env` og fyll inn `AMIND_MS_CLIENT_ID` og `AMIND_MAIL_TO`.
+4. `copy .env.example .env` og fyll inn `MAIDEON_MS_CLIENT_ID` og `MAIDEON_MAIL_TO`.
 5. `npm run mail:login` — logg inn i nettleseren. Tokenet lagres i `data/secrets/` og forlater aldri maskinen.
 
 ## Dine egne økter i oversikten

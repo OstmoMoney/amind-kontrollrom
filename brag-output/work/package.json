@@ -1,1 +1,1 @@
-{"name":"brag-render","private":true,"dependencies":{"puppeteer-core":"^23.11.1"}}
+{"name":"brag-render","private":true,"dependencies":{"@ffmpeg-installer/win32-x64":"^4.1.0","puppeteer-core":"^23.11.1"}}

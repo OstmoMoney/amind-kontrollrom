@@ -45,7 +45,7 @@ Skrevet 2026-12-08. Dette er både **oversikten** over alt vi har/kan bruke, og 
 
 ### E-post for rapporter
 **7. Postmannen (ukesrapport på e-post)**
-- Trenger en e-postkonto koblet til (Outlook/Gmail). Si fra, så viser jeg nøyaktig hvor i Amind du kobler den — og vi sjekker at den ikke er utløpt (en agent hadde utløpt innlogging før).
+- Trenger en e-postkonto koblet til (Outlook/Gmail). Si fra, så viser jeg nøyaktig hvor i Maideon du kobler den — og vi sjekker at den ikke er utløpt (en agent hadde utløpt innlogging før).
 
 ---
 

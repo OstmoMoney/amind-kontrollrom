@@ -1,6 +1,6 @@
 # Porsjekthubben
 
-Eget prosjekt i Amind. Ikke det samme som Amind 2.0.
+Eget prosjekt i Maideon. Ikke det samme som Maideon 2.0.
 
 Skal vise arbeidsmåten: prosjekter, agenter og verktøy på ett sted.
 

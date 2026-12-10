@@ -7,5 +7,5 @@
   { "name": "coss ui (Origin UI)", "link": "https://coss.com/ui", "took": "Blueprint-rutenett og regelen «kanten gjør jobben, ikke skyggen».", "used": true },
   { "name": "KokonutUI", "link": "https://kokonutui.com", "took": "Hårstreker som forgrunnsfarge med alfa, aldri en egen grå.", "used": true },
   { "name": "Bklit UI", "link": "https://bklit.com", "took": "Kantlyset som følger markøren rundt kortet.", "used": true },
-  { "name": "Retro 3D (Amind 2.0)", "link": "", "took": "Ny for 2.0: Verden-visningen tegnes i lav oppløsning (pikselert), flate farger og PS1-aktig stil. Resten av appen beholder roen fra Amind.", "used": true }
+  { "name": "Retro 3D (Maideon 2.0)", "link": "", "took": "Ny for 2.0: Verden-visningen tegnes i lav oppløsning (pikselert), flate farger og PS1-aktig stil. Resten av appen beholder roen fra Maideon.", "used": true }
 ]

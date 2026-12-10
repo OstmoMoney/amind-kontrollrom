@@ -1,4 +1,4 @@
-# Amind auto-start launcher.
+# Maideon auto-start launcher.
 # Kjøres av Oppgaveplanleggeren ved pålogging + hvert 10. minutt.
 # Starter serveren frittstående KUN hvis den ikke alt kjører (port 4310 ledig).
 # Logger til data/server.out.log og data/server.err.log.

@@ -15,15 +15,15 @@ if (!mailStatus().loggedIn) {
 const id = 'test' + Date.now().toString(36);
 const tag = `[#${id}]`;
 const sentAt = Date.now();
-const mine = (process.env.AMIND_MAIL_TO || '').toLowerCase();
+const mine = (process.env.MAIDEON_MAIL_TO || '').toLowerCase();
 
 console.log('Sender test-e-post med emne-merket', tag, '…');
 await sendMail({
-  subject: `Amind-test — trenger deg ${tag}`,
+  subject: `Maideon-test — trenger deg ${tag}`,
   html: `<p>Dette er en <b>test av to-veis e-post</b>.</p>
     <p style="font-size:17px">Svar på denne e-posten med hva som helst (skriv øverst), så plukker Postmannen det opp.</p>`
 });
-console.log('Sendt til', process.env.AMIND_MAIL_TO, '\nSvar på e-posten nå. Venter i opptil 4 minutter …\n');
+console.log('Sendt til', process.env.MAIDEON_MAIL_TO, '\nSvar på e-posten nå. Venter i opptil 4 minutter …\n');
 
 const deadline = Date.now() + 4 * 60e3;
 while (Date.now() < deadline) {

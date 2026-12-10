@@ -49,7 +49,7 @@
     "costNote": "",
     "verdict": "prøv",
     "link": "https://github.com/ogulcancelik/herdr",
-    "note": "Amind 2.0 kan senere lese status fra socket-API-et."
+    "note": "Maideon 2.0 kan senere lese status fra socket-API-et."
   },
   {
     "id": "mcpfs",
@@ -186,7 +186,7 @@
     "name": "Playwright-plugin",
     "cat": "Testing",
     "what": "Nettlesertesting og klikk-gjennom av nettsider.",
-    "when": "Teste web-eksporten av Buzzed, nettsider, Amind selv.",
+    "when": "Teste web-eksporten av Buzzed, nettsider, Maideon selv.",
     "install": "/plugin install playwright@claude-plugins-official",
     "cost": "gratis",
     "costNote": "",
@@ -238,7 +238,7 @@
     "name": "llm-wiki (Karpathy)",
     "cat": "Kontekst & minne",
     "what": "KI-en vedlikeholder en markdown-wiki: index, logg, lenker, lint mot motsigelser.",
-    "when": "Brukt i Amind 2.0: Bibliotekaren skriver i wiki/.",
+    "when": "Brukt i Maideon 2.0: Bibliotekaren skriver i wiki/.",
     "install": "Mønster, ikke pakke. Se gisten.",
     "cost": "gratis",
     "costNote": "",
@@ -387,7 +387,7 @@
     "costNote": "Gratis selvhostet, betalt sky.",
     "verdict": "kanskje",
     "link": "https://n8n.io",
-    "note": "Amind 2.0 gjør det meste av dette selv. Usikker på hvilken «n8n-node» du mente."
+    "note": "Maideon 2.0 gjør det meste av dette selv. Usikker på hvilken «n8n-node» du mente."
   },
   {
     "id": "vps",
@@ -408,7 +408,7 @@
     "cat": "Infrastruktur",
     "what": "Git for all kode, automatisk commit av data, og snapshots av VPS-en.",
     "when": "Alltid.",
-    "install": "Amind har backup.ts fra før. Amind 2.0: legg data/ i et privat repo.",
+    "install": "Maideon har backup.ts fra før. Maideon 2.0: legg data/ i et privat repo.",
     "cost": "gratis",
     "costNote": "",
     "verdict": "bruk",
@@ -617,7 +617,7 @@
     "costNote": "",
     "verdict": "har",
     "link": "",
-    "note": "Punkt 5 i Amind 2.0-standarden."
+    "note": "Punkt 5 i Maideon 2.0-standarden."
   },
   {
     "id": "skill-pre-launch-qa",
@@ -630,6 +630,6 @@
     "costNote": "",
     "verdict": "har",
     "link": "",
-    "note": "Punkt 6 i Amind 2.0-standarden."
+    "note": "Punkt 6 i Maideon 2.0-standarden."
   }
 ]
