@@ -400,6 +400,50 @@
       border:1px solid var(--line-2);border-radius:12px;background:rgba(26,25,24,.96);backdrop-filter:blur(12px);
       padding:12px 18px;max-width:560px;font-size:12.5px;color:var(--fg-2);box-shadow:0 20px 50px -20px #000;transition:.25s;z-index:50;white-space:pre-line}
     .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+  
+    /* ── Ro-laget (design.json: Manus «ett fremhevet element per skjerm, ellers hårstreker»,
+          coss «kanten gjør jobben», KokonutUI «hårstreker = forgrunn med alfa»).
+          Accent brukes BARE til hovedhandlingen og det som er live nå. Ferdig/på/valgt er nøytralt.
+          Gult (venter/pågår) og rødt (feil/du må) beholdes som signaler. ── */
+    :root{ --on:rgba(246,244,242,.78); --on-line:rgba(246,244,242,.22); --on-fill:rgba(246,244,242,.07) }
+    /* brytere: på = hvit knott, ikke grønn */
+    .isw.on{background:var(--on-fill);border-color:var(--on-line)}
+    .isw.on::after{background:var(--on);box-shadow:none}
+    /* små merker og chips: nøytrale hårstreker */
+    .node .tag.auto,.wtag.auto,.pch.sk,.pch.std,.pill.on,.trust.egen,.ghrow .lk.loc,.ghrow .add,.revrow .tg.u,
+    .seg span.on,.pchip.new.sel,.newp .k,.pbready,.rhead .cnt b,.rrow .rs.on,.accb.r{
+      color:var(--fg-3);border-color:var(--line-2);background:none}
+    .ghrow .add:hover{background:var(--on-fill);color:var(--fg-1)}
+    .trust.verifisert{color:var(--fg-2);border-color:var(--on-line)}
+    .accb.w{color:var(--fg-2);border-color:var(--on-line)}
+    /* ferdige steg: fylt grå prikk, ikke glødende grønn */
+    .pbn.done .dot{background:var(--fg-3);box-shadow:none}
+    .pbn.done .stw{color:var(--fg-4);border-color:var(--line)}
+    .pbs.done .n{background:var(--fg-3);border-color:var(--fg-3);color:#0f0e0d}
+    /* fremdrift: rolig hvit linje */
+    .pbwrap .bar2 i,.meter .track i,.pbh .bar i{background:var(--on);box-shadow:none}
+    /* valgt = lysere kant, ikke farget glød */
+    .proj.sel,.pchip.sel,.simtab.on{border-color:var(--line-3);box-shadow:none;background:var(--on-fill)}
+    .node.on{background:var(--on-fill)}
+    .skl.on{border-color:var(--on-line)}
+    .who .av{background:var(--bg-2);color:var(--fg-2)}
+    /* agentkortet: glass, ikke grønnfarget — knappen «Neste steg» er skjermens ene fremheving */
+    .driver{border-color:var(--line-2);background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(22,21,20,.42));box-shadow:0 22px 55px -40px rgba(0,0,0,.8)}
+    .driver .dav{color:var(--fg-1);background:var(--on-fill);border-color:var(--line-2)}
+    .newp{border-color:var(--line-2)}
+    /* ikoner og fargeprikker i kolonnene: dempet, så farge betyr noe når den først dukker opp */
+    .sitem .si,.rrow .rd{filter:saturate(.15) brightness(1.05);opacity:.8}
+    .rrow .rd{box-shadow:none!important}
+    .sitem.soff .si{opacity:.4}
+    /* statusprikker i toppen: rolige; rød ved frys beholdes (.off) */
+    .meter .pulse{background:var(--fg-2);box-shadow:none;animation:none}
+    .meter .pulse.frz{background:var(--bad)!important;box-shadow:0 0 8px var(--bad)!important}
+    .brand-mark{box-shadow:none}
+    .langsw button.on{background:rgba(246,244,242,.14)!important;color:#f6f4f2!important}
+    /* send-knappen blir grønn først når det står noe i feltet — ellers stjeler den fokus fra «Neste steg» */
+    .prompt-box:has(textarea:placeholder-shown) .send{background:var(--on-fill);color:var(--fg-3);box-shadow:inset 0 0 0 1px var(--line-2)}
+    /* «privat» er ikke en fare — nøytral; rødt er for «du må gjøre dette» */
+    .node .tag.priv{color:var(--fg-3);border-color:var(--line-2)}
   </style>
 </head>
 <body>
@@ -511,7 +555,7 @@
       // Ekte tall: tokens brukt av Maideons Claude-kjøringer siste 5 timer (fra CLI-ens usage).
       const tu=d.tokenUse||{}; const fmt=n=>n>=1e6?(n/1e6).toFixed(1)+'M':n>=1e3?Math.round(n/1e3)+'k':String(n||0);
       $('#tokenNum').textContent = fmt(tu.total);
-      $('#tokenDot').classList.toggle('off', !!d.tokenFreeze?.frozen);
+      $('#tokenDot').classList.toggle('frz', !!d.tokenFreeze?.frozen);
       $('#tokenMeter').title = (d.tokenFreeze?.frozen?T('Frosset: Claude sa at grensen er nådd. Starter igjen av seg selv.')+'\n':'')
         + T('Tokens brukt av Maideon-agentene siste 5 timer: {inn} inn ({cr} fra cache), {out} ut, {n} kjøringer.',{inn:fmt((tu.in||0)+(tu.cacheWrite||0)+(tu.cacheRead||0)),cr:fmt(tu.cacheRead),out:fmt(tu.out),n:tu.runs||0})
         + '\n' + T('Claude oppgir ikke abonnementsgrensen, og annen Claude-bruk på maskinen telles ikke her.');
@@ -607,7 +651,7 @@
             <div class="node" data-pid="${esc(p.id)}" data-node="kode"><span class="ic">${folder}</span> ${T('kode')} <span class="tag" style="opacity:.7">${esc(p.kind||'')}</span></div>
             <div class="node" data-pid="${esc(p.id)}" data-node="results"><span class="ic">${folder}</span> Results</div>
             ${p.repo?.state==='linked' ? `<div class="node sub" data-pid="${esc(p.id)}" data-node="repo"><span class="ic">${file}</span> ${esc(p.repo.owner+'/'+p.repo.name)} <span class="tag ${p.path?'auto':'pay'}">${p.path?T('lokalt'):T('klon')}</span></div>`
-              : p.path ? `<div class="node sub" data-pid="${esc(p.id)}" data-node="publish"><span class="ic">${file}</span> ${T('Last opp til GitHub')} <span class="tag pay">${T('privat')}</span></div>` : ''}
+              : p.path ? `<div class="node sub" data-pid="${esc(p.id)}" data-node="publish"><span class="ic">${file}</span> ${T('Last opp til GitHub')} <span class="tag priv">🔒 ${T('privat')}</span></div>` : ''}
             ${RESULTS.map(([k,n,t])=>`<div class="node sub" data-pid="${esc(p.id)}" data-node="${k}"><span class="ic">${file}</span> ${esc(n)} <span class="tag ${t}">${t==='pay'?T('du'):'auto'}</span></div>`).join('')}
           </div>
         </div>`).join('') + `<div class="new-proj" id="np">${T('+ Nytt prosjekt')}</div>`;
@@ -1097,14 +1141,14 @@
       const t=(now-SIM.t0)/1000, reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
       simLayout(w,h);
       const sp1=simProject(); const steps=SIM.nodes, here=sp1?hereStep(mergeSteps(sp1)):null;
-      const ACC=cssColor('var(--accent)'), WARN=cssColor('var(--warn)'), BAD=cssColor('var(--bad)'), FG4=cssColor('var(--fg-4)'), FG5=cssColor('var(--fg-5)');
+      const ACC=cssColor('var(--accent)'), DONE='rgba(246,244,242,.62)', WARN=cssColor('var(--warn)'), BAD=cssColor('var(--bad)'), FG4=cssColor('var(--fg-4)'), FG5=cssColor('var(--fg-5)');
 
       // sti mellom stegene (hårstrek), ferdig-del i accent
       if(steps.length>1){
         ctx.lineWidth=1.5; ctx.lineCap='round';
         for(let i=0;i<steps.length-1;i++){
           const a=steps[i], b=steps[i+1];
-          ctx.strokeStyle = a.state==='done' && b.state!=='pending' ? ACC : 'rgba(246,244,242,.14)';
+          ctx.strokeStyle = a.state==='done' && b.state!=='pending' ? 'rgba(246,244,242,.38)' : 'rgba(246,244,242,.14)';
           ctx.globalAlpha = a.state==='done' ? .55 : 1;
           ctx.beginPath(); ctx.moveTo(a.x,a.y); ctx.lineTo(b.x,b.y); ctx.stroke();
         }
@@ -1114,7 +1158,7 @@
       ctx.textAlign='center'; ctx.textBaseline='middle';
       for(const nd of steps){
         const isHere=here&&nd.id===here.id;
-        const col = nd.state==='done'?ACC: nd.state==='doing'?WARN: nd.state==='blocked'?BAD: 'rgba(246,244,242,.35)';
+        const col = nd.state==='done'?DONE: nd.state==='doing'?WARN: nd.state==='blocked'?BAD: 'rgba(246,244,242,.35)';
         const r = isHere?9:6;
         ctx.beginPath(); ctx.arc(nd.x,nd.y,r+5,0,Math.PI*2); ctx.fillStyle='rgba(15,14,13,.85)'; ctx.fill();
         ctx.lineWidth=1.5; ctx.strokeStyle=col; ctx.beginPath(); ctx.arc(nd.x,nd.y,r,0,Math.PI*2); ctx.stroke();
@@ -1127,7 +1171,7 @@
       for(const nd of steps){
         const isHere=here&&nd.id===here.id;
         if(isHere){
-          const col = nd.state==='done'?ACC: nd.state==='doing'?WARN: nd.state==='blocked'?BAD: 'rgba(246,244,242,.35)';
+          const col = nd.state==='done'?DONE: nd.state==='doing'?WARN: nd.state==='blocked'?BAD: 'rgba(246,244,242,.35)';
           const r = 9;
           const label=nd.title.length>34?nd.title.slice(0,33)+'…':nd.title;
           ctx.font='600 11.5px Geist,sans-serif'; const tw=ctx.measureText(label).width+18;
