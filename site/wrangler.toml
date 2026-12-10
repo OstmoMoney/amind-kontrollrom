@@ -6,6 +6,6 @@ pages_build_output_dir = "./public"
 compatibility_date = "2026-12-01"
 
 # Ventelista lagres i KV. Id-en fylles inn etter «npx wrangler kv namespace create WAITLIST».
-# [[kv_namespaces]]
-# binding = "WAITLIST"
-# id = ""
+[[kv_namespaces]]
+binding = "WAITLIST"
+id = "90a526b1672d440285bf8cbf313d6f51"
