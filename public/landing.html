@@ -134,6 +134,14 @@
     }
     .enter:hover{transform:translateY(-1px); box-shadow:0 16px 40px -12px color-mix(in oklch, var(--accent) 80%, transparent)}
     .enter:active{transform:translateY(0) scale(.99)}
+    .wlf input{width:100%; box-sizing:border-box; padding:11px 13px; border-radius:10px; border:1px solid var(--line-2); background:rgba(255,255,255,.03); color:var(--fg-1); font:14px var(--sans,inherit); outline:none; transition:border-color .2s}
+    .wlf input:focus{border-color:var(--line-3); background:rgba(255,255,255,.05)}
+    .wlf input::placeholder{color:var(--fg-4)}
+    .wlf .hp{position:absolute; left:-9999px; width:1px; height:1px; opacity:0}
+    .wlf .msg{font-size:12.5px; color:var(--fg-3); min-height:18px; margin:2px 0 0}
+    .wlf .msg.err{color:#f2c94c}
+    .wl-ok{text-align:center; padding:10px 0 4px}
+    .wl-ok .ck{width:44px;height:44px;border-radius:50%;margin:0 auto 12px;display:grid;place-items:center;border:1px solid var(--line-3);color:var(--fg-1);font-size:20px}
     .fine{color:var(--fg-4); font-size:11px; text-align:center; margin:16px 0 0; line-height:1.5}
     .fine a{color:var(--fg-3); text-decoration:underline; text-underline-offset:2px}
 
@@ -840,8 +848,45 @@
       }).catch(()=>{});
     })();
 
-    // Allerede innlogget? Gå rett inn.
-    (async()=>{ try{ const me=await (await fetch('/api/me')).json(); if(me?.user) location.href='/app.html'; }catch(e){} })();
+    // Offentlig modus (maideon.com): ingen innlogging — kortet blir en venteliste.
+    // Satt av scripts/build-site.mjs. Lokalt er alt som før.
+    const PUBLIC = window.MAIDEON_PUBLIC === true;
+    if(PUBLIC){
+      const card=document.getElementById('card');
+      card.querySelector('.card-head span:not(.dot)').textContent=T('Lukket beta');
+      card.querySelector('h2').textContent=T('Bli med fra start');
+      card.querySelector('.sub').textContent=T('Maideon kjører på din egen maskin og er i lukket beta. Legg igjen e-posten din, så sier vi fra når du kan prøve.');
+      card.querySelector('.auth').outerHTML=`<form class="auth wlf" id="wlf" novalidate>
+          <input type="email" name="email" required autocomplete="email" placeholder="${T('din@epost.no')}" aria-label="${T('E-post')}">
+          <input type="text" name="how" maxlength="300" placeholder="${T('Hva vil du bygge? (valgfritt)')}" aria-label="${T('Hva vil du bygge?')}">
+          <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <button class="enter" type="submit"><span>${T('Sett meg på ventelista')}</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+          <p class="msg" id="wlMsg" role="status"></p>
+        </form>`;
+      document.getElementById('ghBox')?.remove();
+      card.querySelector('.fine').textContent=T('Vi bruker e-posten din bare til å si fra når du kan prøve. Ingen nyhetsbrev, ingen deling.');
+      document.querySelectorAll('a.ghost[href="#top"]').forEach(a=>a.remove());
+      document.querySelectorAll('[data-auth="demo"]').forEach(b=>{
+        b.removeAttribute('data-auth'); b.querySelector('span').textContent=T('Sett meg på ventelista');
+        b.addEventListener('click',()=>{ card.scrollIntoView({behavior:'smooth',block:'center'}); setTimeout(()=>document.querySelector('#wlf input')?.focus(),650); });
+      });
+      const f=document.getElementById('wlf'), msg=document.getElementById('wlMsg');
+      f.addEventListener('submit',async(e)=>{
+        e.preventDefault();
+        const email=f.email.value.trim();
+        if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){ msg.className='msg err'; msg.textContent=T('Skriv inn en gyldig e-postadresse.'); f.email.focus(); return; }
+        const btn=f.querySelector('button'); btn.disabled=true; msg.className='msg'; msg.textContent=T('Sender …');
+        try{
+          const r=await fetch('/api/waitlist',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email,how:f.how.value.trim(),website:f.website.value,lang:I18N.lang})});
+          const d=await r.json().catch(()=>({}));
+          if(!r.ok) throw new Error(d.error||'');
+          f.outerHTML=`<div class="wl-ok"><div class="ck">✓</div><b>${T('Du står på lista.')}</b><p class="sub" style="margin:6px 0 0">${T('Vi sier fra til {email} når det er din tur.',{email:email.replace(/[<>&"]/g,'')})}</p></div>`;
+        }catch(err){ btn.disabled=false; msg.className='msg err'; msg.textContent=T('Det gikk ikke å lagre akkurat nå. Prøv igjen om litt.'); }
+      });
+    }
+
+    // Allerede innlogget? Gå rett inn. (Bare lokalt.)
+    if(!PUBLIC) (async()=>{ try{ const me=await (await fetch('/api/me')).json(); if(me?.user) location.href='/app.html'; }catch(e){} })();
 
     for(const b of document.querySelectorAll('[data-auth]')){
       b.addEventListener('click', ()=>{

@@ -1,0 +1,11 @@
+# Cloudflare Pages-prosjektet for maideon.com (den offentlige forsiden).
+# Bygg:      node scripts/build-site.mjs
+# Publiser:  cd site && npx wrangler pages deploy
+name = "maideon"
+pages_build_output_dir = "./public"
+compatibility_date = "2026-12-01"
+
+# Ventelista lagres i KV. Id-en fylles inn etter «npx wrangler kv namespace create WAITLIST».
+# [[kv_namespaces]]
+# binding = "WAITLIST"
+# id = ""

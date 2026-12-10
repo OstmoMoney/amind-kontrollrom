@@ -31,6 +31,14 @@
         "MAIDEON_DATA_DIR": "C:/Users/sj965/AppData/Local/Temp/claude/s/044455691292/scratchpad/testdata"
       },
       "port": 4312
+    },
+    {
+      "name": "maideon-site",
+      "runtimeExecutable": "node",
+      "runtimeArgs": [
+        "scripts/serve-site.mjs"
+      ],
+      "port": 4320
     }
   ]
 }

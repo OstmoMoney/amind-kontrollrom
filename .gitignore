@@ -33,3 +33,7 @@ brag-output/work/frames*/
 
 # brag mellomlagrede stille-klipp
 brag-output/work/*-silent.mp4
+
+# Bygget offentlig nettside (scripts/build-site.mjs)
+site/public/
+site/.wrangler/

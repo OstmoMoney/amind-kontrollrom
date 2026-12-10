@@ -146,5 +146,20 @@ I18N.add({
   "modell": "model",
   "kontekst": "context",
   "verktøy": "tools",
-  "· bare de to siste byttes per steg": "· only the last two change per step"
+  "· bare de to siste byttes per steg": "· only the last two change per step",
+  "Lukket beta": "Closed beta",
+  "Bli med fra start": "Get in early",
+  "Maideon kjører på din egen maskin og er i lukket beta. Legg igjen e-posten din, så sier vi fra når du kan prøve.": "Maideon runs on your own machine and is in closed beta. Leave your e-mail and we'll tell you when you can try it.",
+  "din@epost.no": "you@email.com",
+  "E-post": "E-mail",
+  "Hva vil du bygge? (valgfritt)": "What do you want to build? (optional)",
+  "Hva vil du bygge?": "What do you want to build?",
+  "Sett meg på ventelista": "Put me on the waitlist",
+  "Vi bruker e-posten din bare til å si fra når du kan prøve. Ingen nyhetsbrev, ingen deling.": "We only use your e-mail to tell you when you can try it. No newsletter, no sharing.",
+  "Til ventelista ↑": "To the waitlist ↑",
+  "Skriv inn en gyldig e-postadresse.": "Enter a valid e-mail address.",
+  "Sender …": "Sending …",
+  "Du står på lista.": "You're on the list.",
+  "Vi sier fra til {email} når det er din tur.": "We'll let {email} know when it's your turn.",
+  "Det gikk ikke å lagre akkurat nå. Prøv igjen om litt.": "Couldn't save that right now. Try again in a bit."
 });
