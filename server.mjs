@@ -4,9 +4,8 @@ import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
 import {
-  ROOT, WIKI, loadEnv, bus, getState, saveState, seeds, saveAgents, saveJson, readJson, setAgentState, logEvent, emit
-} from './lib/store.mjs';
-import { runAgent, stopAgent, isRunning, tickScheduler, tokenFreezeStatus, clearTokenFreeze, budgetStatus, setBudget, resetBudget, tickNight, nightStatus, setNightMode } from './lib/runner.mjs';
+  ROOT, WIKI, loadEnv, bus, getState, saveState, seeds, saveAgents, saveJson, readJson, setAgentState, logEvent, emit, memoryReview, decideMemory } from './lib/store.mjs';
+import { runAgent, stopAgent, isRunning, tickScheduler, tokenFreezeStatus, clearTokenFreeze, budgetStatus, tokenUse, setBudget, resetBudget, tickNight, nightStatus, setNightMode } from './lib/runner.mjs';
 import { mailStatus, sendMail, readReplies } from './lib/mail.mjs';
 import { devStatus, startDev, stopDev, stopAllDev } from './lib/devserver.mjs';
 import { pollInbound, inboundStatus } from './lib/inbound.mjs';
@@ -14,6 +13,7 @@ import { runDoctor } from './lib/doctor.mjs';
 import { runDriver } from './lib/driver.mjs';
 import { tickLocalModel, localModelStatus, detectOllama } from './lib/localmodel.mjs';
 import { handleAuth, currentUser, createSession } from './lib/auth.mjs';
+import { admit, accessOf, isOwner, decide, byToken, listAccess } from './lib/access.mjs';
 import { ghUser, ghLoginStart, ghLoginStatus, ghRepos, ghClone, localClones, guessTemplate, localFolders, readRemote, ghPublish } from './lib/github.mjs';
 import { providersStatus, setProvider } from './lib/providers.mjs';
 import { ensureContext, listContext } from './lib/context.mjs';
@@ -29,6 +29,11 @@ function json(res, code, data) {
   res.end(JSON.stringify(data));
 }
 
+async function bodyText(req) {
+  let raw = '';
+  for await (const c of req) { raw += c; if (raw.length > 1e5) break; }
+  return raw;
+}
 async function body(req) {
   let raw = '';
   for await (const c of req) { raw += c; if (raw.length > 1e6) break; }
@@ -39,9 +44,14 @@ async function body(req) {
 // Eldre prosjekter uten eier vises bare for logins i MAIDEON_OWNER (kommaseparert, i .env).
 const ownerKey = (u) => (u ? (u.login || `${u.provider}:${u.id}`) : 'demo');
 function canSee(req, project) {
-  const k = ownerKey(currentUser(req));
-  if (project.owner) return project.owner.toLowerCase() === k.toLowerCase();
-  return (process.env.MAIDEON_OWNER || '').split(',').map((x) => x.trim().toLowerCase()).filter(Boolean).includes(k.toLowerCase());
+  const u = currentUser(req);
+  const k = ownerKey(u);
+  if (project.owner && project.owner.toLowerCase() === k.toLowerCase()) return true;
+  // Eierne i MAIDEON_OWNER (login eller e-post) ser også prosjekter uten eier og prosjektene til de andre eier-kontoene.
+  const owners = (process.env.MAIDEON_OWNER || '').split(',').map((x) => x.trim().toLowerCase()).filter(Boolean);
+  const meOwner = owners.includes(k.toLowerCase()) || (!!u?.email && owners.includes(String(u.email).toLowerCase()));
+  if (!meOwner) return false;
+  return !project.owner || owners.includes(project.owner.toLowerCase());
 }
 // Eldre prosjekter uten eier tilhører den GitHub-kontoen som eier repoet til ett av dem.
 // Kobler den kontoen seg på, blir alle eierløse prosjekter hennes/hans — og forsvinner for alle andre.
@@ -98,6 +108,7 @@ function snapshot(req) {
     ...sd,
     projects: sd.projects.filter((pr) => canSee(req, pr)),
     me: currentUser(req),
+    access: accessOf(currentUser(req)),
     honeypot: s.honeypot || null,
     agents: sd.agents.map((a) => ({ ...a, profile: profileOf(a), state: { status: 'idle', ...s.agentState[a.id], running: isRunning(a.id) } })),
     sessions: Object.values(s.sessions),
@@ -111,6 +122,7 @@ function snapshot(req) {
     dev: devStatus(),
     inbound: inboundStatus(),
     tokenFreeze: tokenFreezeStatus(),
+    tokenUse: tokenUse(),
     budget: budgetStatus(),
     night: nightStatus(),
     localModel: localModelStatus(),
@@ -214,6 +226,14 @@ const server = http.createServer(async (req, res) => {
   const url = new URL(req.url, 'http://localhost');
   const p = url.pathname;
   try {
+    // Venteliste-sperre: innlogget, men ikke godkjent ennå → ingen tilgang til appens API.
+    if (p.startsWith('/api/') && p !== '/api/waitlist' && p !== '/api/me') {
+      const me = currentUser(req);
+      if (me) {
+        const acc = admit(me);
+        if (acc === 'pending' || acc === 'denied') return json(res, 403, { waitlist: true, access: acc, user: me });
+      }
+    }
     if (p === '/api/all' && req.method === 'GET') return json(res, 200, snapshot(req));
     if (p === '/api/wiki' && req.method === 'GET') return json(res, 200, listWiki());
 
@@ -240,7 +260,57 @@ const server = http.createServer(async (req, res) => {
 
     // Innlogging (Google/GitHub OAuth). /auth/* håndteres i egen modul; svaret er sendt når den returnerer true.
     if (p.startsWith('/auth/')) { if (await handleAuth(req, res, p)) return; }
-    if (p === '/api/me' && req.method === 'GET') return json(res, 200, { user: currentUser(req) });
+    if (p === '/api/me' && req.method === 'GET') {
+      const me = currentUser(req);
+      return json(res, 200, { user: me, access: me ? admit(me) : null });
+    }
+
+    // Godkjenn/avvis fra lenken i e-posten. Lenken (engangstoken) er fullmakten; GET viser bare en
+    // bekreftelse, selve avgjørelsen skjer med POST så forhåndsvisning av lenken ikke godkjenner noen.
+    if (p === '/access/decide') {
+      const tok = url.searchParams.get('token') || (req.method === 'POST' ? new URLSearchParams(await bodyText(req)).get('token') : '');
+      const u = byToken(tok);
+      const d = url.searchParams.get('d') === 'deny' ? 'denied' : 'approved';
+      const page = (msg) => { res.writeHead(u ? 200 : 404, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' }); res.end(`<!doctype html><meta charset="utf-8"><title>Maideon</title><body style="font:16px system-ui;background:#0b0d0c;color:#e8ece9;display:grid;place-items:center;min-height:100vh;margin:0"><div style="max-width:420px;padding:28px;border:1px solid #1f2a25;border-radius:14px;background:#111614">${msg}</div></body>`); };
+      if (!u) return page('<p>Lenken er brukt eller utløpt. Åpne appen og se «Til godkjenning».</p>');
+      const who = String(u.login || u.name || u.key).replace(/[&<>"]/g, '');
+      if (req.method === 'POST') { decide(u.key, d, 'eier (e-postlenke)'); return page(`<p><b>${who}</b> er ${d === 'approved' ? 'godkjent og kommer inn neste gang siden lastes' : 'avvist'}.</p><p><a style="color:#3ee0b5" href="/app.html">Til appen →</a></p>`); }
+      return page(`<p>${d === 'approved' ? 'Godkjenn' : 'Avvis'} <b>${who}</b>?</p><form method="post"><input type="hidden" name="token" value="${tok.replace(/[^a-f0-9]/g, '')}"><button style="background:${d === 'approved' ? '#3ee0b5' : '#e5484d'};border:0;border-radius:8px;padding:10px 18px;font-weight:600;cursor:pointer">${d === 'approved' ? 'Godkjenn' : 'Avvis'}</button></form>`);
+    }
+
+    // Eieren godkjenner nye brukere i appen.
+    if (p === '/api/access' && req.method === 'GET') {
+      if (!isOwner(currentUser(req))) return json(res, 403, { error: 'Bare eieren ser ventelista.' });
+      return json(res, 200, { users: listAccess() });
+    }
+    // Til godkjenning: nye brukere (bare eieren) og funn i hukommelsen som venter (karantene/motsigelser).
+    if (p === '/api/review' && req.method === 'GET') {
+      const me = currentUser(req);
+      const visible = new Set(seeds().projects.filter((pr) => canSee(req, pr)).map((pr) => pr.id));
+      const memory = memoryReview(seeds().agents.map((a) => a.id))
+        .filter((x) => (x.projectId ? visible.has(x.projectId) : isOwner(me)));
+      return json(res, 200, { users: isOwner(me) ? listAccess().filter((u) => u.status === 'pending') : [], memory });
+    }
+    const memM = p.match(/^\/api\/memory\/([\w-]+)\/([\w-]+)$/);
+    if (memM && req.method === 'POST') {
+      const [, agentId, id] = memM;
+      const item = memoryReview([agentId]).find((x) => x.id === id);
+      if (!item) return json(res, 404, { error: 'Fant ikke funnet.' });
+      const pr = item.projectId && seeds().projects.find((x) => x.id === item.projectId);
+      if (pr ? !canSee(req, pr) : !isOwner(currentUser(req))) return json(res, 403, { error: 'Ikke ditt funn.' });
+      const b = await body(req);
+      if (!decideMemory(agentId, id, String(b.action || ''))) return json(res, 400, { error: 'Ukjent valg.' });
+      logEvent({ agentId, kind: 'info', text: `Hukommelse: ${b.action} på «${String(item.summary).slice(0, 80)}».` });
+      return json(res, 200, { ok: true });
+    }
+    const accM = p.match(/^\/api\/access\/([^/]+)$/);
+    if (accM && req.method === 'POST') {
+      if (!isOwner(currentUser(req))) return json(res, 403, { error: 'Bare eieren kan godkjenne.' });
+      const key = decodeURIComponent(accM[1]);
+      const b = await body(req);
+      const u = decide(key, b.status, currentUser(req).login || 'eier');
+      return u ? json(res, 200, { ok: true }) : json(res, 404, { error: 'Fant ikke brukeren.' });
+    }
 
     // Venteliste for den offentlige appen: lagrer e-post + hvordan de fant oss.
     if (p === '/api/waitlist' && req.method === 'POST') {
@@ -280,10 +350,11 @@ const server = http.createServer(async (req, res) => {
     if (p === '/api/github/connect' && req.method === 'POST') {
       const r = await ghLoginStart();
       if (r.loggedIn) {
-        claimLegacy(r.user);
+        const acc = admit(r.user);
+        if (acc === 'owner' || acc === 'approved') claimLegacy(r.user);
         const cookie = createSession(r.user);
         res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store', 'Set-Cookie': cookie });
-        return res.end(JSON.stringify({ loggedIn: true, user: r.user }));
+        return res.end(JSON.stringify({ loggedIn: true, user: r.user, access: acc }));
       }
       return json(res, r.error ? 400 : 200, r);
     }

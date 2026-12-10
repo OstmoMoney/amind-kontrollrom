@@ -33,6 +33,8 @@ En agent = loop + modell + kontekst + verktøy. Utad er det én agent. Det som s
 - Hver bruker ser bare sine egne prosjekter (eier = GitHub-login). Uten innlogging er du «gjest».
 - Eldre prosjekter uten eier knyttes automatisk til den GitHub-kontoen som eier repoet til ett av dem, første gang den kobler seg på. Alternativt: `MAIDEON_OWNER=<login>` i `.env`.
 - Gamle `AMIND_*`-variabler i `.env` virker fortsatt.
+- **Venteliste etter innlogging:** første konto som logger inn (eller loginene i `MAIDEON_OWNER`) er eier. Alle andre havner på ventelista til eieren godkjenner dem under «Til godkjenning» i appen, eller via lenken i e-posten (krever innlogget e-post). Lagres i `data/access.local.json` (`lib/access.mjs`).
+- **Hukommelse:** hvert funn har id, prosjekt og tillit. Et nytt funn kan erstatte et eldre, eller motsi det (da avgjør du). Funn som bygger på en ukjent kilde ligger i karantene og brukes ikke før du godkjenner dem. Funn eldre enn 30 dager vektes ned.
 
 ## Språk
 

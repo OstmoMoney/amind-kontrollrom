@@ -33,6 +33,8 @@ An agent = loop + model + context + tools. To the user there is one agent. What 
 - Each user only sees their own projects (owner = GitHub login). Without signing in you are a "guest".
 - Older projects without an owner are automatically assigned to the GitHub account that owns the repo of one of them, the first time that account connects. Alternatively: `MAIDEON_OWNER=<login>` in `.env`.
 - Old `AMIND_*` variables in `.env` still work.
+- **Waitlist after sign-in:** the first account to sign in (or the logins in `MAIDEON_OWNER`) is the owner. Everyone else waits until the owner approves them under "Needs approval" in the app, or via the link in the e-mail (needs mail signed in). Stored in `data/access.local.json` (`lib/access.mjs`).
+- **Memory:** every finding has an id, a project and a trust level. A new finding can replace an older one, or contradict it (then you decide). Findings based on an unknown source sit in quarantine and are not used until you approve them. Findings older than 30 days are weighted down.
 
 ## Languages
 

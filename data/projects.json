@@ -175,7 +175,8 @@
           "detail": "ikke satt"
         }
       ]
-    }
+    },
+    "owner": "tros_Wiers"
   },
   {
     "id": "porsjekthubben",
@@ -337,7 +338,8 @@
           "detail": "ikke deployet"
         }
       ]
-    }
+    },
+    "owner": "tros_Wiers"
   },
   {
     "id": "knittingbysiri",
@@ -546,6 +548,7 @@
           "detail": "https://knittingbysiri.knittingbysiri.workers.dev (200)"
         }
       ]
-    }
+    },
+    "owner": "tros_Wiers"
   }
 ]

@@ -237,6 +237,24 @@
     @keyframes projin{0%{opacity:0;transform:translateX(-14px);box-shadow:0 0 0 1px var(--accent)}60%{opacity:1;transform:none;box-shadow:0 0 24px color-mix(in oklch,var(--accent) 40%,transparent)}100%{box-shadow:none}}
     /* GitHub-repoer i venstre kolonne */
     .ghsec{margin-top:18px}
+    .revsec:empty{display:none}
+    .revrow{padding:9px 10px;border:1px solid var(--line);border-radius:10px;background:var(--glass);margin-bottom:6px;font-size:12px;color:var(--fg-2);line-height:1.45}
+    .revrow .tg{font:600 8.5px var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--warn)}
+    .revrow .tg.u{color:var(--accent)}
+    .revrow .vs{margin:6px 0;padding-left:8px;border-left:2px solid var(--line-2);color:var(--fg-4)}
+    .revrow .bt{display:flex;gap:6px;flex-wrap:wrap;margin-top:7px}
+    .revrow .bt span{font:500 10.5px var(--mono);cursor:pointer;border:1px solid var(--line-2);border-radius:12px;padding:2px 9px;color:var(--fg-3)}
+    .revrow .bt span.ok{color:var(--accent);border-color:color-mix(in oklch,var(--accent) 40%,transparent)}
+    .revrow .bt span:hover{background:var(--glass-2,rgba(255,255,255,.05))}
+    .revrow img{width:20px;height:20px;border-radius:50%;vertical-align:middle;margin-right:6px}
+    #wl{position:fixed;inset:0;z-index:90;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 30%,color-mix(in oklch,var(--accent) 10%,transparent),transparent 60%),var(--bg,#0b0d0c)}
+    #wl .card{max-width:440px;padding:32px;border:1px solid var(--line-2);border-radius:18px;background:var(--glass);text-align:center}
+    #wl h2{margin:14px 0 8px;font-size:24px;letter-spacing:-.02em}
+    #wl p{color:var(--fg-3);font-size:14px;line-height:1.55;margin:0 0 18px}
+    #wl .av{width:56px;height:56px;border-radius:50%;margin:0 auto;overflow:hidden;border:2px solid color-mix(in oklch,var(--accent) 50%,transparent);display:grid;place-items:center;font-weight:600}
+    #wl .av img{width:100%;height:100%}
+    #wl button{background:var(--accent);color:#04130e;border:0;border-radius:10px;padding:10px 18px;font-weight:600;cursor:pointer}
+    #wl a{display:block;margin-top:14px;color:var(--fg-4);font-size:12.5px;cursor:pointer}
     .ghrow{display:flex;align-items:center;gap:8px;padding:7px 9px;border:1px solid var(--line);border-radius:9px;background:var(--glass);margin-bottom:4px;font-size:12px;color:var(--fg-2)}
     .ghrow .nm{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
     .ghrow .lk{font:500 9px var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--fg-5)}
@@ -362,7 +380,9 @@
       box-shadow:0 0 0 1px color-mix(in oklch,var(--c) 60%,transparent)}
     .acard.act .ao{box-shadow:0 0 0 1px var(--c),0 0 14px var(--c);animation:pz 2s ease-in-out infinite}
     .acard .ax{flex:1;min-width:0}
-    .acard .ax b{font-size:12.5px;display:block}
+    .acard .ax b{font-size:12.5px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .acard .abdg{display:flex;flex-direction:column;align-items:flex-end;gap:4px;flex:none}
+    .acard .abdg>span{text-align:center;min-width:52px}
     .acard .ax small{display:block;color:var(--fg-4);font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
     .accb{font:600 8.5px var(--mono);text-transform:uppercase;letter-spacing:.08em;border-radius:10px;padding:1px 7px;flex:none;border:1px solid}
     .accb.r{color:var(--blue);border-color:color-mix(in oklch,var(--blue) 40%,transparent)}
@@ -387,9 +407,8 @@
     <header class="bar">
       <div class="brand"><span class="brand-mark">M</span> Maideon <em data-t>· kontrollrommet</em></div>
       <div class="bar-right">
-        <div class="meter" id="tokenMeter" title="Token / budsjett" data-t-title>
-          <span class="pulse" id="tokenDot"></span> TOKENS
-          <span class="track"><i id="tokenBar" style="width:60%"></i></span>
+        <div class="meter" id="tokenMeter">
+          <span class="pulse" id="tokenDot"></span> TOKENS <b id="tokenNum" style="font:600 11px var(--mono);color:var(--fg-2);letter-spacing:0">–</b> <small style="color:var(--fg-5)" data-t>5 t</small>
         </div>
         <div class="meter" id="localMeter"><span class="pulse off"></span> <span data-t>LOKAL</span></div>
         <span id="langSw"></span>
@@ -409,6 +428,7 @@
         <div class="ptree" id="ptree"><div class="loading" data-t>Laster …</div></div>
         <div class="ghsec" id="ghSec"></div>
         <div class="ghsec" id="localSec"></div>
+        <div class="ghsec revsec" id="revSec"></div>
       </aside>
 
       <!-- CENTER: stage (playbook / detail) + prompt -->
@@ -477,7 +497,7 @@
 
     async function load(){
       let d;
-      try{ d = await (await fetch('/api/all')).json(); }
+      try{ const r = await fetch('/api/all'); d = await r.json(); if(r.status===403 && d.waitlist) return showWaitlist(d); }
       catch(e){ $('#ptree').innerHTML='<div class="loading">'+T('Fant ingen server. Start Maideon lokalt.')+'</div>'; return; }
       DATA = d;
       await loadProviders();
@@ -488,9 +508,13 @@
       $('#who').title = me ? T('Innlogget via {p} — klikk for å logge ut',{p:me.provider==='github'?'GitHub':me.provider}) : T('Gjest — klikk for å gå til innlogging');
 
       const b = d.budget||{}; const spent=b.spentUsd||0, cap=b.capUsd||0;
-      const frac = cap? Math.max(0, 1-spent/cap):0.6;
-      $('#tokenBar').style.width = Math.round(frac*100)+'%';
-      if(d.tokenFreeze?.frozen){ $('#tokenDot').classList.add('off'); }
+      // Ekte tall: tokens brukt av Maideons Claude-kjøringer siste 5 timer (fra CLI-ens usage).
+      const tu=d.tokenUse||{}; const fmt=n=>n>=1e6?(n/1e6).toFixed(1)+'M':n>=1e3?Math.round(n/1e3)+'k':String(n||0);
+      $('#tokenNum').textContent = fmt(tu.total);
+      $('#tokenDot').classList.toggle('off', !!d.tokenFreeze?.frozen);
+      $('#tokenMeter').title = (d.tokenFreeze?.frozen?T('Frosset: Claude sa at grensen er nådd. Starter igjen av seg selv.')+'\n':'')
+        + T('Tokens brukt av Maideon-agentene siste 5 timer: {inn} inn ({cr} fra cache), {out} ut, {n} kjøringer.',{inn:fmt((tu.in||0)+(tu.cacheWrite||0)+(tu.cacheRead||0)),cr:fmt(tu.cacheRead),out:fmt(tu.out),n:tu.runs||0})
+        + '\n' + T('Claude oppgir ikke abonnementsgrensen, og annen Claude-bruk på maskinen telles ikke her.');
       $('#budgetFoot').textContent = cap? `$${spent.toFixed(2)} / $${cap}` : T('budsjett ok');
       const lm = d.localModel;
       if(lm){
@@ -517,6 +541,48 @@
       renderSimTab();
       renderGitHub();
       renderLocal();
+      renderReview();
+    }
+
+    // Venteliste: innlogget, men eieren har ikke godkjent kontoen ennå.
+    function showWaitlist(w){
+      if($('#wl')) return;
+      const u=w.user||{}, denied=w.access==='denied';
+      const el=document.createElement('div'); el.id='wl';
+      el.innerHTML=`<div class="card"><div class="av">${u.avatar?`<img src="${esc(u.avatar)}" alt="">`:esc(initials(u.name||u.login||'?'))}</div>
+        <h2>${denied?T('Ingen tilgang'):T('Du står på ventelista')}</h2>
+        <p>${denied?T('Eieren av denne Maideon-installasjonen har ikke gitt {login} tilgang.',{login:esc(u.login||u.name||'')})
+          :T('Hei {login}! Eieren har fått beskjed og slipper deg inn når kontoen er godkjent. Siden oppdaterer seg selv.',{login:esc(u.login||u.name||'')})}</p>
+        ${denied?'':`<button id="wlCheck">${T('Sjekk igjen')}</button>`}
+        <a id="wlOut">${T('Logg ut')}</a></div>`;
+      document.body.appendChild(el);
+      $('#wlOut').addEventListener('click',async()=>{ await fetch('/auth/logout',{method:'POST'}); location.href='/landing.html'; });
+      const check=async()=>{ try{ const r=await (await fetch('/api/me')).json(); if(r.access==='approved'||r.access==='owner') location.reload(); }catch(e){} };
+      $('#wlCheck')?.addEventListener('click',check);
+      if(!denied) setInterval(check,15000);
+    }
+
+    // Til godkjenning: nye brukere (eier) + funn i hukommelsen (karantene / motsigelser).
+    async function renderReview(){
+      const el=$('#revSec'); if(!el) return;
+      let r; try{ r=await (await fetch('/api/review')).json(); }catch(e){ return; }
+      const users=r.users||[], mem=r.memory||[];
+      if(!users.length && !mem.length){ el.innerHTML=''; return; }
+      const agentName=id=>(DATA?.agents||[]).find(a=>a.id===id)?.name||id;
+      el.innerHTML=`<div class="sec-h"><span class="t">${T('Til godkjenning')} · ${users.length+mem.length}</span></div>`
+        + users.map(u=>`<div class="revrow"><span class="tg u">${T('ny bruker')}</span><div>${u.avatar?`<img src="${esc(u.avatar)}" alt="">`:''}<b>${esc(u.login||u.name||u.key)}</b> <small class="muted">${esc(u.provider||'')}</small></div>
+            <div class="bt"><span class="ok" data-u="${esc(u.key)}" data-s="approved">${T('Godkjenn')}</span><span data-u="${esc(u.key)}" data-s="denied">${T('Avvis')}</span></div></div>`).join('')
+        + mem.map(m=>m.kind==='karantene'
+          ? `<div class="revrow"><span class="tg">${T('karantene · fra ukjent kilde')}</span><div>${esc(m.summary)}</div><small class="muted">${esc(agentName(m.agentId))} · ${esc(m.at.slice(0,10))}</small>
+              <div class="bt"><span class="ok" data-a="${esc(m.agentId)}" data-m="${esc(m.id)}" data-x="approve">${T('Godkjenn som grunnlag')}</span><span data-a="${esc(m.agentId)}" data-m="${esc(m.id)}" data-x="reject">${T('Forkast')}</span></div></div>`
+          : `<div class="revrow"><span class="tg">${T('motsigelse')}</span><div>${esc(m.summary)}</div><div class="vs">${T('mot eldre funn')} (${esc(m.other.at.slice(0,10))}): ${esc(m.other.summary)}</div><small class="muted">${esc(agentName(m.agentId))}</small>
+              <div class="bt"><span class="ok" data-a="${esc(m.agentId)}" data-m="${esc(m.id)}" data-x="keep-new">${T('Det nye stemmer')}</span><span data-a="${esc(m.agentId)}" data-m="${esc(m.id)}" data-x="keep-old">${T('Det gamle stemmer')}</span><span data-a="${esc(m.agentId)}" data-m="${esc(m.id)}" data-x="both">${T('Begge gjelder')}</span></div></div>`).join('');
+      el.querySelectorAll('[data-u]').forEach(b=>b.addEventListener('click',async()=>{
+        await fetch('/api/access/'+encodeURIComponent(b.dataset.u),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({status:b.dataset.s})});
+        toast(b.dataset.s==='approved'?T('Godkjent — brukeren kommer inn neste gang siden lastes.'):T('Avvist.')); renderReview(); }));
+      el.querySelectorAll('[data-m]').forEach(b=>b.addEventListener('click',async()=>{
+        await fetch(`/api/memory/${b.dataset.a}/${b.dataset.m}`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:b.dataset.x})});
+        toast(T('Lagret i hukommelsen.')); renderReview(); }));
     }
 
     function agentsWorking(agents, events){
@@ -949,7 +1015,7 @@
         const what = act ? (a.state?.activity||T('i bruk nå …')) : st==='needs_human' ? T('venter på svar fra deg') : st==='error' ? T('feilet sist') : (steps ? T('steg: {s}',{s:steps}) : (a.role||T('ikke i bruk')));
         return `<div class="acard ${act?'act':''}" data-role="${esc(a.id)}" title="${T('Se hva {name} gjør i playbooken',{name:esc(a.name)})}" style="--c:${a.color||'var(--accent)'}"><span class="ao"></span>
           <div class="ax"><b>${esc(a.name)}</b><small>${esc(what)}</small></div>
-          ${accBadge(a)}<span class="ap" style="color:${PROV_C[prov]||'var(--fg-4)'}">${PROV_N[prov]||prov}</span></div>`;
+          <span class="abdg">${accBadge(a)}<span class="ap" style="color:${PROV_C[prov]||'var(--fg-4)'}">${PROV_N[prov]||prov}</span></span></div>`;
       }).join('') || '<div class="muted">'+T('Ingen roller.')+'</div>';
     }
 
@@ -1056,7 +1122,13 @@
         if(isHere && !reduce){ ctx.globalAlpha=.35+.25*Math.sin(t*3); ctx.beginPath(); ctx.arc(nd.x,nd.y,r+9+3*Math.sin(t*3),0,Math.PI*2); ctx.stroke(); ctx.globalAlpha=1; }
         ctx.font='500 9.5px "Geist Mono",monospace'; ctx.fillStyle=isHere?'#f6f4f2':FG5;
         ctx.fillText(String(nd.n), nd.x, nd.y+r+16);
+      }
+      // Etiketten for steget vi står på tegnes til slutt, så den ligger OVER nabostegenes tall.
+      for(const nd of steps){
+        const isHere=here&&nd.id===here.id;
         if(isHere){
+          const col = nd.state==='done'?ACC: nd.state==='doing'?WARN: nd.state==='blocked'?BAD: 'rgba(246,244,242,.35)';
+          const r = 9;
           const label=nd.title.length>34?nd.title.slice(0,33)+'…':nd.title;
           ctx.font='600 11.5px Geist,sans-serif'; const tw=ctx.measureText(label).width+18;
           const lx=Math.min(Math.max(nd.x,tw/2+8),w-tw/2-8), ly=nd.y+r+38;   // under steget — agenten står over det
@@ -1098,7 +1170,9 @@
       const label = tgt.mode==='work' ? T('Agenten · som {role}',{role:roleName(A.primary)})+(A.busy.length>1?` +${A.busy.length-1}`:'')
         : tgt.mode==='need' ? T('Agenten · venter på deg') : tgt.mode==='error' ? T('Agenten · feilet sist') : SIM.pick==='new' ? T('Agenten · klar når du er') : T('Agenten · hviler');
       ctx.font='500 10.5px Geist,sans-serif'; ctx.textAlign='center'; ctx.fillStyle=active?'#f6f4f2':'#b4b1af';
-      ctx.fillText(label, x, tgt.mode==='need' ? y+r+30 : y-r-18);
+      // Hold navnelappen inne i lerretet (agenten står ofte helt til venstre på steg 1).
+      const lw=ctx.measureText(label).width, cw=ctx.canvas.clientWidth||ctx.canvas.width;
+      ctx.fillText(label, Math.min(Math.max(x, lw/2+10), cw-lw/2-10), tgt.mode==='need' ? y+r+30 : y-r-18);
       const hover = Math.hypot((SIM.mx??-999)-x,(SIM.my??-999)-y)<r+10 ? {x,y,r,A} : null;
 
       const tip=$('#simTip');
@@ -1342,6 +1416,7 @@
       es.onmessage=(m)=>{ let e; try{ e=JSON.parse(m.data); }catch{ return; }
         const ag=(DATA?.agents||[]);
         if(e.type==='agent'){ const a=ag.find(x=>x.id===e.payload?.id); if(a){ a.state={...(a.state||{}), ...e.payload, running: e.payload.status==='working'}; renderSimTab(); } }
+        else if(e.type==='access'||e.type==='review'){ renderReview(); }
         else if(e.type==='activity'){ const a=ag.find(x=>x.id===e.payload?.agentId); if(a){ a.state={...(a.state||{}), status:'working', activity:e.payload.activity, running:true}; renderSimTab(); } }
       };
     }catch(e){}
