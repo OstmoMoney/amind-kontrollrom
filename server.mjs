@@ -13,7 +13,7 @@ import { runDoctor } from './lib/doctor.mjs';
 import { runDriver } from './lib/driver.mjs';
 import { tickLocalModel, localModelStatus, detectOllama } from './lib/localmodel.mjs';
 import { handleAuth, currentUser, createSession } from './lib/auth.mjs';
-import { admit, accessOf, isOwner, decide, byToken, listAccess } from './lib/access.mjs';
+import { admit, accessOf, isOwner, decide, byToken, listAccess, mailOwner } from './lib/access.mjs';
 import { ghUser, ghLoginStart, ghLoginStatus, ghRepos, ghClone, localClones, guessTemplate, localFolders, readRemote, ghPublish } from './lib/github.mjs';
 import { providersStatus, setProvider } from './lib/providers.mjs';
 import { ensureContext, listContext } from './lib/context.mjs';
@@ -322,6 +322,9 @@ const server = http.createServer(async (req, res) => {
         list.push({ email, how: String(b.how || '').slice(0, 500), at: new Date().toISOString() });
         saveJson('waitlist.json', list);
         logEvent({ kind: 'info', text: `Venteliste: ${email} meldte seg på.` });
+        const e = (t) => String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+        mailOwner(`Maideon: ${email} vil på ventelista`, `<p><b>${e(email)}</b> meldte seg på ventelista.</p>${b.how ? `<p style="color:#666">Hvordan de fant oss: ${e(String(b.how).slice(0, 500))}</p>` : ''}<p style="color:#888;font-size:12px">${list.length} på lista totalt.</p>`)
+          .catch((err) => logEvent({ kind: 'error', text: 'Venteliste-e-post feilet: ' + err.message }));
       }
       return json(res, 200, { ok: true, count: list.length });
     }
