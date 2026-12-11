@@ -5,12 +5,15 @@
     "cat": "Agenter & løkker",
     "what": "Lager kommandolinje-grensesnitt av vanlige programmer (Blender, GIMP, LibreOffice …) så agenter kan styre dem med JSON i stedet for å klikke.",
     "when": "Når en agent skal jobbe i et program med GUI — særlig Blender.",
-    "install": "/plugin marketplace add HKUDS/CLI-Anything",
+    "install": "Innebygd i Maideon. Ingenting å installere.",
     "cost": "gratis",
     "costNote": "Åpen kildekode. Du betaler bare tokens for agenten som bruker den.",
     "verdict": "bruk",
     "link": "https://github.com/HKUDS/CLI-Anything",
-    "note": "Lisens er oppgitt ulikt (MIT i README, Apache-2.0 i LICENSE)."
+    "note": "Ligger i skills/cli-anything.",
+    "kind": "innebygd",
+    "skill": "cli-anything",
+    "team": "Automatisering"
   },
   {
     "id": "ralph",
@@ -23,7 +26,8 @@
     "costNote": "Gratis plugin, men kan brenne mye tokens. Sett maks runder.",
     "verdict": "prøv",
     "link": "https://www.aihero.dev/tips-for-ai-coding-with-ralph-wiggum",
-    "note": ""
+    "note": "",
+    "kind": "valgfri"
   },
   {
     "id": "ecc",
@@ -36,7 +40,8 @@
     "costNote": "MIT.",
     "verdict": "kanskje",
     "link": "https://github.com/affaan-m/ECC",
-    "note": "Bare installer fra affaan-m/ECC. Prosjektet advarer selv om at kopier kan inneholde skadevare."
+    "note": "Bare installer fra affaan-m/ECC. Prosjektet advarer selv om at kopier kan inneholde skadevare.",
+    "kind": "valgfri"
   },
   {
     "id": "herdr",
@@ -49,7 +54,8 @@
     "costNote": "",
     "verdict": "prøv",
     "link": "https://github.com/ogulcancelik/herdr",
-    "note": "Maideon 2.0 kan senere lese status fra socket-API-et."
+    "note": "Maideon 2.0 kan senere lese status fra socket-API-et.",
+    "kind": "valgfri"
   },
   {
     "id": "mcpfs",
@@ -62,7 +68,8 @@
     "costNote": "Apache-2.0.",
     "verdict": "kanskje",
     "link": "https://github.com/openai/mcpfs",
-    "note": "Utviklerdemo, ikke klar for produksjon. Bare Linux (FUSE/virtio-fs) — kjører ikke på Windows-PC-en din, men på en VPS."
+    "note": "Utviklerdemo, ikke klar for produksjon. Bare Linux (FUSE/virtio-fs) — kjører ikke på Windows-PC-en din, men på en VPS.",
+    "kind": "valgfri"
   },
   {
     "id": "nemotron",
@@ -75,7 +82,8 @@
     "costNote": "Billig via API (NVIDIA build, Vercel m.fl.). Kan ikke kjøres lokalt på din PC.",
     "verdict": "kanskje",
     "link": "https://build.nvidia.com/nvidia/nemotron-3-ultra-550b-a55b/modelcard",
-    "note": ""
+    "note": "",
+    "kind": "valgfri"
   },
   {
     "id": "opencode",
@@ -88,7 +96,8 @@
     "costNote": "Programmet er gratis, modellen koster.",
     "verdict": "kanskje",
     "link": "https://opencode.ai",
-    "note": ""
+    "note": "",
+    "kind": "valgfri"
   },
   {
     "id": "omniroute",
@@ -101,33 +110,24 @@
     "costNote": "",
     "verdict": "kanskje",
     "link": "https://github.com/diegosouzapw/OmniRoute",
-    "note": "Ikke send Claude-abonnementet ditt gjennom tredjepartsproxyer. Bruk den bare med vanlige API-nøkler."
-  },
-  {
-    "id": "find-skills",
-    "name": "find-skills",
-    "cat": "Skills",
-    "what": "Den mest installerte skillen. Finner og installerer andre skills fra skills.sh.",
-    "when": "Når du lurer på om det finnes en skill for noe.",
-    "install": "npx skills add https://github.com/vercel-labs/skills --skill find-skills",
-    "cost": "gratis",
-    "costNote": "",
-    "verdict": "bruk",
-    "link": "https://github.com/vercel-labs/skills",
-    "note": ""
+    "note": "Ikke send Claude-abonnementet ditt gjennom tredjepartsproxyer. Bruk den bare med vanlige API-nøkler.",
+    "kind": "valgfri"
   },
   {
     "id": "emil-skills",
-    "name": "emilkowalski/skills (apple-design m.fl.)",
+    "name": "Emil Kowalski: animasjon og design",
     "cat": "Design",
     "what": "Animasjon og Apple-prinsipper for nettet: fjærer, avbrytbare overganger, materialer, typografi.",
     "when": "UI-arbeid der bevegelsen skal kjennes riktig.",
-    "install": "npx skills@latest add emilkowalski/skills",
+    "install": "Innebygd i Maideon. Ingenting å installere.",
     "cost": "gratis",
     "costNote": "MIT.",
     "verdict": "bruk",
     "link": "https://github.com/emilkowalski/skills",
-    "note": ""
+    "note": "Ligger i skills/emil-skills.",
+    "kind": "innebygd",
+    "skill": "emil-skills",
+    "team": "Design"
   },
   {
     "id": "hallmark",
@@ -135,12 +135,15 @@
     "cat": "Design",
     "what": "Design-skill som unngår generisk KI-design. 57-punkts «slop-test».",
     "when": "Nye landingssider og UI der du vil unngå malpreg.",
-    "install": "npx skills add nexu-io/open-design --skill hallmark --agent claude-code",
+    "install": "Innebygd i Maideon. Ingenting å installere.",
     "cost": "gratis",
     "costNote": "Drives av Together AI — sjekk om det trengs nøkkel.",
     "verdict": "prøv",
     "link": "https://github.com/nutlope/hallmark",
-    "note": "To ulike repoer oppgis (nutlope og nexu-io). Sjekk hvilket som er offisielt før du installerer."
+    "note": "Ligger i skills/hallmark.",
+    "kind": "innebygd",
+    "skill": "hallmark",
+    "team": "Design"
   },
   {
     "id": "21st",
@@ -148,51 +151,54 @@
     "cat": "Design",
     "what": "Genererer UI-komponenter via MCP.",
     "when": "Rask komponentskisse.",
-    "install": "https://21st.dev/magic",
+    "install": "Krever konto. Huk av i panelet og følg «Koble til».",
     "cost": "delvis",
     "costNote": "Gratis kvote, deretter betalt. Ikke sjekket i dag.",
     "verdict": "kanskje",
     "link": "https://21st.dev",
-    "note": "Ikke verifisert i researchen."
+    "note": "Ikke verifisert i researchen.",
+    "kind": "konto",
+    "connect": {
+      "url": "https://21st.dev/magic",
+      "steps": [
+        "Lag konto eller logg inn hos 21st.dev.",
+        "Åpne Claude → Innstillinger → Connectors, og koble til 21st.dev der.",
+        "Innloggingen ligger hos Claude. Maideon lagrer den aldri."
+      ]
+    },
+    "team": "Design"
   },
   {
     "id": "design-inspirasjon",
-    "name": "design-inspirasjon (din skill)",
+    "name": "design-inspirasjon",
     "cat": "Design",
-    "what": "Din egen skill med seks referansesider (Casberry, Manus, daisyUI, coss, Bklit, Anime.js).",
+    "what": "Peker til designbiblioteket: regler og ferdige eksempler fra ti designkilder.",
     "when": "ALLTID ved UI-bygging — dette er hovedkilden for UI-referanser og stil (ui-ref-standarden).",
-    "install": "Installert i ~/.claude/skills",
+    "install": "Innebygd i Maideon. Ingenting å installere.",
     "cost": "gratis",
     "costNote": "",
     "verdict": "har",
     "link": "",
-    "note": ""
-  },
-  {
-    "id": "brag",
-    "name": "brag / brag-slim",
-    "cat": "Media",
-    "what": "Gjør et prosjekt eller en nettside om til en kort lanseringsvideo med musikk.",
-    "when": "Når noe er ferdig og skal vises frem — f.eks. Buzzed.",
-    "install": "Installert. Skriv /brag i et prosjekt.",
-    "cost": "gratis",
-    "costNote": "",
-    "verdict": "har",
-    "link": "",
-    "note": ""
+    "note": "Ligger i skills/design-inspirasjon.",
+    "kind": "innebygd",
+    "skill": "design-inspirasjon",
+    "team": "Design"
   },
   {
     "id": "playwright",
-    "name": "Playwright-plugin",
+    "name": "Playwright (nettlesertest)",
     "cat": "Testing",
     "what": "Nettlesertesting og klikk-gjennom av nettsider.",
     "when": "Teste web-eksporten av Buzzed, nettsider, Maideon selv.",
-    "install": "/plugin install playwright@claude-plugins-official",
+    "install": "Innebygd i Maideon. Ingenting å installere.",
     "cost": "gratis",
     "costNote": "",
     "verdict": "bruk",
     "link": "https://github.com/microsoft/playwright-mcp",
-    "note": ""
+    "note": "Kjøres ved behov med npx. Ingenting installeres på forhånd.",
+    "kind": "innebygd",
+    "skill": "playwright",
+    "team": "Kontor"
   },
   {
     "id": "mobile-agent-testers",
@@ -205,7 +211,8 @@
     "costNote": "Gratis repo, men Actions-minutter (særlig macOS) og tokens koster.",
     "verdict": "prøv",
     "link": "https://github.com/pierridotite/mobile-agent-testers",
-    "note": "Lite prosjekt (~32 stjerner)."
+    "note": "Lite prosjekt (~32 stjerner).",
+    "kind": "valgfri"
   },
   {
     "id": "junie",
@@ -218,7 +225,8 @@
     "costNote": "$10–30/mnd i kreditter.",
     "verdict": "dropp",
     "link": "https://junie.jetbrains.com",
-    "note": "Overlapper med Claude Code + Playwright."
+    "note": "Overlapper med Claude Code + Playwright.",
+    "kind": "valgfri"
   },
   {
     "id": "headroom",
@@ -231,20 +239,24 @@
     "costNote": "Lover 60–95 % færre tokens. Uavhengig måling: ~47 % på vanlig kode.",
     "verdict": "prøv",
     "link": "https://github.com/chopratejas/headroom",
-    "note": "Flere kopier finnes — bruk chopratejas eller headroomlabs-ai."
+    "note": "Flere kopier finnes — bruk chopratejas eller headroomlabs-ai.",
+    "kind": "valgfri"
   },
   {
     "id": "llm-wiki",
-    "name": "llm-wiki (Karpathy)",
+    "name": "llm-wiki",
     "cat": "Kontekst & minne",
     "what": "KI-en vedlikeholder en markdown-wiki: index, logg, lenker, lint mot motsigelser.",
     "when": "Brukt i Maideon 2.0: Bibliotekaren skriver i wiki/.",
-    "install": "Mønster, ikke pakke. Se gisten.",
+    "install": "Innebygd i Maideon. Ingenting å installere.",
     "cost": "gratis",
     "costNote": "",
     "verdict": "har",
     "link": "https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f",
-    "note": ""
+    "note": "Ligger i skills/llm-wiki.",
+    "kind": "innebygd",
+    "skill": "llm-wiki",
+    "team": "Kontor"
   },
   {
     "id": "cognee",
@@ -257,7 +269,8 @@
     "costNote": "Selvhostet. Mer drift enn wikien.",
     "verdict": "kanskje",
     "link": "https://github.com/topoteretes/cognee",
-    "note": ""
+    "note": "",
+    "kind": "valgfri"
   },
   {
     "id": "lifeos",
@@ -270,7 +283,8 @@
     "costNote": "",
     "verdict": "kanskje",
     "link": "https://github.com/danielmiessler/LifeOS",
-    "note": "Installeres i ~/.claude — ta backup først."
+    "note": "Installeres i ~/.claude — ta backup først.",
+    "kind": "valgfri"
   },
   {
     "id": "humanizer",
@@ -278,12 +292,15 @@
     "cat": "Skrive & markedsføring",
     "what": "Fjerner typisk KI-språk fra tekst (basert på Wikipedias «Signs of AI writing»).",
     "when": "E-poster fra agentene, butikktekster, innlegg.",
-    "install": "git clone https://github.com/blader/humanizer.git ~/.claude/skills/humanizer",
+    "install": "Innebygd i Maideon. Ingenting å installere.",
     "cost": "gratis",
     "costNote": "MIT.",
     "verdict": "har",
     "link": "https://github.com/blader/humanizer",
-    "note": "Installert i ~/.claude/skills/humanizer."
+    "note": "Ligger i skills/humanizer.",
+    "kind": "innebygd",
+    "skill": "humanizer",
+    "team": "Markedsføring"
   },
   {
     "id": "unslop",
@@ -291,25 +308,31 @@
     "cat": "Skrive & markedsføring",
     "what": "Gjennomgang som finner og fjerner «slop» i tekst og kode.",
     "when": "Før noe publiseres.",
-    "install": "Se README (klon + symlink til ~/.claude/skills)",
+    "install": "Innebygd i Maideon. Ingenting å installere.",
     "cost": "gratis",
     "costNote": "",
     "verdict": "prøv",
     "link": "https://github.com/theclaymethod/unslop",
-    "note": "Flere repoer heter unslop. Velg én — ikke installer både humanizer, unslop og stop-slop."
+    "note": "Ligger i skills/unslop.",
+    "kind": "innebygd",
+    "skill": "unslop",
+    "team": "Markedsføring"
   },
   {
     "id": "marketingskills",
-    "name": "marketingskills (Corey Haines)",
+    "name": "marketingskills",
     "cat": "Skrive & markedsføring",
     "what": "CRO, copywriting, SEO, analyse og vekst.",
     "when": "App Store-tekst og lansering av Buzzed.",
-    "install": "/plugin marketplace add coreyhaines31/marketingskills  →  /plugin install marketing-skills",
+    "install": "Innebygd i Maideon. Ingenting å installere.",
     "cost": "gratis",
     "costNote": "",
     "verdict": "har",
     "link": "https://github.com/coreyhaines31/marketingskills",
-    "note": "Hele plugin-en installert (alle 55 skills + auto-oppdatering) via /plugin install marketing-skills."
+    "note": "Ligger i skills/marketingskills.",
+    "kind": "innebygd",
+    "skill": "marketingskills",
+    "team": "Markedsføring"
   },
   {
     "id": "chatterbox",
@@ -322,7 +345,8 @@
     "costNote": "MIT. Gratis lokalt, men tregt på din PC (CPU). Alternativ: kjør på en leid GPU per gang.",
     "verdict": "prøv",
     "link": "https://github.com/resemble-ai/chatterbox",
-    "note": "All lyd får et usynlig vannmerke (Perth)."
+    "note": "All lyd får et usynlig vannmerke (Perth).",
+    "kind": "valgfri"
   },
   {
     "id": "handy",
@@ -335,7 +359,8 @@
     "costNote": "MIT, alt lokalt.",
     "verdict": "bruk",
     "link": "https://github.com/cjpais/Handy",
-    "note": "Velg Whisper-modell for norsk."
+    "note": "Velg Whisper-modell for norsk.",
+    "kind": "valgfri"
   },
   {
     "id": "open-higgsfield",
@@ -348,7 +373,8 @@
     "costNote": "Programmet er gratis, men genereringen går via Muapi.ai med betalt API-nøkkel. Altså IKKE gratis.",
     "verdict": "usikker",
     "link": "https://github.com/Anil-matcha/Open-Higgsfield-AI",
-    "note": "Se «Usikre / mangler lenke» for ekte gratis-alternativer."
+    "note": "Se «Usikre / mangler lenke» for ekte gratis-alternativer.",
+    "kind": "valgfri"
   },
   {
     "id": "higgsfield",
@@ -356,12 +382,22 @@
     "cat": "Media",
     "what": "Bilde, video, lyd og 3D. Koblet til Claude allerede.",
     "when": "Reklamebilder og video for Buzzed.",
-    "install": "Koblet til",
+    "install": "Krever konto. Huk av i panelet og følg «Koble til».",
     "cost": "betalt",
     "costNote": "Kreditter.",
     "verdict": "har",
     "link": "https://higgsfield.ai",
-    "note": ""
+    "note": "",
+    "kind": "konto",
+    "connect": {
+      "url": "https://higgsfield.ai",
+      "steps": [
+        "Lag konto eller logg inn hos Higgsfield.",
+        "Åpne Claude → Innstillinger → Connectors, og koble til Higgsfield der.",
+        "Innloggingen ligger hos Claude. Maideon lagrer den aldri."
+      ]
+    },
+    "team": "Sosiale medier"
   },
   {
     "id": "nomad",
@@ -374,7 +410,8 @@
     "costNote": "Apache 2.0. Krever kraftig maskin og mye disk (Wikipedia ~100 GB).",
     "verdict": "kanskje",
     "link": "https://github.com/Crosstalk-Solutions/project-nomad",
-    "note": ""
+    "note": "",
+    "kind": "valgfri"
   },
   {
     "id": "n8n",
@@ -387,7 +424,9 @@
     "costNote": "Gratis selvhostet, betalt sky.",
     "verdict": "kanskje",
     "link": "https://n8n.io",
-    "note": "Maideon 2.0 gjør det meste av dette selv. Usikker på hvilken «n8n-node» du mente."
+    "note": "Maideon 2.0 gjør det meste av dette selv. Usikker på hvilken «n8n-node» du mente.",
+    "kind": "valgfri",
+    "team": "Automatisering"
   },
   {
     "id": "vps",
@@ -395,12 +434,22 @@
     "cat": "Infrastruktur",
     "what": "En server som alltid står på, så agentene ikke trenger PC-en din.",
     "when": "Når du vil at agentene skal jobbe mens PC-en er av.",
-    "install": "Oracle Cloud Always Free (har du i registeret) eller Hetzner",
+    "install": "Krever konto. Huk av i panelet og følg «Koble til».",
     "cost": "delvis",
     "costNote": "Oracle: gratis. Hetzner: ca. €5–10/mnd + snapshots (~20 % av serverprisen).",
     "verdict": "prøv",
     "link": "https://www.oracle.com/cloud/free/",
-    "note": "Alternativ uten server: Claude Codes /schedule (sky)."
+    "note": "Alternativ uten server: Claude Codes /schedule (sky).",
+    "kind": "konto",
+    "connect": {
+      "url": "https://www.oracle.com/cloud/free/",
+      "steps": [
+        "Lag konto hos en serverleverandør (Oracle Cloud har en gratis variant, Hetzner er billig).",
+        "Opprett serveren selv. Maideon oppretter aldri kontoer eller betaler for noe.",
+        "Si fra til agenten hvilken adresse serveren har når den skal brukes."
+      ]
+    },
+    "team": "Automatisering"
   },
   {
     "id": "backups",
@@ -408,12 +457,14 @@
     "cat": "Infrastruktur",
     "what": "Git for all kode, automatisk commit av data, og snapshots av VPS-en.",
     "when": "Alltid.",
-    "install": "Maideon har backup.ts fra før. Maideon 2.0: legg data/ i et privat repo.",
+    "install": "Innebygd i Maideon. Ingenting å installere.",
     "cost": "gratis",
     "costNote": "",
     "verdict": "bruk",
     "link": "",
-    "note": ""
+    "note": "Innebygd: Maideon bruker Git for kode og data.",
+    "kind": "innebygd",
+    "team": "Kontor"
   },
   {
     "id": "blender-agents",
@@ -426,7 +477,8 @@
     "costNote": "",
     "verdict": "kanskje",
     "link": "https://github.com/threedle/ll3m",
-    "note": "«BLA» fant jeg ikke — se usikker-lista."
+    "note": "«BLA» fant jeg ikke — se usikker-lista.",
+    "kind": "valgfri"
   },
   {
     "id": "astryx",
@@ -439,7 +491,8 @@
     "costNote": "",
     "verdict": "prøv",
     "link": "https://claudemarketplaces.com/plugins/meta-astryx",
-    "note": "Bekreftet av Trym = det han mente med «Astrix»."
+    "note": "Bekreftet av Trym = det han mente med «Astrix».",
+    "kind": "valgfri"
   },
   {
     "id": "peekly",
@@ -447,12 +500,21 @@
     "cat": "Validering & marked",
     "what": "App-markedsanalyse: nedlastinger, inntekter, paywalls og annonsebibliotek for konkurrenter.",
     "when": "I validér-fasen, for å se om problemet er ekte og hva som alt finnes.",
-    "install": "",
+    "install": "Krever konto. Huk av i panelet og følg «Koble til».",
     "cost": "delvis",
     "costNote": "Gratis konto med begrenset tilgang, Pro låser opp alt.",
     "verdict": "prøv",
     "link": "https://alternativeto.net/software/peekly/about/",
-    "note": "Bekreft vendor-domenet før betaling."
+    "note": "Bekreft vendor-domenet før betaling.",
+    "kind": "konto",
+    "connect": {
+      "url": "https://alternativeto.net/software/peekly/about/",
+      "steps": [
+        "Lag konto eller logg inn hos Peekly i nettleseren.",
+        "Tjenesten har ikke en kobling agentene kan bruke direkte. Du slår opp der selv og limer inn det du finner."
+      ]
+    },
+    "team": "Research"
   },
   {
     "id": "appmagic",
@@ -460,11 +522,20 @@
     "cat": "Validering & marked",
     "what": "App-intelligens: topplister, nedlastinger og inntekter på tvers av App Store og Google Play.",
     "when": "Validér-fasen, markeds- og konkurrentoversikt.",
-    "install": "",
+    "install": "Krever konto. Huk av i panelet og følg «Koble til».",
     "cost": "delvis",
     "costNote": "Gratis søk, detaljer bak betaling.",
     "verdict": "prøv",
-    "link": "https://appmagic.rocks"
+    "link": "https://appmagic.rocks",
+    "kind": "konto",
+    "connect": {
+      "url": "https://appmagic.rocks",
+      "steps": [
+        "Lag konto eller logg inn hos AppMagic i nettleseren.",
+        "Tjenesten har ikke en kobling agentene kan bruke direkte. Du slår opp der selv og limer inn det du finner."
+      ]
+    },
+    "team": "Research"
   },
   {
     "id": "sensortower",
@@ -472,11 +543,20 @@
     "cat": "Validering & marked",
     "what": "Bransjestandard for app-markedsdata: nedlastinger, inntekter, ASO og annonser.",
     "when": "Validér-fasen når du vil ha de grundigste tallene.",
-    "install": "",
+    "install": "Krever konto. Huk av i panelet og følg «Koble til».",
     "cost": "betalt",
     "costNote": "Dyr; har begrensede gratisrapporter.",
     "verdict": "kanskje",
-    "link": "https://sensortower.com"
+    "link": "https://sensortower.com",
+    "kind": "konto",
+    "connect": {
+      "url": "https://sensortower.com",
+      "steps": [
+        "Lag konto eller logg inn hos Sensor Tower i nettleseren.",
+        "Tjenesten har ikke en kobling agentene kan bruke direkte. Du slår opp der selv og limer inn det du finner."
+      ]
+    },
+    "team": "Research"
   },
   {
     "id": "mobbin",
@@ -484,12 +564,22 @@
     "cat": "Design",
     "what": "Søkbart bibliotek av ekte app-skjermer og UI-flyter (onboarding, paywalls, feeds).",
     "when": "Supplement før design — MEN krever innlogging, ikke automatisk tilgjengelig for agenten. Bruk design-inspirasjon-skillen som hovedkilde.",
-    "install": "",
+    "install": "Krever konto. Huk av i panelet og følg «Koble til».",
     "cost": "delvis",
     "costNote": "Gratis med begrensning, Pro for full tilgang.",
     "verdict": "kanskje",
     "link": "https://mobbin.com",
-    "note": "Ikke auto-tilgjengelig (login). Agenten bruker design-inspirasjon + WebSearch i stedet."
+    "note": "Ikke auto-tilgjengelig (login). Agenten bruker design-inspirasjon + WebSearch i stedet.",
+    "kind": "konto",
+    "connect": {
+      "url": "https://mobbin.com",
+      "steps": [
+        "Lag konto eller logg inn hos Mobbin i nettleseren.",
+        "Tjenesten har ikke en kobling agentene kan bruke direkte. Du slår opp der selv og limer inn det du finner.",
+        "Maideon har en egen mønstersamling for app-flyter i designbiblioteket, som virker uten konto."
+      ]
+    },
+    "team": "Design"
   },
   {
     "id": "revenuecat",
@@ -497,11 +587,21 @@
     "cat": "Lansering",
     "what": "Håndterer abonnement og kjøp i app på tvers av App Store og Google Play med én SDK.",
     "when": "Lanseringsstacken — ekte betaling i stedet for simulert pro-lås.",
-    "install": "npm i react-native-purchases",
+    "install": "Krever konto. Huk av i panelet og følg «Koble til».",
     "cost": "delvis",
     "costNote": "Gratis opp til ca. $2,5k MTR/mnd, deretter prosent.",
     "verdict": "bruk",
-    "link": "https://www.revenuecat.com"
+    "link": "https://www.revenuecat.com",
+    "kind": "konto",
+    "connect": {
+      "url": "https://app.revenuecat.com",
+      "steps": [
+        "Lag konto eller logg inn hos RevenueCat.",
+        "Hent nøklene (offentlig SDK-nøkkel) fra kontoen. Start i testmodus.",
+        "Legg dem i prosjektets egen .env-fil. Maideon lagrer dem aldri."
+      ]
+    },
+    "team": "Lansering"
   },
   {
     "id": "posthog",
@@ -509,11 +609,21 @@
     "cat": "Lansering",
     "what": "Produktanalyse: hendelser, funnels, retention, feature flags og session replay.",
     "when": "Lanseringsstacken — se hva brukerne faktisk gjør.",
-    "install": "npm i posthog-react-native",
+    "install": "Krever konto. Huk av i panelet og følg «Koble til».",
     "cost": "delvis",
     "costNote": "Raus gratiskvote, betaler per hendelse over den.",
     "verdict": "bruk",
-    "link": "https://posthog.com"
+    "link": "https://posthog.com",
+    "kind": "konto",
+    "connect": {
+      "url": "https://posthog.com",
+      "steps": [
+        "Lag konto eller logg inn hos PostHog.",
+        "Hent nøklene (prosjektnøkkel) fra kontoen. Start i testmodus.",
+        "Legg dem i prosjektets egen .env-fil. Maideon lagrer dem aldri."
+      ]
+    },
+    "team": "Markedsføring"
   },
   {
     "id": "composio",
@@ -521,12 +631,25 @@
     "cat": "Infrastruktur",
     "what": "Kobler 1700+ apper (Instagram, Slack, Gmail, X ...) til AI via MCP. Agenten kan publisere/lese i apper.",
     "when": "Når en agent skal handle i en ekte app, f.eks. publisere mot Instagram ved lansering.",
-    "install": "MCP-server. Krever Composio-konto + OAuth per app du kobler.",
+    "install": "Krever konto. Huk av i panelet og følg «Koble til».",
     "cost": "delvis",
-    "costNote": "Gratis: 100K tool-calls/mnd, 1700+ apper. Egen OAuth gir full gratiskvote.",
+    "costNote": "MIT.",
     "verdict": "prøv",
     "link": "https://composio.dev",
-    "note": "KREVER Trym: konto + innlogging (OAuth) per app. Kan ikke kobles stille av agenten."
+    "note": "Ligger i skills/composio.",
+    "kind": "konto",
+    "connect": {
+      "url": "https://composio.dev",
+      "cmd": "composio login",
+      "steps": [
+        "Lag konto eller logg inn hos Composio.",
+        "Installer Composio sin CLI selv etter veiledningen på composio.dev, og kjør kommandoen under. Innloggingen ligger hos CLI-en.",
+        "Koble til hver app med composio link <app> og godkjenn i nettleseren. Maideon lagrer aldri nøkler."
+      ]
+    },
+    "team": "Automatisering",
+    "license": "MIT",
+    "skill": "composio"
   },
   {
     "id": "apify",
@@ -534,25 +657,38 @@
     "cat": "Validering & marked",
     "what": "57 000+ ferdige scrapere («Actors») for web-data. Katalogsøk er gratis uten konto.",
     "when": "Validér-fasen / markedsdata: scrape konkurrenter, anmeldelser, priser.",
-    "install": "Katalogsøk: GET api.apify.com/v2/store (gratis). Kjøring: konto + token.",
+    "install": "Krever konto. Huk av i panelet og følg «Koble til».",
     "cost": "delvis",
     "costNote": "Katalog gratis. Kjøring: $5 gratis kreditt/mnd, deretter betalt per actor.",
     "verdict": "prøv",
     "link": "https://apify.com/store",
-    "note": "Agenten kan søke katalogen fritt. Å KJØRE en actor krever Trym sin token."
+    "note": "Agenten kan søke katalogen fritt. Å KJØRE en actor krever Trym sin token.",
+    "kind": "konto",
+    "connect": {
+      "url": "https://console.apify.com",
+      "steps": [
+        "Lag konto eller logg inn hos Apify.",
+        "Åpne Claude → Innstillinger → Connectors, og koble til Apify der.",
+        "Innloggingen ligger hos Claude. Maideon lagrer den aldri."
+      ]
+    },
+    "team": "Research"
   },
   {
     "id": "seed",
-    "name": "Seed (11 skills)",
+    "name": "Seed (idé til finansiert)",
     "cat": "Validering & marked",
     "what": "11 Claude-skills idé→finansiert: seed-market, seed-scout, seed-investors, seed-closer, seed-deck, seed-plan, seed-model, seed-coach, seed-dataroom, seed-terms, seed-updates.",
     "when": "Validering + fundraising: finn markedshull, match investorer, pitch deck, e-post-outreach.",
-    "install": "Installert i ~/.claude/skills (seed-*).",
+    "install": "Innebygd i Maideon. Ingenting å installere.",
     "cost": "gratis",
     "costNote": "Selve skillene er gratis. seed-closer sender e-post — krever din Gmail + godkjenning.",
     "verdict": "har",
     "link": "https://github.com/jakeschincariol/seed-skill",
-    "note": "Utsending (seed-closer) gated bak din godkjenning + Gmail/Calendar-kobling."
+    "note": "Ligger i skills/seed.",
+    "kind": "innebygd",
+    "skill": "seed",
+    "team": "Research"
   },
   {
     "id": "sellbird",
@@ -565,7 +701,9 @@
     "costNote": "Koden gratis (AGPL). Utsending krever din e-post/inbox + godkjenning.",
     "verdict": "prøv",
     "link": "https://github.com/ethanplusai/sellbird",
-    "note": "KREVER Trym: oppsett av inbox + godkjenning av utsending. Svar er utkast som standard."
+    "note": "KREVER Trym: oppsett av inbox + godkjenning av utsending. Svar er utkast som standard.",
+    "kind": "valgfri",
+    "team": "Markedsføring"
   },
   {
     "id": "ltx2",
@@ -578,7 +716,8 @@
     "costNote": "Vekter gratis, men trenger GPU. Lemo/LemonSlice selv er IKKE open source (betalt API).",
     "verdict": "kanskje",
     "link": "https://en.wikipedia.org/wiki/LTX-2",
-    "note": "Lemo-opuscar/LemonSlice er proprietær avatar-video — ikke installerbar. LTX-2 er den åpne erstatteren."
+    "note": "Lemo-opuscar/LemonSlice er proprietær avatar-video — ikke installerbar. LTX-2 er den åpne erstatteren.",
+    "kind": "valgfri"
   },
   {
     "id": "vercel",
@@ -586,12 +725,23 @@
     "cat": "Lansering",
     "what": "Hosting + preview-deploy per PR for landingsside/webapp/API.",
     "when": "launch-prep: koble repo fra dag én, live URL på hver push.",
-    "install": "vercel CLI / GitHub-integrasjon.",
+    "install": "Krever konto. Huk av i panelet og følg «Koble til».",
     "cost": "delvis",
     "costNote": "Gratis hobby-tier. Pro ved kommersiell bruk/trafikk.",
     "verdict": "bruk",
     "link": "https://vercel.com",
-    "note": "KREVER Trym: Vercel-konto + repo-kobling."
+    "note": "KREVER Trym: Vercel-konto + repo-kobling.",
+    "kind": "konto",
+    "connect": {
+      "url": "https://vercel.com/signup",
+      "cmd": "npx vercel login",
+      "steps": [
+        "Lag konto eller logg inn hos Vercel.",
+        "Kjør kommandoen under i en terminal og fullfør innloggingen i nettleseren.",
+        "Innloggingen ligger i Vercel sin CLI. Maideon lagrer den aldri."
+      ]
+    },
+    "team": "Lansering"
   },
   {
     "id": "stripe",
@@ -599,37 +749,548 @@
     "cat": "Lansering",
     "what": "Betaling/abonnement på web (paywall).",
     "when": "launch-prep for nettside/webapp (RevenueCat for native app).",
-    "install": "npm i stripe / @stripe/stripe-js",
+    "install": "Krever konto. Huk av i panelet og følg «Koble til».",
     "cost": "delvis",
     "costNote": "Ingen fastpris, prosent per transaksjon.",
     "verdict": "bruk",
     "link": "https://stripe.com",
-    "note": "KREVER Trym: Stripe-konto + nøkler."
+    "note": "KREVER Trym: Stripe-konto + nøkler.",
+    "kind": "konto",
+    "connect": {
+      "url": "https://dashboard.stripe.com",
+      "steps": [
+        "Lag konto eller logg inn hos Stripe.",
+        "Hent nøklene (publiserbar og hemmelig nøkkel) fra kontoen. Start i testmodus.",
+        "Legg dem i prosjektets egen .env-fil. Maideon lagrer dem aldri."
+      ]
+    },
+    "team": "Lansering"
   },
   {
     "id": "skill-launch-prep",
-    "name": "launch-prep (din skill)",
+    "name": "launch-prep",
     "cat": "Lansering",
     "what": "Alltid ved nytt prosjekt: landingsside, Vercel, CI/CD, PostHog, paywall, App Store-sjekkliste — tilpasset prosjekttype.",
     "when": "ALLTID ved start av nytt prosjekt.",
-    "install": "Installert i ~/.claude/skills/launch-prep.",
+    "install": "Innebygd i Maideon. Ingenting å installere.",
     "cost": "gratis",
     "costNote": "",
     "verdict": "har",
     "link": "",
-    "note": "Punkt 5 i Maideon 2.0-standarden."
+    "note": "Ligger i skills/launch-prep.",
+    "kind": "innebygd",
+    "skill": "launch-prep",
+    "team": "Kontor"
   },
   {
     "id": "skill-pre-launch-qa",
-    "name": "pre-launch-qa (din skill)",
+    "name": "pre-launch-qa",
     "cat": "Testing",
     "what": "Alltid før launch: offline, state-persistens, debounce/dobbelttrykk, dark mode-lesbarhet, tomme tilstander, tillatelser.",
     "when": "ALLTID før lansering/innsending.",
-    "install": "Installert i ~/.claude/skills/pre-launch-qa.",
+    "install": "Innebygd i Maideon. Ingenting å installere.",
     "cost": "gratis",
     "costNote": "",
     "verdict": "har",
     "link": "",
-    "note": "Punkt 6 i Maideon 2.0-standarden."
+    "note": "Ligger i skills/pre-launch-qa.",
+    "kind": "innebygd",
+    "skill": "pre-launch-qa",
+    "team": "Kontor"
+  },
+  {
+    "id": "security-audit",
+    "name": "Sikkerhetsgjennomgang",
+    "cat": "Testing",
+    "what": "Sjekker hemmeligheter, innlogging og tilgang, inndata, avhengigheter, konfigurasjon og personvern.",
+    "when": "Før lansering og etter større endringer.",
+    "install": "Innebygd i Maideon. Ingenting å installere.",
+    "cost": "gratis",
+    "costNote": "Maideons egen.",
+    "verdict": "har",
+    "link": "",
+    "note": "Ligger i skills/security-audit.",
+    "kind": "innebygd",
+    "skill": "security-audit",
+    "team": "Kontor"
+  },
+  {
+    "id": "motion-graphics",
+    "name": "Motion graphics",
+    "cat": "Media",
+    "what": "Maideons egen videomotor: fire stiler, redigerbar tekst og eksport til MP4.",
+    "when": "Når prosjektet skal ha en lanserings- eller forklaringsvideo.",
+    "install": "Innebygd i Maideon. Ingenting å installere.",
+    "cost": "gratis",
+    "costNote": "Maideons egen.",
+    "verdict": "har",
+    "link": "",
+    "note": "Se fanen Motion graphics.",
+    "kind": "innebygd",
+    "skill": "motion-graphics",
+    "team": "Design"
+  },
+  {
+    "id": "designbibliotek",
+    "name": "Designbiblioteket",
+    "cat": "Design",
+    "what": "Regler og ferdige eksempler fra designkildene, skrevet for agenter.",
+    "when": "Alltid ved UI-bygging.",
+    "install": "Innebygd i Maideon. Ingenting å installere.",
+    "cost": "gratis",
+    "costNote": "Maideons egen.",
+    "verdict": "har",
+    "link": "",
+    "note": "Ligger i wiki/_design.",
+    "kind": "innebygd",
+    "team": "Design"
+  },
+  {
+    "id": "claude-ads",
+    "name": "Claude Ads (med Ads Audit)",
+    "cat": "Skrive & markedsføring",
+    "what": "Reviderer og planlegger betalt annonsering på tolv plattformer med faste sjekklister. Ads Audit er under-skillet ads-audit.",
+    "when": "Når en annonsekonto skal gjennomgås, eller når budsjett, sporing, annonsetekst eller kampanjeplan skal lages ut fra eksporter du legger ved.",
+    "install": "Innebygd i Maideon. Ingenting å installere.",
+    "cost": "gratis",
+    "costNote": "MIT.",
+    "verdict": "har",
+    "link": "https://github.com/AgriciDaniel/claude-ads",
+    "note": "Ligger i skills/claude-ads.",
+    "team": "Annonser",
+    "kind": "innebygd",
+    "license": "MIT",
+    "skill": "claude-ads"
+  },
+  {
+    "id": "meta-ads",
+    "name": "Meta Ads",
+    "cat": "Skrive & markedsføring",
+    "what": "Leser og styrer annonser på Facebook og Instagram gjennom din tilkoblede annonsekonto.",
+    "when": "Når agenten trenger faktiske tall fra Meta Ads eller skal lage utkast til kampanjer og endringer.",
+    "install": "Krever konto. Huk av i panelet og følg «Koble til».",
+    "cost": "gratis",
+    "costNote": "",
+    "verdict": "har",
+    "link": "https://developers.facebook.com/documentation/ads-commerce/ads-ai-connectors/ads-mcp-server/ads-mcp-server-overview",
+    "note": "Ligger i skills/meta-ads.",
+    "team": "Annonser",
+    "kind": "konto",
+    "skill": "meta-ads",
+    "connect": {
+      "url": "https://mcp.facebook.com/ads",
+      "steps": [
+        "Åpne Claude → Innstillinger → Connectors. Bruk Higgsfield-koblingen hvis du har den, eller legg til Metas server https://mcp.facebook.com/ads.",
+        "Trykk Koble til og logg inn hos Meta med brukeren som har tilgang til annonsekontoen.",
+        "Innloggingen ligger hos Claude. Maideon lagrer den aldri."
+      ]
+    }
+  },
+  {
+    "id": "google-analytics",
+    "name": "Google Analytics",
+    "cat": "Skrive & markedsføring",
+    "what": "Henter rapporter, sanntidstall og oppsett fra Google Analytics 4 gjennom Googles offisielle MCP-server.",
+    "when": "Når agenten trenger faktiske trafikk-, hendelses- eller konverteringstall fra nettstedet.",
+    "install": "Krever konto. Huk av i panelet og følg «Koble til».",
+    "cost": "gratis",
+    "costNote": "Apache-2.0.",
+    "verdict": "har",
+    "link": "https://github.com/googleanalytics/google-analytics-mcp",
+    "note": "Ligger i skills/google-analytics.",
+    "team": "Annonser",
+    "kind": "konto",
+    "license": "Apache-2.0",
+    "skill": "google-analytics",
+    "connect": {
+      "url": "https://github.com/googleanalytics/google-analytics-mcp#setup-instructions-",
+      "cmd": "claude mcp add analytics-mcp --scope user -e \"GOOGLE_APPLICATION_CREDENTIALS=STI_TIL_PAALOGGINGSFIL\" -e \"GOOGLE_CLOUD_PROJECT=DIN_PROSJEKT_ID\" -- pipx run analytics-mcp",
+      "steps": [
+        "Slå på Google Analytics Admin API og Data API i et Google Cloud-prosjekt, og installer pipx og gcloud.",
+        "Logg inn med gcloud (analytics.readonly) og noter stien til påloggingsfila.",
+        "Kjør kommandoen under med stien og prosjekt-ID-en satt inn. Fila blir liggende hos gcloud på din maskin. Maideon lagrer den aldri."
+      ]
+    }
+  },
+  {
+    "id": "social-media-skill",
+    "name": "Social Media Skills",
+    "cat": "Media",
+    "what": "Sytten skills for stemmeprofil, LinkedIn-innlegg, åpningslinjer, innholdsplan, profil, Reel-manus og bildeprompter.",
+    "when": "Når innlegg skal skrives i din egen stemme, særlig for LinkedIn.",
+    "install": "Innebygd i Maideon. Ingenting å installere.",
+    "cost": "gratis",
+    "costNote": "MIT.",
+    "verdict": "har",
+    "link": "https://github.com/charlie947/social-media-skills",
+    "note": "Ligger i skills/social-media-skill.",
+    "team": "Sosiale medier",
+    "kind": "innebygd",
+    "license": "MIT",
+    "skill": "social-media-skill"
+  },
+  {
+    "id": "remotion",
+    "name": "Remotion",
+    "cat": "Media",
+    "what": "Rammeverk for å lage video programmatisk med React. Egen lisens, betalt for selskaper over en viss størrelse.",
+    "when": "Bare hvis du selv har et Remotion-prosjekt og gyldig lisens. Ellers brukes Maideons egen videomotor.",
+    "install": "Eget program utenfor Maideon. Trengs ikke.",
+    "cost": "delvis",
+    "costNote": "Remotion-lisens.",
+    "verdict": "har",
+    "link": "https://github.com/remotion-dev/remotion",
+    "note": "",
+    "team": "Sosiale medier",
+    "kind": "valgfri",
+    "license": "Remotion-lisens"
+  },
+  {
+    "id": "content-skills",
+    "name": "Content Skills",
+    "cat": "Media",
+    "what": "Sju skills for åpninger, manus, ideer og bildetekster til TikTok, Reels og YouTube Shorts.",
+    "when": "Når det skal lages kortvideo eller karusell som holder på seeren.",
+    "install": "Innebygd i Maideon. Ingenting å installere.",
+    "cost": "gratis",
+    "costNote": "MIT.",
+    "verdict": "har",
+    "link": "https://github.com/vyralcontent/content-skills",
+    "note": "Ligger i skills/content-skills.",
+    "team": "Sosiale medier",
+    "kind": "innebygd",
+    "license": "MIT",
+    "skill": "content-skills"
+  },
+  {
+    "id": "hyperframes",
+    "name": "HyperFrames",
+    "cat": "Media",
+    "what": "Rendrer HTML, CSS og GSAP-animasjoner til MP4 med HeyGens åpne videorammeverk.",
+    "when": "Bare når du ber om HyperFrames ved navn og har Node.js og FFmpeg. Ellers brukes Maideons egen videomotor.",
+    "install": "Eget program utenfor Maideon. Trengs ikke.",
+    "cost": "delvis",
+    "costNote": "Apache-2.0.",
+    "verdict": "har",
+    "link": "https://github.com/heygen-com/hyperframes",
+    "note": "Ligger i skills/hyperframes.",
+    "team": "Sosiale medier",
+    "kind": "valgfri",
+    "license": "Apache-2.0",
+    "skill": "hyperframes"
+  },
+  {
+    "id": "postiz",
+    "name": "Postiz",
+    "cat": "Media",
+    "what": "Planlegger og publiserer innlegg til sosiale medier gjennom din Postiz-konto.",
+    "when": "Når ferdige innlegg skal legges i kø eller lagres som utkast på kanalene du har koblet til i Postiz.",
+    "install": "Krever konto. Huk av i panelet og følg «Koble til».",
+    "cost": "delvis",
+    "costNote": "AGPL-3.0.",
+    "verdict": "har",
+    "link": "https://github.com/gitroomhq/postiz-app",
+    "note": "Ligger i skills/postiz.",
+    "team": "Sosiale medier",
+    "kind": "konto",
+    "license": "AGPL-3.0",
+    "skill": "postiz",
+    "connect": {
+      "url": "https://platform.postiz.com",
+      "steps": [
+        "Opprett konto på platform.postiz.com (eller drift Postiz selv) og koble til kanalene dine der.",
+        "Hent API-nøkkelen under Settings → Developers → Public API.",
+        "Legg til Postiz som kobling i Claude med nøkkelen, eller legg den som POSTIZ_API_KEY i prosjektets .env. Maideon lagrer den aldri."
+      ]
+    }
+  },
+  {
+    "id": "n8n-mcp",
+    "name": "n8n-mcp",
+    "cat": "Infrastruktur",
+    "what": "MCP-server som lar agenten slå opp n8n-noder og lese, bygge, validere og teste flyter på en ekte n8n-instans.",
+    "when": "Når en agent skal lage eller feilsøke en n8n-flyt og du har en n8n-instans den kan jobbe mot.",
+    "install": "Krever konto. Huk av i panelet og følg «Koble til».",
+    "cost": "delvis",
+    "costNote": "MIT.",
+    "verdict": "har",
+    "link": "https://github.com/czlonkowski/n8n-mcp",
+    "note": "Ligger i skills/n8n-mcp.",
+    "team": "Automatisering",
+    "kind": "konto",
+    "license": "MIT",
+    "skill": "n8n-mcp",
+    "connect": {
+      "url": "https://dashboard.n8n-mcp.com",
+      "cmd": "claude mcp add n8n-mcp -e MCP_MODE=stdio -e LOG_LEVEL=error -e DISABLE_CONSOLE_OUTPUT=true -e N8N_MCP_TELEMETRY_DISABLED=true -e N8N_API_URL=https://din-n8n-adresse -e N8N_API_KEY=din-nokkel -- npx n8n-mcp",
+      "steps": [
+        "Du trenger en n8n-instans (n8n Cloud eller egen drift). Lag en API-nøkkel der under Settings → API.",
+        "Enklest: lag konto på dashboard.n8n-mcp.com (gratis 100 kall per dag) og koble til instansen der.",
+        "Eller kjør serveren lokalt med kommandoen under. Nøkkelen ligger da i Claude-koblingen. Maideon lagrer den aldri."
+      ]
+    }
+  },
+  {
+    "id": "n8n-skills",
+    "name": "n8n-skills",
+    "cat": "Infrastruktur",
+    "what": "15 skills med fagregler for n8n: flytmønstre, nodeoppsett, uttrykk, Code-noder, feilhåndtering, AI-agenter og validering.",
+    "when": "Når en agent bygger, retter eller gjennomgår en n8n-flyt, helst sammen med n8n-mcp.",
+    "install": "Innebygd i Maideon. Ingenting å installere.",
+    "cost": "gratis",
+    "costNote": "MIT.",
+    "verdict": "har",
+    "link": "https://github.com/czlonkowski/n8n-skills",
+    "note": "Ligger i skills/n8n-skills.",
+    "team": "Automatisering",
+    "kind": "innebygd",
+    "license": "MIT",
+    "skill": "n8n-skills"
+  },
+  {
+    "id": "browser-use",
+    "name": "browser-use",
+    "cat": "Infrastruktur",
+    "what": "Python-bibliotek der en AI-agent styrer en nettleser selv: klikker, skriver, navigerer og henter data.",
+    "when": "Når en oppgave krever flere steg på en nettside som ikke kan løses med et vanlig HTTP-kall eller et API.",
+    "install": "Eget program utenfor Maideon. Trengs ikke.",
+    "cost": "delvis",
+    "costNote": "MIT.",
+    "verdict": "har",
+    "link": "https://github.com/browser-use/browser-use",
+    "note": "Ligger i skills/browser-use.",
+    "team": "Automatisering",
+    "kind": "valgfri",
+    "license": "MIT",
+    "skill": "browser-use"
+  },
+  {
+    "id": "ui-ux-pro-max",
+    "name": "UI/UX Pro Max",
+    "cat": "Design",
+    "what": "Søkbar designkunnskap med stiler, fargepaletter, skriftpar, UX-regler og råd per teknologistakk.",
+    "when": "Når en side, komponent eller et helt designsystem skal utformes, bygges eller gjennomgås.",
+    "install": "Innebygd i Maideon. Ingenting å installere.",
+    "cost": "gratis",
+    "costNote": "MIT.",
+    "verdict": "har",
+    "link": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
+    "note": "Ligger i skills/ui-ux-pro-max.",
+    "team": "Design",
+    "kind": "innebygd",
+    "license": "MIT",
+    "skill": "ui-ux-pro-max"
+  },
+  {
+    "id": "impeccable",
+    "name": "Impeccable (designkritiker)",
+    "cat": "Design",
+    "what": "Designregler og arbeidsmåter for å kritisere, revidere, stramme opp og pusse et grensesnitt.",
+    "when": "Når et grensesnitt skal vurderes kritisk, revideres for tilgjengelighet og ytelse, eller pusses før levering.",
+    "install": "Innebygd i Maideon. Ingenting å installere.",
+    "cost": "gratis",
+    "costNote": "Apache-2.0.",
+    "verdict": "har",
+    "link": "https://github.com/pbakaus/impeccable",
+    "note": "Ligger i skills/impeccable.",
+    "team": "Design",
+    "kind": "innebygd",
+    "license": "Apache-2.0",
+    "skill": "impeccable"
+  },
+  {
+    "id": "understand-everything",
+    "name": "Understand-Anything (lærer)",
+    "cat": "Design",
+    "what": "Eget tillegg som bygger en kunnskapsgraf over en kodebase og viser den i et lokalt dashbord.",
+    "when": "Når noen skal lære seg en ukjent kodebase eller se hva en endring berører.",
+    "install": "Eget program utenfor Maideon. Trengs ikke.",
+    "cost": "gratis",
+    "costNote": "MIT.",
+    "verdict": "har",
+    "link": "https://github.com/Egonex-AI/Understand-Anything",
+    "note": "Ligger i skills/understand-everything.",
+    "team": "Design",
+    "kind": "valgfri",
+    "license": "MIT",
+    "skill": "understand-everything"
+  },
+  {
+    "id": "taste-skill",
+    "name": "Taste Skill (app-regissør)",
+    "cat": "Design",
+    "what": "Byggesett og regler for sider som ikke ser KI-lagde ut, med maler for layout, tekst og bevegelse.",
+    "when": "Når en landingsside eller firmaside skal bygges, redesignes eller pusses.",
+    "install": "Innebygd i Maideon. Ingenting å installere.",
+    "cost": "gratis",
+    "costNote": "MIT.",
+    "verdict": "har",
+    "link": "https://github.com/Leonxlnx/taste-skill",
+    "note": "Ligger i skills/taste-skill.",
+    "team": "Design",
+    "kind": "innebygd",
+    "license": "MIT",
+    "skill": "taste-skill"
+  },
+  {
+    "id": "archify",
+    "name": "Archify (arkitekt)",
+    "cat": "Design",
+    "what": "Eget Node-program som tegner og kontrollerer arkitektur-, flyt-, sekvens- og datamodelldiagrammer.",
+    "when": "Når et system, en API-flyt eller et dataskjema skal tegnes og valideres.",
+    "install": "Eget program utenfor Maideon. Trengs ikke.",
+    "cost": "gratis",
+    "costNote": "Apache-2.0.",
+    "verdict": "har",
+    "link": "https://github.com/tt-a1i/archify",
+    "note": "Ligger i skills/archify.",
+    "team": "Design",
+    "kind": "valgfri",
+    "license": "Apache-2.0",
+    "skill": "archify"
+  },
+  {
+    "id": "diagram-design",
+    "name": "Diagram Design",
+    "cat": "Design",
+    "what": "Lager 54 typer diagrammer som selvstendige HTML-filer med innebygd SVG og egen stilguide.",
+    "when": "Når en figur forklarer bedre enn tekst: arkitektur, flyt, tidslinje, kvadrant eller datamodell.",
+    "install": "Innebygd i Maideon. Ingenting å installere.",
+    "cost": "gratis",
+    "costNote": "MIT.",
+    "verdict": "har",
+    "link": "https://github.com/cathrynlavery/diagram-design",
+    "note": "Ligger i skills/diagram-design.",
+    "team": "Design",
+    "kind": "innebygd",
+    "license": "MIT",
+    "skill": "diagram-design"
+  },
+  {
+    "id": "agent-research",
+    "name": "Agent Reach",
+    "cat": "Validering & marked",
+    "what": "Kommandolinjeverktøy som lar agenten lese og søke på X, Reddit, YouTube, GitHub og flere plattformer.",
+    "when": "Når vanlig nettsøk ikke får tak i innhold på en plattform, og programmet allerede er installert.",
+    "install": "Eget program utenfor Maideon. Trengs ikke.",
+    "cost": "gratis",
+    "costNote": "MIT.",
+    "verdict": "har",
+    "link": "https://github.com/Panniantong/Agent-Reach",
+    "note": "Ligger i skills/agent-research.",
+    "team": "Research",
+    "kind": "valgfri",
+    "license": "MIT",
+    "skill": "agent-research"
+  },
+  {
+    "id": "last30days",
+    "name": "last30days",
+    "cat": "Validering & marked",
+    "what": "Undersøker hva folk har sagt om et tema de siste 30 dagene på Reddit, X, YouTube, Hacker News og GitHub, med kilder.",
+    "when": "Til ferske stemningsbilder og trender når skillet allerede er installert hos brukeren.",
+    "install": "Eget program utenfor Maideon. Trengs ikke.",
+    "cost": "delvis",
+    "costNote": "MIT.",
+    "verdict": "har",
+    "link": "https://github.com/mvanhorn/last30days-skill",
+    "note": "Ligger i skills/last30days.",
+    "team": "Research",
+    "kind": "valgfri",
+    "license": "MIT",
+    "skill": "last30days"
+  },
+  {
+    "id": "firecrawl",
+    "name": "Firecrawl",
+    "cat": "Validering & marked",
+    "what": "Henter, søker i og crawler nettsider og leverer innholdet som ren markdown gjennom en MCP-server.",
+    "when": "Når en side må leses i sin helhet eller mange sider under ett nettsted skal samles inn.",
+    "install": "Krever konto. Huk av i panelet og følg «Koble til».",
+    "cost": "delvis",
+    "costNote": "MIT.",
+    "verdict": "har",
+    "link": "https://github.com/firecrawl/firecrawl-mcp-server",
+    "note": "Ligger i skills/firecrawl.",
+    "team": "Research",
+    "kind": "konto",
+    "license": "MIT",
+    "skill": "firecrawl",
+    "connect": {
+      "url": "https://www.firecrawl.dev/app/api-keys",
+      "steps": [
+        "Lag en konto på firecrawl.dev.",
+        "Åpne Claude → Innstillinger → Connectors, legg til MCP-serveren https://mcp.firecrawl.dev/v2/mcp-oauth og logg inn.",
+        "Innloggingen ligger hos Claude. Maideon lagrer den aldri. Hvert kall bruker kreditter hos Firecrawl."
+      ]
+    }
+  },
+  {
+    "id": "context7",
+    "name": "Context7",
+    "cat": "Validering & marked",
+    "what": "Slår opp oppdatert dokumentasjon og kodeeksempler for biblioteker, rammeverk og SDK-er.",
+    "when": "Før agenten skriver kode mot et bibliotek, eller når en API-signatur eller et oppsett må sjekkes.",
+    "install": "Innebygd i Maideon. Ingenting å installere.",
+    "cost": "gratis",
+    "costNote": "MIT.",
+    "verdict": "har",
+    "link": "https://github.com/upstash/context7",
+    "note": "Ligger i skills/context7.",
+    "team": "Research",
+    "kind": "innebygd",
+    "license": "MIT",
+    "skill": "context7"
+  },
+  {
+    "id": "superpowers",
+    "name": "Superpowers",
+    "cat": "Agenter & løkker",
+    "what": "Arbeidsmetodikk i 15 skills: idémyldring, planer, testdrevet utvikling, systematisk feilsøking, kodegjennomgang og kontroll før ferdigmelding.",
+    "when": "Når noe skal planlegges, bygges, feilsøkes eller gjennomgås på en ryddig måte.",
+    "install": "Innebygd i Maideon. Ingenting å installere.",
+    "cost": "gratis",
+    "costNote": "MIT.",
+    "verdict": "har",
+    "link": "https://github.com/obra/superpowers",
+    "note": "Ligger i skills/superpowers.",
+    "team": "Kontor",
+    "kind": "innebygd",
+    "license": "MIT",
+    "skill": "superpowers"
+  },
+  {
+    "id": "claude-mem",
+    "name": "claude-mem",
+    "cat": "Agenter & løkker",
+    "what": "Plugin som husker hva agenten gjorde i tidligere økter og legger relevant kontekst inn i nye.",
+    "when": "Når brukeren spør hva som ble gjort i en tidligere økt, og claude-mem allerede er installert.",
+    "install": "Eget program utenfor Maideon. Trengs ikke.",
+    "cost": "delvis",
+    "costNote": "Apache-2.0.",
+    "verdict": "har",
+    "link": "https://github.com/thedotmack/claude-mem",
+    "note": "Ligger i skills/claude-mem.",
+    "team": "Kontor",
+    "kind": "valgfri",
+    "license": "Apache-2.0",
+    "skill": "claude-mem"
+  },
+  {
+    "id": "ponytail",
+    "name": "Ponytail",
+    "cat": "Agenter & løkker",
+    "what": "Får agenten til å løse oppgaven med minst mulig ny kode, og gir kvalitetsgjennomgang av endringer og hele repoer.",
+    "when": "På kodeoppgaver der løsningen skal holdes enkel, og når kode skal gjennomgås.",
+    "install": "Innebygd i Maideon. Ingenting å installere.",
+    "cost": "gratis",
+    "costNote": "MIT.",
+    "verdict": "har",
+    "link": "https://github.com/DietrichGebert/ponytail",
+    "note": "Ligger i skills/ponytail.",
+    "team": "Kontor",
+    "kind": "innebygd",
+    "license": "MIT",
+    "skill": "ponytail"
   }
 ]

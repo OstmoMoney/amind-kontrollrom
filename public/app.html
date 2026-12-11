@@ -331,7 +331,17 @@
     .rlist{display:flex;flex-direction:column;gap:4px}
     .rrow{display:flex;align-items:center;gap:9px;font-size:12px;color:var(--fg-2);padding:6px 9px;border:1px solid var(--line);border-radius:8px;background:var(--glass);transition:opacity .15s,border-color .15s}
     .rrow.off{opacity:.45}
+    .rteam{font:500 9px var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--fg-4);padding:6px 2px 0}
     .rrow.tog{cursor:pointer}
+    .conn{border:1px solid color-mix(in oklch,var(--accent) 45%,var(--line));border-radius:8px;padding:10px 11px;background:color-mix(in oklch,var(--accent) 6%,var(--glass));font-size:12px;color:var(--fg-2);display:grid;gap:8px}
+    .conn-h{font-weight:600;color:var(--fg)}
+    .conn ol{margin:0;padding-left:18px;display:grid;gap:4px;line-height:1.4}
+    .conn-cmd{display:block;font:500 11px var(--mono);padding:6px 8px;border:1px dashed var(--line-2);border-radius:6px;cursor:copy;color:var(--fg);overflow-wrap:anywhere}
+    .conn-note{font-size:10.5px;color:var(--fg-4)}
+    .conn-b{display:flex;flex-wrap:wrap;gap:6px}
+    .conn .cb{font:500 11px inherit;font-family:inherit;padding:5px 9px;border-radius:6px;border:1px solid var(--line-2);background:transparent;color:var(--fg-2);cursor:pointer;text-decoration:none}
+    .conn .cb:hover{border-color:var(--fg-4);color:var(--fg)}
+    .conn .cb.ok{border-color:var(--accent);color:var(--accent)}
     .rrow.tog:hover{border-color:var(--line-2);opacity:1}
     .rrow .rd{width:7px;height:7px;border-radius:50%;flex:none}
     .rrow.off .rd{background:var(--fg-5)!important;box-shadow:none!important}
@@ -625,7 +635,7 @@
       try{ const r = await fetch('/api/all'); d = await r.json(); if(r.status===403 && d.waitlist) return showWaitlist(d); }
       catch(e){ $('#ptree').innerHTML='<div class="loading">'+T('Fant ingen server. Start Maideon lokalt.')+'</div>'; return; }
       DATA = d;
-      await loadProviders();
+      await loadProviders(); await loadTools();
 
       const me = d.me;
       $('#whoName').textContent = me ? (me.login || me.name) : T('Gjest');
@@ -1157,6 +1167,8 @@
     // det som ikke brukes i dette prosjektet er dempet og merket «av».
     const RAIL_OPEN = new Set();          // grupper der brukeren har trykket «vis alle»
     let PROVIDERS = [];
+    let TOOLS = [], CONN_OPEN = null;
+    async function loadTools(){ try{ TOOLS=(await (await fetch('/api/tools')).json()).tools||[]; }catch(e){} }
     async function loadProviders(){ try{ PROVIDERS=(await (await fetch('/api/providers')).json()).providers||[]; }catch(e){} }
     function renderUsed(p){
       const box=$('#rail'); if(!box) return;
@@ -1170,12 +1182,15 @@
           ${tog?`<span class="isw sm ${on?'on':''}"></span>`:`<span class="rs ${now?'now':on?'on':''}">${esc(state ?? (now?T('nå'):on?T('på'):T('av')))}</span>`}
         </div>`;
       const sec=(id,title,items,limit=8)=>{
-        const sorted=[...items].sort((a,b)=>(b.now?2:b.on?1:0)-(a.now?2:a.on?1:0));
+        const TEAMS=['Design','Research','Kontor','Markedsføring','Annonser','Sosiale medier','Automatisering','Lansering',''];
+        const ti=x=>{ const i=TEAMS.indexOf(x.team||''); return i<0?TEAMS.length:i; }, teamed=items.some(x=>x.team);
+        const sorted=[...items].sort((a,b)=>(teamed?ti(a)-ti(b):0)||((b.now?2:b.on?1:0)-(a.now?2:a.on?1:0)));
+        let lastTeam=null; const rowT=x=>{ let h=''; if(teamed&&(x.team||'')!==lastTeam){ lastTeam=x.team||''; h='<div class="rteam">'+esc(T(lastTeam||'Annet'))+'</div>'; } return h+row(x); };
         const open=RAIL_OPEN.has(id), shown=open?sorted:sorted.slice(0,limit);
         const on=items.filter(x=>x.on).length;
         return `<div class="r-sec"><div class="rhead"><span class="t">${title}</span><span class="cnt">${T('{on}/{total} i bruk',{on:`<b>${on}</b>`,total:items.length})}</span>
           ${items.length>limit?`<span class="more" data-more="${id}">${open?T('vis færre'):T('vis alle {n}',{n:items.length})}</span>`:''}</div>
-          <div class="rlist">${shown.map(row).join('')||'<div class="muted">'+T('ingen')+'</div>'}</div></div>`;
+          <div class="rlist">${shown.map(rowT).join('')||(items.length?'':'<div class="muted">'+T('ingen')+'</div>')}</div></div>`;
       };
 
       // Modell-kilder
@@ -1207,21 +1222,54 @@
         return { n:a.name, col:a.color, on: now || onProj.has(a.id) || usesStep, now, state: now?T('nå'):a.state?.status==='needs_human'?T('venter'):undefined };
       });
 
-      // Skills og verktøy (data/tools.json) — «på» når playbooken bruker dem
+      // Skills og verktøy (data/tools.json). Innebygde er alltid på. Kontoer har bryter: huk av → «Koble til».
       const norm=x=>String(x||'').toLowerCase();
-      const used=(t)=>{ const id=norm(t.id); for(const c of chipsAll){ const k=norm(c); if(id===k||id==='skill-'+k||id.startsWith(k)||k.startsWith(id)) return true; } return false; };
       const usedNow=(t)=>{ const id=norm(t.id); for(const c of chipsNow){ const k=norm(c); if(id===k||id==='skill-'+k||id.startsWith(k)) return true; } return false; };
-      const skillItems=(d.tools||[]).map(t=>({ n:t.name, col:'var(--accent)', on:used(t), now:usedNow(t), title:t.what||'' }));
+      const tl=TOOLS.length?TOOLS:(d.tools||[]).map(t=>({...t,kind:t.kind||'valgfri',on:t.kind==='innebygd'}));
+      const skillItems=tl.filter(t=>t.kind==='innebygd').map(t=>({ team:t.team, n:t.name, on:true, now:usedNow(t), state:usedNow(t)?T('nå'):T('innebygd'), title:t.what||'' }));
+      const acctItems=tl.filter(t=>t.kind==='konto').map(t=>({ team:t.team, n:t.name, on:!!(t.on&&t.linked), tog:'tool', key:t.id,
+        title:(t.what||'')+'\n'+(t.linked?T('Koblet til. Klikk for å skru av/på.'):T('Krever konto. Klikk for å koble til.')) }));
+      const extraItems=tl.filter(t=>t.kind==='valgfri').map(t=>({ n:t.name, on:false, state:T('valgfri'), link:t.link||'', title:(t.what||'')+'\n'+T('Eget program utenfor Maideon. Trengs ikke.') }));
 
       // Kilder (designreferanser)
       const srcItems=[...(d.design||[]).map(x=>({n:x.name, col:'var(--violet)', on:x.used!==false, link:x.link||''})),
         {n:'Mobbin', col:'var(--violet)', on:false, link:'https://mobbin.com'}];
 
       box.innerHTML = sec('prov',T('Modell-kilder'),provItems,10) + sec('run',T('Kjøremiljø'),runItems,10)
-        + sec('roles',T('Roller'),roleItems,8) + sec('skills',T('Skills & verktøy'),skillItems,8) + sec('src',T('Kilder'),srcItems,6);
+        + sec('roles',T('Roller'),roleItems,8) + sec('skills',T('Skills & verktøy'),skillItems,10) + sec('accts',T('Kontoer'),acctItems,13)
+        + sec('src',T('Kilder'),srcItems,6) + sec('extra',T('Valgfrie tillegg'),extraItems,0);
 
       box.querySelectorAll('[data-more]').forEach(m=>m.addEventListener('click',()=>{ const id=m.dataset.more; RAIL_OPEN.has(id)?RAIL_OPEN.delete(id):RAIL_OPEN.add(id); renderUsed(ACTIVE); }));
       box.querySelectorAll('[data-tog="prov"]').forEach(r=>r.addEventListener('click',()=>toggleProvider(r.dataset.key)));
+      box.querySelectorAll('[data-tog="tool"]').forEach(r=>r.addEventListener('click',()=>toggleTool(r.dataset.key)));
+      // «Koble til»-kortet under kontoen som er huket av
+      const ct=CONN_OPEN&&TOOLS.find(x=>x.id===CONN_OPEN), crow=ct&&box.querySelector('[data-tog="tool"][data-key="'+CONN_OPEN+'"]');
+      if(ct&&crow){
+        const c=ct.connect||{}, steps=(c.steps||[]).map(x=>'<li>'+esc(T(x))+'</li>').join('');
+        crow.insertAdjacentHTML('afterend',`<div class="conn"><div class="conn-h">${T('Koble til {name}',{name:esc(ct.name)})}</div>
+          ${steps?'<ol>'+steps+'</ol>':''}
+          ${c.cmd?'<code class="conn-cmd" title="'+T('Klikk for å kopiere')+'">'+esc(c.cmd)+'</code>':''}
+          <div class="conn-note">${T('Maideon lagrer aldri nøkler eller passord.')}</div>
+          <div class="conn-b">${c.url?'<a class="cb" href="'+esc(c.url)+'" target="_blank" rel="noopener">'+T('Åpne {name}',{name:esc(ct.name)})+' →</a>':''}
+            <button class="cb ok" data-conn="ok">${T('Jeg er koblet til')}</button><button class="cb" data-conn="no">${T('Avbryt')}</button></div></div>`);
+        const card=crow.nextElementSibling;
+        card.querySelector('.conn-cmd')?.addEventListener('click',()=>{ navigator.clipboard?.writeText(c.cmd); toast(T('Kopiert.')); });
+        card.querySelector('[data-conn="ok"]').addEventListener('click',()=>saveTool(ct.id,{linked:true,on:true}));
+        card.querySelector('[data-conn="no"]').addEventListener('click',()=>{ CONN_OPEN=null; renderUsed(ACTIVE); });
+      }
+    }
+    function toggleTool(id){
+      const t=TOOLS.find(x=>x.id===id); if(!t) return;
+      if(t.on&&t.linked) return saveTool(id,{on:false});
+      if(t.linked) return saveTool(id,{on:true});
+      CONN_OPEN = CONN_OPEN===id?null:id; renderUsed(ACTIVE);       // ikke koblet til ennå: vis «Koble til»
+    }
+    async function saveTool(id,patch){
+      try{ const res=await fetch('/api/tools',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id,...patch})}); const r=await res.json();
+        if(!res.ok) throw new Error(r.error||res.status);
+        TOOLS=r.tools||TOOLS; CONN_OPEN=null; renderUsed(ACTIVE);
+        const t=TOOLS.find(x=>x.id===id); toast(t.on&&t.linked?T('{name} koblet på.',{name:t.name}):T('{name} koblet av.',{name:t.name}));
+      }catch(e){ toast(T('Kunne ikke lagre: {e}',{e:e.message})); }
     }
     async function toggleProvider(id){
       const pr=PROVIDERS.find(x=>x.id===id); if(!pr) return;

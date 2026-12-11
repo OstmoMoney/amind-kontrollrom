@@ -46,6 +46,15 @@ Fanen **Motion graphics** (under Simulation) viser videoene til hvert prosjekt, 
 - **Reklamemakeren** leverer de fire videoene i rapporten sin. De lagres i `data/motion/<prosjekt>.json` (gitignored).
 - **Originalene** fra skill-testen ligger i `public/media/motion/_maideon/` (gitignored, store filer).
 
+## Skills, verktøy og designbibliotek
+
+Den som bruker Maideon skal aldri installere et skill eller sette opp et verktøy selv.
+
+- **Skills er en del av koden.** De ligger i `skills/<navn>/SKILL.md`. Åpne skills er tatt inn med lisensfila og en `SOURCE.md` som sier hvor de kom fra og hva sikkerhetssjekken fant. Resten er skrevet av Maideon. Agenten får stiene ved hver kjøring (`lib/skills.mjs`).
+- **Verktøylista** (`data/tools.json`) merker hvert verktøy som `innebygd`, `konto` eller `valgfri`. Innebygde er alltid på. Valgfrie er egne programmer utenfor Maideon, og agentene ber aldri om dem.
+- **Kontoer kobles til fra panelet.** Huker du av en konto under «Kontoer», kommer «Koble til» opp med stegene. Maideon lagrer aldri nøkler eller passord: du logger inn hos leverandøren selv.
+- **Designbiblioteket** ligger i `wiki/_design/`: regler og egne kodeeksempler per designkilde, skrevet for agenter. Start i `index.md`.
+
 ## Språk
 
 Alle sidene finnes på norsk og engelsk (`public/i18n.js` + `public/i18n/*.en.js`). Standard følger nettleserens språk; NO/EN-bryteren lagrer valget.

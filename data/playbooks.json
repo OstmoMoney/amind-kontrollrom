@@ -1,6 +1,5 @@
 {
   "_doc": "Oppskriftene driveren (Vaktmesteren) kjører. Hver id matcher et steg i data/pipelines.json. kind: work=skill/agent, infra=CLI, gate=venter på Trym. gate: auto=agent gjør det, trym=Trym-handling uten penger, pay=koster penger. 'done' er hvordan Doctor LESER at steget er ferdig. Spec: wiki/arkitektur/kontroll-plan.md. Kontoer: wiki/oppsett/kontoer.md.",
-
   "_guardrails": [
     "Penger, domener, publisering og kontoer = Tryms ferske ja. Aldri stående fullmakt.",
     "Agenten gir aldri seg selv tilgang; grants er Tryms alene.",
@@ -9,14 +8,22 @@
     "Design er aldri valgfritt: følg data/design.json; ship aldri default scaffold-tema.",
     "Gatet steg uten Trym til stede: legg onBlock-teksten i innboksen og hopp til neste ugatede steg."
   ],
-
   "scaffold": {
     "title": "Stemple nytt prosjekt fra mal",
     "kind": "work",
     "gate": "auto",
-    "inputs": ["navn (kebab)", "kind (web|app)", "kort beskrivelse"],
+    "inputs": [
+      "navn (kebab)",
+      "kind (web|app)",
+      "kort beskrivelse"
+    ],
     "needs": [],
-    "uses": ["data/templates.json (stack/mal)", "skill launch-prep", "data/design.json"],
+    "uses": [
+      "data/templates.json (stack/mal)",
+      "data/design.json",
+      "skill launch-prep (innebygd)",
+      "skill superpowers (writing-plans)"
+    ],
     "run": [
       "web: npm create astro@latest <navn> i Prosjekter/. app: npx create-expo-app@latest <navn>.",
       "Legg prosjektet i data/projects.json: status planlagt, infra alle 'none', pipeline fra riktig mal (web-cloudflare|app-expo).",
@@ -26,77 +33,135 @@
     "done": "Mappa finnes, projects.json har prosjektet, og bygget (npm run build / npx expo-doctor) går uten feil.",
     "note": "Aldri default Expo/Astro-tema. Se minne: expo-fjern-mal + design-er-aldri-valgfritt."
   },
-
   "prd": {
     "title": "Validér + skriv PRD",
     "kind": "work",
     "gate": "auto",
-    "inputs": ["prosjekt", "beskrivelse"],
-    "needs": ["scaffold"],
-    "uses": ["standard validate+prd", "verktøy Peekly/App Magic/Sensor Tower (hvis tilgang)", "agent produktsjef"],
+    "inputs": [
+      "prosjekt",
+      "beskrivelse"
+    ],
+    "needs": [
+      "scaffold"
+    ],
+    "uses": [
+      "standard validate+prd",
+      "verktøy Peekly/App Magic/Sensor Tower (hvis tilgang)",
+      "agent produktsjef",
+      "skill seed (seed-market, seed-scout)",
+      "skill superpowers (brainstorming)",
+      "skill marketingskills (posisjonering, kundeundersøkelse)"
+    ],
     "run": [
       "Produktsjefen: markeds-/konkurrentanalyse → wiki/<p>/validering.md med go/no-go og ekte tall (si om noe er ukjent, ikke gjett).",
-      "Skriv wiki/<p>/prd.md: problem, målgruppe, løsning, kjernefunksjoner (prioritert), brukerflyt, suksesskriterier, ikke-mål."
+      "Skriv wiki/<p>/prd.md: problem, målgruppe, løsning, kjernefunksjoner (prioritert), brukerflyt, suksesskriterier, ikke-mål.",
+      "Bruk de innebygde skillene seed (markedshull, konkurrenter) og superpowers/brainstorming før PRD-en skrives. Les SKILL.md fra skills/."
     ],
     "done": "prd.md finnes med kjernefunksjoner, og validering.md har en tydelig go/no-go.",
     "note": "Første prompt fra Trym bestemmer type + stemning; dette steget tolker den."
   },
-
   "design": {
     "title": "Design + MiroFish (test på liksom-brukere)",
     "kind": "work",
     "gate": "auto",
-    "inputs": ["prosjekt", "stemning fra PRD"],
-    "needs": ["prd"],
-    "uses": ["data/design.json (husstil)", "skill design-inspirasjon (6 sider, ALLTID ved UI)", "MiroFish (ollama)", "standard ui-ref+mirofish", "agent bygger"],
+    "inputs": [
+      "prosjekt",
+      "stemning fra PRD"
+    ],
+    "needs": [
+      "prd"
+    ],
+    "uses": [
+      "data/design.json (husstil)",
+      "MiroFish (ollama)",
+      "standard ui-ref+mirofish",
+      "agent bygger",
+      "skill design-inspirasjon + designbiblioteket (wiki/_design)",
+      "skill ui-ux-pro-max (stil, farger, skrift)",
+      "skill taste-skill (ikke generisk)",
+      "skill emil-skills (bevegelse)",
+      "skill impeccable (kritikk før godkjenning)",
+      "skill diagram-design (flyt og arkitektur)"
+    ],
     "run": [
       "Les design.json. Velg retning fra PRD-stemning: koselig = lys/varm/håndlaget, tech = mørk/glød. Aldri scaffold-tema.",
-      "Kjør skill design-inspirasjon for stil + animasjon som PASSER prosjektet (lån, ikke kopier).",
+      "Les det innebygde skillet design-inspirasjon og designbiblioteket (wiki/_design) for stil + animasjon som PASSER prosjektet (lån, ikke kopier). Bruk ui-ux-pro-max og taste-skill til retning, og la impeccable kritisere resultatet før det går til Trym.",
       "MiroFish: 3–4 personaer av målgruppa reagerer på konsept/design → wiki/<p>/mirofish.md (merk: modellert, ikke ekte)."
     ],
     "done": "Eget tema satt (ikke default), og mirofish.md finnes med topp-3 ting å fikse før bygging.",
-    "note": "Trym godkjenner designet før brag/produksjon. design-inspirasjon er regelen for 'kule animasjoner som passer'."
+    "note": "Trym godkjenner designet før video/produksjon. design-inspirasjon er regelen for 'kule animasjoner som passer'."
   },
-
   "mvp": {
     "title": "Bygg MVP",
     "kind": "work",
     "gate": "auto",
-    "inputs": ["prosjekt"],
-    "needs": ["prd", "design"],
-    "uses": ["agent bygger", "prd.md + design", "standard mvp"],
+    "inputs": [
+      "prosjekt"
+    ],
+    "needs": [
+      "prd",
+      "design"
+    ],
+    "uses": [
+      "agent bygger",
+      "prd.md + design",
+      "standard mvp",
+      "skill superpowers (plan, testdrevet utvikling, systematisk feilsøking)",
+      "skill ponytail (minst mulig ny kode)",
+      "skill context7 (oppdatert dokumentasjon)"
+    ],
     "run": [
       "Byggeren koder kjernefunksjonene fra prd.md mot det valgte designet.",
-      "Commits lokalt underveis. Pusher aldri. Sletter aldri andres brancher/filer."
+      "Commits lokalt underveis. Pusher aldri. Sletter aldri andres brancher/filer.",
+      "Følg de innebygde skillene superpowers (plan → test først → verifiser) og ponytail. Slå opp biblioteker med context7 før du koder mot dem."
     ],
     "done": "Appen kjører lokalt (dev/bygg ok) og kjernefunksjonene virker.",
     "note": "Backend-KODEN bygges her; sky-backend (D1/R2) kobles på senere (db/r2-steget)."
   },
-
   "test": {
     "title": "Tester + pre-launch-QA",
     "kind": "work",
     "gate": "auto",
-    "inputs": ["prosjekt"],
-    "needs": ["mvp"],
-    "uses": ["standard testing", "skill pre-launch-qa", "Playwright (web) / mobile-agent-testers (app)", "agent tester"],
+    "inputs": [
+      "prosjekt"
+    ],
+    "needs": [
+      "mvp"
+    ],
+    "uses": [
+      "standard testing",
+      "skill pre-launch-qa",
+      "agent tester",
+      "skill playwright (web) / mobile-agent-testers (app, valgfri)",
+      "skill superpowers (verification-before-completion)",
+      "skill impeccable (tilgjengelighet og ytelse)"
+    ],
     "run": [
       "Kjør testene (vitest / npx expo-doctor).",
-      "Kjør skill pre-launch-qa: offline-oppstart, state-persistens, debounce (5x trykk=1), dark mode-lesbarhet, tomme tilstander, avviste tillatelser → QA.md PASS/FAIL.",
+      "Kjør det innebygde skillet pre-launch-qa: offline-oppstart, state-persistens, debounce (5x trykk=1), dark mode-lesbarhet, tomme tilstander, avviste tillatelser → QA.md PASS/FAIL.",
       "Fiks FAIL før videre."
     ],
     "done": "Alle tester grønne og QA.md uten åpne FAIL."
   },
-
   "security": {
     "title": "Sikkerhet + personvern",
     "kind": "work",
     "gate": "auto",
-    "inputs": ["prosjekt"],
-    "needs": ["test"],
-    "uses": ["skill security-review + fast sårbarhetsliste", "Cloudflare (WAF/Turnstile/rate-limit/secrets)", "BLA (herding)", "ISO (hvis brukerdata)", "agent sikkerhetsvakt"],
+    "inputs": [
+      "prosjekt"
+    ],
+    "needs": [
+      "test"
+    ],
+    "uses": [
+      "Cloudflare (WAF/Turnstile/rate-limit/secrets)",
+      "BLA (herding)",
+      "ISO (hvis brukerdata)",
+      "agent sikkerhetsvakt",
+      "skill security-audit (innebygd) + fast sårbarhetsliste"
+    ],
     "run": [
-      "Sikkerhetsvakten: kjør security-review + den faste lista (Rapid Reset, JWT-confusion, ReDoS, SSTI, XXE, prototype pollution, rate-limit-bypass m.fl.).",
+      "Sikkerhetsvakten: følg det innebygde skillet security-audit + den faste lista (Rapid Reset, JWT-confusion, ReDoS, SSTI, XXE, prototype pollution, rate-limit-bypass m.fl.).",
       "Cloudflare-sikkerhet på plass (headers, Turnstile, rate limit, secrets ikke i kode).",
       "Personvernside. ISO-sjekkliste hvis prosjektet håndterer brukerdata.",
       "BLA-herding kjøres SIST, på en kopi, rett før publisering — aldri på kildekoden."
@@ -104,14 +169,21 @@
     "done": "Ingen åpne kritiske/høye funn; personvern + security-headers på plass.",
     "note": "Funn som krever et valg → Trym (needs_human). Sikkerhetsvakten endrer ikke selv."
   },
-
   "repo": {
     "title": "GitHub privat repo + push",
     "kind": "infra",
     "gate": "auto",
-    "inputs": ["path", "navn"],
-    "needs": ["security"],
-    "uses": ["gh", "github-konto (OstmoMoney)"],
+    "inputs": [
+      "path",
+      "navn"
+    ],
+    "needs": [
+      "security"
+    ],
+    "uses": [
+      "gh",
+      "github-konto (OstmoMoney)"
+    ],
     "run": [
       "git init -b main; git add -A.",
       "Sjekk at ingen hemmeligheter/.env/.dev.vars/*.pdf/binærer er staget.",
@@ -120,28 +192,40 @@
     "done": "gh repo view <owner>/<navn> svarer (privat).",
     "note": "Aldri push før hemmelighets-sjekken er grønn."
   },
-
   "db": {
     "title": "D1-database + migrasjoner",
     "kind": "infra",
     "gate": "auto",
-    "inputs": ["db-navn"],
-    "needs": ["repo (migrations/-mappe finnes)"],
-    "uses": ["wrangler (D1)", "cloudflare-konto"],
+    "inputs": [
+      "db-navn"
+    ],
+    "needs": [
+      "repo (migrations/-mappe finnes)"
+    ],
+    "uses": [
+      "wrangler (D1)",
+      "cloudflare-konto"
+    ],
     "run": [
       "npx wrangler d1 create <navn> → skriv database_id i wrangler.jsonc og manifest.",
       "npx wrangler d1 migrations apply <navn> --remote."
     ],
     "done": "wrangler d1 list har databasen, og d1 migrations list har ingen ventende."
   },
-
   "r2-enable": {
     "title": "Skru på R2 + lag bøtte",
     "kind": "infra",
     "gate": "trym",
-    "inputs": ["bucket-navn"],
-    "needs": ["db"],
-    "uses": ["wrangler (R2)", "cloudflare-dashbord"],
+    "inputs": [
+      "bucket-navn"
+    ],
+    "needs": [
+      "db"
+    ],
+    "uses": [
+      "wrangler (R2)",
+      "cloudflare-dashbord"
+    ],
     "run": [
       "(Trym) dash.cloudflare.com → R2 → Enable, godta vilkår (kort på fil, gratis opp til 10 GB).",
       "(Agent) npx wrangler r2 bucket create <navn>; bind FILES i wrangler.jsonc."
@@ -149,14 +233,22 @@
     "done": "wrangler r2 bucket list har bøtta.",
     "onBlock": "Skru på R2 i Cloudflare-dashbordet (godta vilkår). Si «R2 på», så lager jeg bøtta og binder den."
   },
-
   "deploy-preview": {
     "title": "Deploy til gratis preview (= klar)",
     "kind": "infra",
     "gate": "auto",
-    "inputs": ["prosjekt"],
-    "needs": ["db", "r2-enable (hvis fillagring brukes)", "launch-prep"],
-    "uses": ["wrangler deploy", "PostHog-token (connections.json)"],
+    "inputs": [
+      "prosjekt"
+    ],
+    "needs": [
+      "db",
+      "r2-enable (hvis fillagring brukes)",
+      "launch-prep"
+    ],
+    "uses": [
+      "wrangler deploy",
+      "PostHog-token (connections.json)"
+    ],
     "run": [
       "npm run build.",
       "npx wrangler deploy → få <navn>.workers.dev-URL.",
@@ -165,153 +257,248 @@
     "done": "GET <deploy.url> svarer 200.",
     "note": "Gratis, ikke annonsert = «klar til publisering». Ekte domene er betal-steget."
   },
-
   "launch-prep": {
     "title": "Lanseringsstack klar (analyse + paywall-test)",
     "kind": "work",
     "gate": "auto",
-    "inputs": ["prosjekt"],
-    "needs": ["security"],
-    "uses": ["skill launch-prep", "PostHog (token finnes)", "Stripe testmodus (web) / RevenueCat (app)"],
+    "inputs": [
+      "prosjekt"
+    ],
+    "needs": [
+      "security"
+    ],
+    "uses": [
+      "PostHog (token finnes)",
+      "Stripe testmodus (web) / RevenueCat (app)",
+      "skill launch-prep (innebygd)",
+      "skill claude-ads (sporing og kampanjeplan)",
+      "skill marketingskills (lansering, SEO, CRO)",
+      "Google Analytics (konto, valgfritt)"
+    ],
     "run": [
-      "Kjør skill launch-prep tilpasset type.",
+      "Følg det innebygde skillet launch-prep tilpasset type.",
       "Koble PostHog (analyse). Sett opp paywall i TESTMODUS (ingen ekte penger ennå).",
       "Lag App Store-/lanserings-sjekkliste og flagg det Trym må gjøre selv."
     ],
     "done": "Analyse sender hendelser, paywall funker i testmodus, sjekkliste finnes."
   },
-
   "eas-build": {
     "title": "EAS-bygg (mobil)",
     "kind": "infra",
     "gate": "auto",
-    "inputs": ["prosjekt"],
-    "needs": ["security"],
-    "uses": ["eas (gratis kø)"],
-    "run": ["eas build (gratis kø)."],
+    "inputs": [
+      "prosjekt"
+    ],
+    "needs": [
+      "security"
+    ],
+    "uses": [
+      "eas (gratis kø)"
+    ],
+    "run": [
+      "eas build (gratis kø)."
+    ],
     "done": "EAS-bygget fullført (artefakt finnes).",
     "note": "App-løype."
   },
-
   "store-assets": {
     "title": "Butikktekster + skjermbilder + ikon",
     "kind": "work",
     "gate": "auto",
-    "inputs": ["prosjekt"],
-    "needs": ["design", "security"],
-    "uses": ["marketingskills", "higgsfield (bilder/video)", "humanizer (tekst)", "agent markedsfører/reklamemaker"],
+    "inputs": [
+      "prosjekt"
+    ],
+    "needs": [
+      "design",
+      "security"
+    ],
+    "uses": [
+      "marketingskills",
+      "higgsfield (bilder/video)",
+      "humanizer (tekst)",
+      "agent markedsfører/reklamemaker",
+      "skill social-media-skill (innlegg)",
+      "skill content-skills (kortvideo)",
+      "skill motion-graphics (lanseringsvideo)",
+      "skill claude-ads (annonseplan)",
+      "Postiz / Meta Ads (kontoer, valgfritt)"
+    ],
     "run": [
       "Skriv butikktekster (navn, undertittel, beskrivelse NO+EN, søkeord) — ingen KI-floskler (humanizer).",
-      "Lag skjermbilder + ikon (higgsfield)."
+      "Lag skjermbilder + ikon (higgsfield).",
+      "Lag lanseringsinnhold med de innebygde skillene: innlegg (social-media-skill), kortvideo-manus (content-skills) og video (motion-graphics). Publiser ALDRI selv: legg utkast i wikien."
     ],
     "done": "Butikktekster + skjermbilder + ikon finnes i prosjektet.",
     "note": "App-løype."
   },
-
   "privacy": {
     "title": "Personvernside",
     "kind": "work",
     "gate": "auto",
-    "inputs": ["prosjekt"],
-    "needs": ["security"],
-    "uses": ["BLA/ISO-rutiner", "personvern"],
-    "run": ["Skriv personvernside (kreves av butikkene + GDPR)."],
+    "inputs": [
+      "prosjekt"
+    ],
+    "needs": [
+      "security"
+    ],
+    "uses": [
+      "BLA/ISO-rutiner",
+      "personvern"
+    ],
+    "run": [
+      "Skriv personvernside (kreves av butikkene + GDPR)."
+    ],
     "done": "Personvernside finnes og er lenket.",
     "note": "App-løype (web dekkes i security-steget)."
   },
-
   "domain-buy": {
     "title": "Kjøpe domene",
     "kind": "gate",
     "gate": "pay",
-    "inputs": ["ønsket domene"],
-    "needs": ["deploy-preview"],
-    "uses": ["Cloudflare Registrar"],
-    "run": ["(Trym) Cloudflare Registrar → kjøp domenet."],
+    "inputs": [
+      "ønsket domene"
+    ],
+    "needs": [
+      "deploy-preview"
+    ],
+    "uses": [
+      "Cloudflare Registrar"
+    ],
+    "run": [
+      "(Trym) Cloudflare Registrar → kjøp domenet."
+    ],
     "done": "Domenet finnes i Cloudflare-kontoen.",
     "onBlock": "Kjøp domene i Cloudflare Registrar (koster penger). Si fra domenenavnet, så kobler jeg det."
   },
-
   "domain-live": {
     "title": "DNS + eget domene live",
     "kind": "infra",
     "gate": "pay",
-    "inputs": ["domene"],
-    "needs": ["domain-buy", "deploy-preview"],
-    "uses": ["wrangler (custom domain)", "DNS"],
-    "run": ["Koble domenet til workeren (custom domain) + sett DNS."],
+    "inputs": [
+      "domene"
+    ],
+    "needs": [
+      "domain-buy",
+      "deploy-preview"
+    ],
+    "uses": [
+      "wrangler (custom domain)",
+      "DNS"
+    ],
+    "run": [
+      "Koble domenet til workeren (custom domain) + sett DNS."
+    ],
     "done": "GET https://<domene> svarer 200.",
     "onBlock": "Domenet må kjøpes først (domain-buy)."
   },
-
   "paywall-live": {
     "title": "Paywall live (ekte betaling)",
     "kind": "gate",
     "gate": "pay",
-    "inputs": ["prosjekt"],
-    "needs": ["launch-prep"],
-    "uses": ["Stripe (web) / RevenueCat (app)"],
-    "run": ["(Trym) sett live-nøkler. (Agent) bytt test → live."],
+    "inputs": [
+      "prosjekt"
+    ],
+    "needs": [
+      "launch-prep"
+    ],
+    "uses": [
+      "Stripe (web) / RevenueCat (app)"
+    ],
+    "run": [
+      "(Trym) sett live-nøkler. (Agent) bytt test → live."
+    ],
     "done": "Ett testkjøp i live-modus går gjennom.",
     "onBlock": "Skru på ekte betaling: Stripe (web) eller RevenueCat (app) live-nøkler."
   },
-
   "launched": {
     "title": "Lansert på ekte domene",
     "kind": "gate",
     "gate": "pay",
-    "inputs": ["prosjekt"],
-    "needs": ["domain-live", "paywall-live"],
+    "inputs": [
+      "prosjekt"
+    ],
+    "needs": [
+      "domain-live",
+      "paywall-live"
+    ],
     "uses": [],
-    "run": ["Annonser på ekte domene etter Tryms endelige ja."],
+    "run": [
+      "Annonser på ekte domene etter Tryms endelige ja."
+    ],
     "done": "Domenet er live og annonsert.",
     "onBlock": "Alt er klart — ditt ja for å lansere offentlig."
   },
-
   "apple-dev": {
     "title": "Apple Developer Program",
     "kind": "gate",
     "gate": "pay",
     "inputs": [],
-    "needs": ["privacy"],
-    "uses": ["Apple-konto"],
-    "run": ["(Trym) developer.apple.com/programs → Enroll ($99/år)."],
+    "needs": [
+      "privacy"
+    ],
+    "uses": [
+      "Apple-konto"
+    ],
+    "run": [
+      "(Trym) developer.apple.com/programs → Enroll ($99/år)."
+    ],
     "done": "Apple Developer-kontoen er aktiv.",
     "onBlock": "Opprett Apple Developer ($99/år) — developer.apple.com/programs. Godkjenning tar 1–2 dager, start tidlig."
   },
-
   "google-play": {
     "title": "Google Play Console",
     "kind": "gate",
     "gate": "pay",
     "inputs": [],
-    "needs": ["privacy"],
-    "uses": ["Google-konto"],
-    "run": ["(Trym) play.google.com/console/signup → betal $25 + ID-verifisering."],
+    "needs": [
+      "privacy"
+    ],
+    "uses": [
+      "Google-konto"
+    ],
+    "run": [
+      "(Trym) play.google.com/console/signup → betal $25 + ID-verifisering."
+    ],
     "done": "Google Play-kontoen er aktiv.",
     "onBlock": "Opprett Google Play Console ($25 engang) — play.google.com/console/signup."
   },
-
   "revenuecat": {
     "title": "RevenueCat + produkter i butikkene",
     "kind": "gate",
     "gate": "pay",
     "inputs": [],
-    "needs": ["apple-dev", "google-play"],
-    "uses": ["RevenueCat", "App Store Connect", "Google Play"],
-    "run": ["(Trym + agent) sett opp RevenueCat, legg produkter i begge butikker, koble SDK."],
+    "needs": [
+      "apple-dev",
+      "google-play"
+    ],
+    "uses": [
+      "RevenueCat",
+      "App Store Connect",
+      "Google Play"
+    ],
+    "run": [
+      "(Trym + agent) sett opp RevenueCat, legg produkter i begge butikker, koble SDK."
+    ],
     "done": "Produkter koblet, testkjøp går gjennom.",
     "onBlock": "Sett opp RevenueCat + kjøp-produkter i App Store + Google Play."
   },
-
   "submit": {
     "title": "Send inn til review",
     "kind": "gate",
     "gate": "pay",
     "inputs": [],
-    "needs": ["eas-build", "store-assets", "revenuecat"],
-    "uses": ["App Store Connect", "Google Play Console"],
-    "run": ["Send appen til review i begge butikker etter Tryms ja."],
+    "needs": [
+      "eas-build",
+      "store-assets",
+      "revenuecat"
+    ],
+    "uses": [
+      "App Store Connect",
+      "Google Play Console"
+    ],
+    "run": [
+      "Send appen til review i begge butikker etter Tryms ja."
+    ],
     "done": "Innsendt til review.",
     "onBlock": "Alt er klart — ditt ja for å sende appen til butikk-review."
   }

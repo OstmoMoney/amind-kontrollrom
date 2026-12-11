@@ -16,6 +16,7 @@ import { handleAuth, currentUser, createSession } from './lib/auth.mjs';
 import { admit, accessOf, isOwner, decide, byToken, listAccess, mailOwner } from './lib/access.mjs';
 import { ghUser, ghLoginStart, ghLoginStatus, ghRepos, ghClone, localClones, guessTemplate, localFolders, readRemote, ghPublish } from './lib/github.mjs';
 import { providersStatus, setProvider } from './lib/providers.mjs';
+import { listTools, setTool, listSkills } from './lib/skills.mjs';
 import { ensureContext, listContext } from './lib/context.mjs';
 import { profileOf } from './lib/profiles.mjs';
 import { STYLES, SHOWCASE, listMotion, saveVideo, resetVideo, deleteVideo } from './lib/motion.mjs';
@@ -246,6 +247,20 @@ const server = http.createServer(async (req, res) => {
       bus.on('change', send);
       req.on('close', () => { clearInterval(ping); bus.off('change', send); });
       return;
+    }
+
+    // Verktøy og skills: innebygd (alltid på), konto (kobles til fra panelet) eller valgfri.
+    // Ingen nøkler lagres her: «koblet til» er brukerens egen bekreftelse på at de har logget inn hos leverandøren.
+    if (p === '/api/tools' && req.method === 'GET') {
+      return json(res, 200, { tools: listTools(), skills: listSkills().map((x) => ({ id: x.id, name: x.name, group: x.group, source: x.source, description: x.description })) });
+    }
+    if (p === '/api/tools' && req.method === 'POST') {
+      if (!isOwner(currentUser(req))) return json(res, 403, { error: 'Bare eieren kan koble verktøy til og fra.' });
+      const b = await body(req);
+      let saved;
+      try { saved = setTool(String(b.id || ''), { on: b.on, linked: b.linked }); } catch (e) { return json(res, 400, { error: e.message }); }
+      logEvent({ kind: 'info', text: `${saved.name}: ${saved.kind === 'konto' ? (saved.linked ? 'koblet til' : 'ikke koblet til') + ', ' : ''}${saved.on ? 'på' : 'av'}.` });
+      return json(res, 200, { ok: true, tools: listTools() });
     }
 
     // Modell-kilder: Claude, GPT (Codex), Gemini, OpenCode. Ingen nøkler her — CLI-ene logger inn selv.

@@ -15,7 +15,7 @@ Lager eller endrer du UI (skjerm, komponent, farge, tema, animasjon): les `data/
 - Er du i tvil om stil: kjør `Skill design-inspirasjon` (undersøker de 6 referansesidene live). Ikke gjett.
 
 ### 2. Bruk verktøyskapet — det som passer
-`data/tools.json` er katalogen. Bruk det oppgaven trenger (ikke alt): `design-inspirasjon` til UI, `Mobbin` til UI-referanser, `WebSearch`/`WebFetch` til research, humanizer/marketing til tekst. Installer/kjør aldri noe som koster penger uten Tryms ja (eller full Maideon-tillatelse).
+`data/tools.json` er katalogen, og feltet `kind` sier hva hvert verktøy er: `innebygd` (følger med Maideon, i `skills/`), `konto` (brukeren kobler til i panelet) eller `valgfri` (eget program, trengs ikke). Ingen skal installere skills: les `SKILL.md` fra `skills/<navn>/` og følg den. Bruk det oppgaven trenger (ikke alt): `design-inspirasjon` og designbiblioteket i `wiki/_design/` til UI, `WebSearch`/`WebFetch` til research, humanizer/marketing til tekst. Installer/kjør aldri noe som koster penger uten Tryms ja (eller full Maideon-tillatelse).
 
 ### 3. Standardene gjelder alltid (se `data/standards.json`)
 Byggefaser: validate → prd → **ui-ref** → mvp → launch.

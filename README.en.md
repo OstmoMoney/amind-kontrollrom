@@ -46,6 +46,15 @@ The **Motion graphics** tab (below Simulation) shows each project's videos, four
 - **The Ad maker** delivers the four videos in its report. They are saved in `data/motion/<project>.json` (gitignored).
 - **The originals** from the skill test live in `public/media/motion/_maideon/` (gitignored, large files).
 
+## Skills, tools and design library
+
+Nobody using Maideon should ever install a skill or set up a tool themselves.
+
+- **Skills are part of the code.** They live in `skills/<name>/SKILL.md`. Open-source skills are included with their license file and a `SOURCE.md` saying where they came from and what the security check found. The rest are written by Maideon. The agent gets the paths on every run (`lib/skills.mjs`).
+- **The tool list** (`data/tools.json`) marks each tool as `innebygd` (built in), `konto` (account) or `valgfri` (optional). Built-in tools are always on. Optional ones are separate programs outside Maideon, and the agents never ask for them.
+- **Accounts are connected from the panel.** Tick an account under "Accounts" and "Connect" appears with the steps. Maideon never stores keys or passwords: you log in with the provider yourself.
+- **The design library** lives in `wiki/_design/`: rules and original code examples per design source, written for agents. Start with `index.md`.
+
 ## Languages
 
 Every page exists in Norwegian and English (`public/i18n.js` + `public/i18n/*.en.js`). The default follows the browser language; the NO/EN switch remembers your choice.
