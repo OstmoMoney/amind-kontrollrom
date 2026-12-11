@@ -36,7 +36,7 @@ brag-output/work/*-silent.mp4
 
 # Bygget offentlig nettside (scripts/build-site.mjs)
 site/public/
-site/.wrangler/
+.wrangler/
 
 # Motion graphics: redigerte videoer per installasjon, og ferdig rendrede originaler (store filer)
 data/motion/

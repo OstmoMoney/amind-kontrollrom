@@ -1,0 +1,12 @@
+# Liten Worker som sender eieren e-post når noen melder seg på ventelista på maideon.com.
+# Den har ingen offentlig adresse: bare Pages-prosjektet «maideon» når den, via service binding.
+# Publiser: cd site/notify-worker && npx wrangler deploy
+# Mottaker: npx wrangler secret put NOTIFY_TO   (en verifisert adresse i Email Routing; står ikke i koden)
+name = "maideon-notify"
+main = "index.js"
+compatibility_date = "2026-12-01"
+workers_dev = false
+preview_urls = false
+
+[[send_email]]
+name = "NOTIFY"

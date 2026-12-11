@@ -9,3 +9,8 @@ compatibility_date = "2026-12-01"
 [[kv_namespaces]]
 binding = "WAITLIST"
 id = "90a526b1672d440285bf8cbf313d6f51"
+
+# E-postvarsel: Workeren «maideon-notify» (site/notify-worker) sender e-posten. Pages kan ikke selv.
+[[services]]
+binding = "NOTIFY_WORKER"
+service = "maideon-notify"
