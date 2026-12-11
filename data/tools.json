@@ -13,35 +13,44 @@
     "note": "Ligger i skills/cli-anything.",
     "kind": "innebygd",
     "skill": "cli-anything",
-    "team": "Automatisering"
+    "team": "Automatisering",
+    "prio": "tillegg"
   },
   {
     "id": "ralph",
-    "name": "Ralph Wiggum-løkka",
+    "name": "Ralph-løkka (jobb til ferdig)",
     "cat": "Agenter & løkker",
-    "what": "Stop-hook som sender Claude tilbake på jobb til oppgaven faktisk er ferdig.",
-    "when": "Lange kodejobber du vil la gå mens du sover. Alltid med tak på antall runder.",
-    "install": "/plugin install ralph-wiggum@claude-plugins-official",
-    "cost": "delvis",
+    "what": "Arbeidsmåte der agenten jobber i runder til et målbart ferdig-kriterium er oppfylt, med tak på antall runder.",
+    "when": "Når oppgaven har en automatisk sjekk (tester, bygg) og agenten ikke skal stoppe før den er grønn.",
+    "install": "Innebygd i Maideon. Ingenting å installere.",
+    "cost": "gratis",
     "costNote": "Gratis plugin, men kan brenne mye tokens. Sett maks runder.",
     "verdict": "prøv",
-    "link": "https://www.aihero.dev/tips-for-ai-coding-with-ralph-wiggum",
-    "note": "",
-    "kind": "valgfri"
+    "link": "https://github.com/anthropics/claude-plugins-official/tree/main/plugins/ralph-loop",
+    "note": "Ligger i skills/ralph. Se SOURCE.md der.",
+    "kind": "innebygd",
+    "team": "Kontor",
+    "license": "Maideons egen",
+    "prio": "tillegg",
+    "skill": "ralph"
   },
   {
     "id": "ecc",
-    "name": "ECC (Everything Claude Code)",
+    "name": "ECC (utvalg på 12 fagskills)",
     "cat": "Agenter & løkker",
-    "what": "68 agenter og 286 skills: planlegging, review, sikkerhet, TDD, frontend.",
-    "when": "Plukk ut enkeltagenter du trenger. Ikke installer alt — det fyller konteksten og gir rot.",
-    "install": "/plugin marketplace add https://github.com/affaan-m/ECC  →  /plugin install ecc@ecc",
+    "what": "Tolv fagskills for selve byggingen: API-design, databasemigreringer, Postgres, feilhåndtering, utrulling, React-ytelse, tilgjengelighet, oversettelser, React Native, SwiftUI, ende-til-ende-tester og klikksti-revisjon.",
+    "when": "Når agenten bygger eller gjennomgår bakside, database, utrulling, mobilapp eller tilgjengelighet.",
+    "install": "Innebygd i Maideon. Ingenting å installere.",
     "cost": "gratis",
     "costNote": "MIT.",
     "verdict": "kanskje",
     "link": "https://github.com/affaan-m/ECC",
-    "note": "Bare installer fra affaan-m/ECC. Prosjektet advarer selv om at kopier kan inneholde skadevare.",
-    "kind": "valgfri"
+    "note": "Ligger i skills/ecc. Se SOURCE.md der.",
+    "kind": "innebygd",
+    "team": "Kontor",
+    "license": "MIT",
+    "prio": "tillegg",
+    "skill": "ecc"
   },
   {
     "id": "herdr",
@@ -53,9 +62,11 @@
     "cost": "gratis",
     "costNote": "",
     "verdict": "prøv",
-    "link": "https://github.com/ogulcancelik/herdr",
+    "link": "https://github.com/herdrdev/herdr",
     "note": "Maideon 2.0 kan senere lese status fra socket-API-et.",
-    "kind": "valgfri"
+    "kind": "valgfri",
+    "team": "Kontor",
+    "coveredBy": "driver"
   },
   {
     "id": "mcpfs",
@@ -66,10 +77,11 @@
     "install": "Linux: cargo build --workspace --locked --release  →  mcpfs-fusefs mount <url> /tmp/mcp",
     "cost": "gratis",
     "costNote": "Apache-2.0.",
-    "verdict": "kanskje",
+    "verdict": "dropp",
     "link": "https://github.com/openai/mcpfs",
-    "note": "Utviklerdemo, ikke klar for produksjon. Bare Linux (FUSE/virtio-fs) — kjører ikke på Windows-PC-en din, men på en VPS.",
-    "kind": "valgfri"
+    "note": "Droppet 2026-12-11: Utviklerdemo som ikke er produksjonsklar, og bare for Linux.",
+    "kind": "valgfri",
+    "team": "Kontor"
   },
   {
     "id": "nemotron",
@@ -82,8 +94,9 @@
     "costNote": "Billig via API (NVIDIA build, Vercel m.fl.). Kan ikke kjøres lokalt på din PC.",
     "verdict": "kanskje",
     "link": "https://build.nvidia.com/nvidia/nemotron-3-ultra-550b-a55b/modelcard",
-    "note": "",
-    "kind": "valgfri"
+    "note": "Krever OpenCode og en nøkkel fra build.nvidia.com. Nøkkelen ligger hos OpenCode.",
+    "kind": "valgfri",
+    "team": "Modeller"
   },
   {
     "id": "opencode",
@@ -95,9 +108,10 @@
     "cost": "gratis",
     "costNote": "Programmet er gratis, modellen koster.",
     "verdict": "kanskje",
-    "link": "https://opencode.ai",
-    "note": "",
-    "kind": "valgfri"
+    "link": "https://github.com/anomalyco/opencode",
+    "note": "Eget program. Brukes som modell-kilde i Maideon når det er installert.",
+    "kind": "valgfri",
+    "team": "Modeller"
   },
   {
     "id": "omniroute",
@@ -108,10 +122,11 @@
     "install": "npx omniroute  (se README)",
     "cost": "gratis",
     "costNote": "",
-    "verdict": "kanskje",
-    "link": "https://github.com/diegosouzapw/OmniRoute",
-    "note": "Ikke send Claude-abonnementet ditt gjennom tredjepartsproxyer. Bruk den bare med vanlige API-nøkler.",
-    "kind": "valgfri"
+    "verdict": "dropp",
+    "link": "https://github.com/cheaper-inference/OmniRoute",
+    "note": "Droppet 2026-12-11: Ruter abonnementer forbi leverandørenes klienter. Risiko for brudd på vilkår, og Maideon har egne modell-kilder.",
+    "kind": "valgfri",
+    "team": "Modeller"
   },
   {
     "id": "emil-skills",
@@ -127,7 +142,8 @@
     "note": "Ligger i skills/emil-skills.",
     "kind": "innebygd",
     "skill": "emil-skills",
-    "team": "Design"
+    "team": "Design",
+    "prio": "standard"
   },
   {
     "id": "hallmark",
@@ -143,7 +159,8 @@
     "note": "Ligger i skills/hallmark.",
     "kind": "innebygd",
     "skill": "hallmark",
-    "team": "Design"
+    "team": "Design",
+    "prio": "tillegg"
   },
   {
     "id": "21st",
@@ -182,7 +199,8 @@
     "note": "Ligger i skills/design-inspirasjon.",
     "kind": "innebygd",
     "skill": "design-inspirasjon",
-    "team": "Design"
+    "team": "Design",
+    "prio": "standard"
   },
   {
     "id": "playwright",
@@ -198,21 +216,32 @@
     "note": "Kjøres ved behov med npx. Ingenting installeres på forhånd.",
     "kind": "innebygd",
     "skill": "playwright",
-    "team": "Kontor"
+    "team": "Test og sikkerhet",
+    "prio": "standard"
   },
   {
     "id": "mobile-agent-testers",
     "name": "mobile-agent-testers",
     "cat": "Testing",
-    "what": "Én Claude-agent per telefon-emulator, med personas. Kjører i GitHub Actions.",
-    "when": "Teste Buzzed på Android/iOS før publisering.",
-    "install": "/plugin marketplace add pierridotite/mobile-agent-testers  →  /plugin install mobile-agent-testers@mobile-agent-testers",
+    "what": "KI-testere på telefon-emulatorer i GitHub Actions, én per persona, språk og skjermstørrelse.",
+    "when": "Før lansering av en iOS- eller Android-app.",
+    "install": "Krever konto. Huk av i panelet og følg «Koble til».",
     "cost": "delvis",
     "costNote": "Gratis repo, men Actions-minutter (særlig macOS) og tokens koster.",
     "verdict": "prøv",
     "link": "https://github.com/pierridotite/mobile-agent-testers",
-    "note": "Lite prosjekt (~32 stjerner).",
-    "kind": "valgfri"
+    "note": "Kjører i ditt eget GitHub-repo. Oppsettet lagrer Claude-innloggingen din som hemmelighet der, så vurder det selv før du setter det opp.",
+    "kind": "konto",
+    "team": "Test og sikkerhet",
+    "skill": "mobile-agent-testers",
+    "connect": {
+      "url": "https://github.com/pierridotite/mobile-agent-testers#quick-start",
+      "steps": [
+        "Lag ditt eget testrepo fra malen på GitHub, og følg oppsettet der.",
+        "Oppsettet ber om Claude-innlogging og lagrer den som hemmelighet i GitHub-repoet ditt. Maideon ser eller lagrer den aldri.",
+        "Si fra til agenten når oppsettet er ferdig, så kjører den testene."
+      ]
+    }
   },
   {
     "id": "junie",
@@ -225,22 +254,27 @@
     "costNote": "$10–30/mnd i kreditter.",
     "verdict": "dropp",
     "link": "https://junie.jetbrains.com",
-    "note": "Overlapper med Claude Code + Playwright.",
-    "kind": "valgfri"
+    "note": "Droppet 2026-12-11: Enda en kodeagent. Overlapper med modell-kildene Maideon har.",
+    "kind": "valgfri",
+    "team": "Test og sikkerhet"
   },
   {
     "id": "headroom",
     "name": "Headroom",
     "cat": "Kontekst & minne",
-    "what": "Komprimerer det agenten leser (logger, filer, verktøysvar) før modellen ser det.",
-    "when": "Lange agentkjøringer som leser mye.",
-    "install": "pip install headroom-ai  →  headroom wrap claude",
+    "what": "Bibliotek som komprimerer verktøysvar, logger og samtalehistorikk før en app sender dem til en språkmodell.",
+    "when": "Når appen som bygges kaller en språkmodell og tokenkostnaden må ned.",
+    "install": "Innebygd i Maideon. Ingenting å installere.",
     "cost": "gratis",
     "costNote": "Lover 60–95 % færre tokens. Uavhengig måling: ~47 % på vanlig kode.",
     "verdict": "prøv",
-    "link": "https://github.com/chopratejas/headroom",
-    "note": "Flere kopier finnes — bruk chopratejas eller headroomlabs-ai.",
-    "kind": "valgfri"
+    "link": "https://github.com/headroomlabs-ai/headroom",
+    "note": "Ligger i skills/headroom. Se SOURCE.md der.",
+    "kind": "innebygd",
+    "team": "Kontor",
+    "license": "Apache-2.0",
+    "prio": "tillegg",
+    "skill": "headroom"
   },
   {
     "id": "llm-wiki",
@@ -256,35 +290,43 @@
     "note": "Ligger i skills/llm-wiki.",
     "kind": "innebygd",
     "skill": "llm-wiki",
-    "team": "Kontor"
+    "team": "Kontor",
+    "prio": "standard"
   },
   {
     "id": "cognee",
     "name": "cognee",
     "cat": "Kontekst & minne",
-    "what": "Kunnskapsgraf + vektorsøk for agenter. Har MCP-server og Claude Code-plugin.",
-    "when": "Senere, hvis wikien blir for stor til å navigere.",
+    "what": "Åpent Python-bibliotek som gjør dokumenter og samtaler om til en kunnskapsgraf med vektorsøk.",
+    "when": "Når en app som bygges skal ha minne over egne dokumenter, og cognee allerede er satt opp.",
     "install": "pip install cognee",
     "cost": "gratis",
     "costNote": "Selvhostet. Mer drift enn wikien.",
     "verdict": "kanskje",
     "link": "https://github.com/topoteretes/cognee",
     "note": "",
-    "kind": "valgfri"
+    "kind": "valgfri",
+    "team": "Kontor",
+    "skill": "cognee",
+    "coveredBy": "llm-wiki"
   },
   {
     "id": "lifeos",
-    "name": "LifeOS / PAI (Daniel Miessler)",
+    "name": "LifeOS (to tenkemetoder)",
     "cat": "Kontekst & minne",
-    "what": "Gjør Claude Code til et personlig operativsystem med mål, minne og rutiner.",
-    "when": "Lån ideer. Ikke installer over ditt eksisterende oppsett.",
-    "install": "npx skills add danielmiessler/LifeOS --skill LifeOS",
+    "what": "To metodeskills: rotårsaksanalyse med postmortem, og førsteprinsipp-tenkning som skiller ekte begrensninger fra antakelser.",
+    "when": "Etter en hendelse eller gjentatt feil, og før et stort arkitekturvalg.",
+    "install": "Innebygd i Maideon. Ingenting å installere.",
     "cost": "gratis",
     "costNote": "",
     "verdict": "kanskje",
     "link": "https://github.com/danielmiessler/LifeOS",
-    "note": "Installeres i ~/.claude — ta backup først.",
-    "kind": "valgfri"
+    "note": "Ligger i skills/lifeos. Se SOURCE.md der.",
+    "kind": "innebygd",
+    "team": "Kontor",
+    "license": "MIT",
+    "prio": "tillegg",
+    "skill": "lifeos"
   },
   {
     "id": "humanizer",
@@ -300,7 +342,8 @@
     "note": "Ligger i skills/humanizer.",
     "kind": "innebygd",
     "skill": "humanizer",
-    "team": "Markedsføring"
+    "team": "Markedsføring",
+    "prio": "standard"
   },
   {
     "id": "unslop",
@@ -316,7 +359,8 @@
     "note": "Ligger i skills/unslop.",
     "kind": "innebygd",
     "skill": "unslop",
-    "team": "Markedsføring"
+    "team": "Markedsføring",
+    "prio": "tillegg"
   },
   {
     "id": "marketingskills",
@@ -332,7 +376,8 @@
     "note": "Ligger i skills/marketingskills.",
     "kind": "innebygd",
     "skill": "marketingskills",
-    "team": "Markedsføring"
+    "team": "Markedsføring",
+    "prio": "standard"
   },
   {
     "id": "chatterbox",
@@ -346,7 +391,9 @@
     "verdict": "prøv",
     "link": "https://github.com/resemble-ai/chatterbox",
     "note": "All lyd får et usynlig vannmerke (Perth).",
-    "kind": "valgfri"
+    "kind": "valgfri",
+    "team": "Video og media",
+    "coveredBy": "higgsfield"
   },
   {
     "id": "handy",
@@ -360,7 +407,8 @@
     "verdict": "bruk",
     "link": "https://github.com/cjpais/Handy",
     "note": "Velg Whisper-modell for norsk.",
-    "kind": "valgfri"
+    "kind": "valgfri",
+    "team": "Kontor"
   },
   {
     "id": "open-higgsfield",
@@ -371,10 +419,11 @@
     "install": "Se usikker-lista",
     "cost": "delvis",
     "costNote": "Programmet er gratis, men genereringen går via Muapi.ai med betalt API-nøkkel. Altså IKKE gratis.",
-    "verdict": "usikker",
-    "link": "https://github.com/Anil-matcha/Open-Higgsfield-AI",
-    "note": "Se «Usikre / mangler lenke» for ekte gratis-alternativer.",
-    "kind": "valgfri"
+    "verdict": "dropp",
+    "link": "https://github.com/Anil-matcha/Open-Generative-AI",
+    "note": "Droppet 2026-12-11: Markedsføres uten innholdsfilter og krever betalt nøkkel hos tredjepart. Behovet dekkes av Higgsfield.",
+    "kind": "valgfri",
+    "team": "Video og media"
   },
   {
     "id": "higgsfield",
@@ -397,7 +446,7 @@
         "Innloggingen ligger hos Claude. Maideon lagrer den aldri."
       ]
     },
-    "team": "Sosiale medier"
+    "team": "Video og media"
   },
   {
     "id": "nomad",
@@ -408,25 +457,34 @@
     "install": "Linux + Docker, se README",
     "cost": "gratis",
     "costNote": "Apache 2.0. Krever kraftig maskin og mye disk (Wikipedia ~100 GB).",
-    "verdict": "kanskje",
+    "verdict": "dropp",
     "link": "https://github.com/Crosstalk-Solutions/project-nomad",
-    "note": "",
-    "kind": "valgfri"
+    "note": "Droppet 2026-12-11: Offline kunnskapsserver. Irrelevant for å bygge apper og nettsider.",
+    "kind": "valgfri",
+    "team": "Annet"
   },
   {
     "id": "n8n",
     "name": "n8n",
     "cat": "Infrastruktur",
-    "what": "Visuelle automatiseringsflyter med noder. Kan kalle Claude og MCP.",
+    "what": "Visuelle automatiseringsflyter med noder. Brukes som driftet tjeneste (n8n Cloud) og styres av agenten via n8n-mcp.",
     "when": "Hvis du vil bygge flyter uten kode (f.eks. «ny anmeldelse → agent → e-post»).",
-    "install": "npx n8n  (selvhostet)",
+    "install": "Krever konto. Huk av i panelet og følg «Koble til».",
     "cost": "delvis",
     "costNote": "Gratis selvhostet, betalt sky.",
     "verdict": "kanskje",
     "link": "https://n8n.io",
     "note": "Maideon 2.0 gjør det meste av dette selv. Usikker på hvilken «n8n-node» du mente.",
-    "kind": "valgfri",
-    "team": "Automatisering"
+    "kind": "konto",
+    "team": "Automatisering",
+    "connect": {
+      "url": "https://n8n.io",
+      "steps": [
+        "Lag konto på n8n Cloud (eller bruk din egen n8n-instans).",
+        "Lag en API-nøkkel under Settings → n8n API.",
+        "Koble til «n8n-mcp» i panelet med adressen og nøkkelen. Maideon lagrer aldri nøkkelen."
+      ]
+    }
   },
   {
     "id": "vps",
@@ -464,7 +522,8 @@
     "link": "",
     "note": "Innebygd: Maideon bruker Git for kode og data.",
     "kind": "innebygd",
-    "team": "Kontor"
+    "team": "Kontor",
+    "prio": "standard"
   },
   {
     "id": "blender-agents",
@@ -475,24 +534,29 @@
     "install": "Se repoene",
     "cost": "gratis",
     "costNote": "",
-    "verdict": "kanskje",
+    "verdict": "dropp",
     "link": "https://github.com/threedle/ll3m",
-    "note": "«BLA» fant jeg ikke — se usikker-lista.",
-    "kind": "valgfri"
+    "note": "Droppet 2026-12-11: LL3M-serveren er lagt ned og lisensen forbyr kommersiell bruk. blender-mcp er GPL. Behovet dekkes av CLI-Anything.",
+    "kind": "valgfri",
+    "team": "Video og media"
   },
   {
     "id": "astryx",
-    "name": "Astryx",
-    "cat": "Plugins & skills",
-    "what": "Claude Code-pluginmarked med mange agenter/skills samlet ett sted.",
-    "when": "Når du vil utforske og installere ferdige plugins til Claude Code.",
-    "install": "/plugin marketplace add meta/astryx",
+    "name": "Astryx (Metas designsystem)",
+    "cat": "Design",
+    "what": "Åpent designsystem for React 19 med 150+ komponenter, temaer og sidemaler. Agenten legger pakka inn i prosjektet.",
+    "when": "Når prosjektet bruker Astryx, eller et nytt React-prosjekt trenger et ferdig komponentbibliotek.",
+    "install": "Innebygd i Maideon. Ingenting å installere.",
     "cost": "gratis",
     "costNote": "",
     "verdict": "prøv",
-    "link": "https://claudemarketplaces.com/plugins/meta-astryx",
-    "note": "Bekreftet av Trym = det han mente med «Astrix».",
-    "kind": "valgfri"
+    "link": "https://github.com/meta/astryx",
+    "note": "Ligger i skills/astryx. Se SOURCE.md der.",
+    "kind": "innebygd",
+    "team": "Design",
+    "license": "MIT",
+    "prio": "tillegg",
+    "skill": "astryx"
   },
   {
     "id": "peekly",
@@ -688,20 +752,21 @@
     "note": "Ligger i skills/seed.",
     "kind": "innebygd",
     "skill": "seed",
-    "team": "Research"
+    "team": "Research",
+    "prio": "standard"
   },
   {
     "id": "sellbird",
     "name": "Sellbird",
     "cat": "Skrive & markedsføring",
-    "what": "Open-source salgsagent (AGPL). Finner kjøpere/beslutningstakere, verifiserer e-post, skriver cold mail, håndterer replies (utkast m/ godkjenning).",
+    "what": "Åpen salgsagent (AGPL-3.0) som finner beslutningstakere, verifiserer e-post og skriver utkast til cold mail.",
     "when": "AKTIVERES FØR LANSERING: finn og nå de du skal selge til, svar på replies.",
     "install": "Klonet til AgentRunner/external/sellbird. Python-app, kjører på din Claude-plan.",
     "cost": "delvis",
     "costNote": "Koden gratis (AGPL). Utsending krever din e-post/inbox + godkjenning.",
     "verdict": "prøv",
     "link": "https://github.com/ethanplusai/sellbird",
-    "note": "KREVER Trym: oppsett av inbox + godkjenning av utsending. Svar er utkast som standard.",
+    "note": "Eget Python-program. Ikke bygget inn på grunn av AGPL.",
     "kind": "valgfri",
     "team": "Markedsføring"
   },
@@ -709,15 +774,17 @@
     "id": "ltx2",
     "name": "LTX-2 (åpen video)",
     "cat": "Media",
-    "what": "Åpen tekst-til-video / bilde-til-video med åpne vekter. Erstatter proprietær Lemo/LemonSlice.",
+    "what": "Lightricks sin lyd- og videomodell. Koden er Apache-2.0, vektene har egen lisens, og lokal kjøring krever GPU.",
     "when": "Når du vil lage film/video uten betalt API.",
     "install": "Åpne vekter — kjøres på GPU (lokalt kraftig / leid).",
     "cost": "gratis",
     "costNote": "Vekter gratis, men trenger GPU. Lemo/LemonSlice selv er IKKE open source (betalt API).",
     "verdict": "kanskje",
-    "link": "https://en.wikipedia.org/wiki/LTX-2",
+    "link": "https://github.com/Lightricks/LTX-2",
     "note": "Lemo-opuscar/LemonSlice er proprietær avatar-video — ikke installerbar. LTX-2 er den åpne erstatteren.",
-    "kind": "valgfri"
+    "kind": "valgfri",
+    "team": "Video og media",
+    "coveredBy": "higgsfield"
   },
   {
     "id": "vercel",
@@ -780,7 +847,8 @@
     "note": "Ligger i skills/launch-prep.",
     "kind": "innebygd",
     "skill": "launch-prep",
-    "team": "Kontor"
+    "team": "Lansering",
+    "prio": "standard"
   },
   {
     "id": "skill-pre-launch-qa",
@@ -796,7 +864,8 @@
     "note": "Ligger i skills/pre-launch-qa.",
     "kind": "innebygd",
     "skill": "pre-launch-qa",
-    "team": "Kontor"
+    "team": "Test og sikkerhet",
+    "prio": "standard"
   },
   {
     "id": "security-audit",
@@ -812,7 +881,8 @@
     "note": "Ligger i skills/security-audit.",
     "kind": "innebygd",
     "skill": "security-audit",
-    "team": "Kontor"
+    "team": "Test og sikkerhet",
+    "prio": "standard"
   },
   {
     "id": "motion-graphics",
@@ -828,7 +898,8 @@
     "note": "Se fanen Motion graphics.",
     "kind": "innebygd",
     "skill": "motion-graphics",
-    "team": "Design"
+    "team": "Video og media",
+    "prio": "standard"
   },
   {
     "id": "designbibliotek",
@@ -843,7 +914,8 @@
     "link": "",
     "note": "Ligger i wiki/_design.",
     "kind": "innebygd",
-    "team": "Design"
+    "team": "Design",
+    "prio": "standard"
   },
   {
     "id": "claude-ads",
@@ -860,7 +932,8 @@
     "team": "Annonser",
     "kind": "innebygd",
     "license": "MIT",
-    "skill": "claude-ads"
+    "skill": "claude-ads",
+    "prio": "standard"
   },
   {
     "id": "meta-ads",
@@ -927,7 +1000,8 @@
     "team": "Sosiale medier",
     "kind": "innebygd",
     "license": "MIT",
-    "skill": "social-media-skill"
+    "skill": "social-media-skill",
+    "prio": "standard"
   },
   {
     "id": "remotion",
@@ -941,9 +1015,10 @@
     "verdict": "har",
     "link": "https://github.com/remotion-dev/remotion",
     "note": "",
-    "team": "Sosiale medier",
+    "team": "Video og media",
     "kind": "valgfri",
-    "license": "Remotion-lisens"
+    "license": "Remotion-lisens",
+    "coveredBy": "motion-graphics"
   },
   {
     "id": "content-skills",
@@ -960,7 +1035,8 @@
     "team": "Sosiale medier",
     "kind": "innebygd",
     "license": "MIT",
-    "skill": "content-skills"
+    "skill": "content-skills",
+    "prio": "tillegg"
   },
   {
     "id": "hyperframes",
@@ -974,10 +1050,11 @@
     "verdict": "har",
     "link": "https://github.com/heygen-com/hyperframes",
     "note": "Ligger i skills/hyperframes.",
-    "team": "Sosiale medier",
+    "team": "Video og media",
     "kind": "valgfri",
     "license": "Apache-2.0",
-    "skill": "hyperframes"
+    "skill": "hyperframes",
+    "coveredBy": "motion-graphics"
   },
   {
     "id": "postiz",
@@ -1045,7 +1122,8 @@
     "team": "Automatisering",
     "kind": "innebygd",
     "license": "MIT",
-    "skill": "n8n-skills"
+    "skill": "n8n-skills",
+    "prio": "tillegg"
   },
   {
     "id": "browser-use",
@@ -1062,7 +1140,8 @@
     "team": "Automatisering",
     "kind": "valgfri",
     "license": "MIT",
-    "skill": "browser-use"
+    "skill": "browser-use",
+    "coveredBy": "playwright"
   },
   {
     "id": "ui-ux-pro-max",
@@ -1079,7 +1158,8 @@
     "team": "Design",
     "kind": "innebygd",
     "license": "MIT",
-    "skill": "ui-ux-pro-max"
+    "skill": "ui-ux-pro-max",
+    "prio": "standard"
   },
   {
     "id": "impeccable",
@@ -1096,24 +1176,26 @@
     "team": "Design",
     "kind": "innebygd",
     "license": "Apache-2.0",
-    "skill": "impeccable"
+    "skill": "impeccable",
+    "prio": "standard"
   },
   {
     "id": "understand-everything",
-    "name": "Understand-Anything (lærer)",
+    "name": "Forstå kodebasen",
     "cat": "Design",
-    "what": "Eget tillegg som bygger en kunnskapsgraf over en kodebase og viser den i et lokalt dashbord.",
-    "when": "Når noen skal lære seg en ukjent kodebase eller se hva en endring berører.",
-    "install": "Eget program utenfor Maideon. Trengs ikke.",
+    "what": "Maideons egen metode for å sette seg inn i en kodebase: skriver kodekart og omvisning i wikien.",
+    "when": "Når noen skal lære en ukjent kodebase eller se hva en endring berører.",
+    "install": "Innebygd i Maideon. Ingenting å installere.",
     "cost": "gratis",
-    "costNote": "MIT.",
+    "costNote": "Maideons egen.",
     "verdict": "har",
     "link": "https://github.com/Egonex-AI/Understand-Anything",
     "note": "Ligger i skills/understand-everything.",
-    "team": "Design",
-    "kind": "valgfri",
+    "team": "Kontor",
+    "kind": "innebygd",
     "license": "MIT",
-    "skill": "understand-everything"
+    "skill": "understand-everything",
+    "prio": "tillegg"
   },
   {
     "id": "taste-skill",
@@ -1130,7 +1212,8 @@
     "team": "Design",
     "kind": "innebygd",
     "license": "MIT",
-    "skill": "taste-skill"
+    "skill": "taste-skill",
+    "prio": "tillegg"
   },
   {
     "id": "archify",
@@ -1147,7 +1230,8 @@
     "team": "Design",
     "kind": "valgfri",
     "license": "Apache-2.0",
-    "skill": "archify"
+    "skill": "archify",
+    "coveredBy": "diagram-design"
   },
   {
     "id": "diagram-design",
@@ -1164,7 +1248,8 @@
     "team": "Design",
     "kind": "innebygd",
     "license": "MIT",
-    "skill": "diagram-design"
+    "skill": "diagram-design",
+    "prio": "tillegg"
   },
   {
     "id": "agent-research",
@@ -1181,24 +1266,26 @@
     "team": "Research",
     "kind": "valgfri",
     "license": "MIT",
-    "skill": "agent-research"
+    "skill": "agent-research",
+    "coveredBy": "last30days"
   },
   {
     "id": "last30days",
-    "name": "last30days",
+    "name": "Siste 30 dager (trendsøk)",
     "cat": "Validering & marked",
-    "what": "Undersøker hva folk har sagt om et tema de siste 30 dagene på Reddit, X, YouTube, Hacker News og GitHub, med kilder.",
-    "when": "Til ferske stemningsbilder og trender når skillet allerede er installert hos brukeren.",
-    "install": "Eget program utenfor Maideon. Trengs ikke.",
-    "cost": "delvis",
-    "costNote": "MIT.",
+    "what": "Maideons egen metode for trendsøk: hva folk sier om et tema de siste 30 dagene, med vanlig nettsøk og kilder.",
+    "when": "Til ferske stemningsbilder om et tema, et produkt eller en konkurrent.",
+    "install": "Innebygd i Maideon. Ingenting å installere.",
+    "cost": "gratis",
+    "costNote": "Maideons egen.",
     "verdict": "har",
     "link": "https://github.com/mvanhorn/last30days-skill",
     "note": "Ligger i skills/last30days.",
     "team": "Research",
-    "kind": "valgfri",
+    "kind": "innebygd",
     "license": "MIT",
-    "skill": "last30days"
+    "skill": "last30days",
+    "prio": "tillegg"
   },
   {
     "id": "firecrawl",
@@ -1240,7 +1327,8 @@
     "team": "Research",
     "kind": "innebygd",
     "license": "MIT",
-    "skill": "context7"
+    "skill": "context7",
+    "prio": "standard"
   },
   {
     "id": "superpowers",
@@ -1257,7 +1345,8 @@
     "team": "Kontor",
     "kind": "innebygd",
     "license": "MIT",
-    "skill": "superpowers"
+    "skill": "superpowers",
+    "prio": "standard"
   },
   {
     "id": "claude-mem",
@@ -1274,7 +1363,8 @@
     "team": "Kontor",
     "kind": "valgfri",
     "license": "Apache-2.0",
-    "skill": "claude-mem"
+    "skill": "claude-mem",
+    "coveredBy": "llm-wiki"
   },
   {
     "id": "ponytail",
@@ -1291,6 +1381,41 @@
     "team": "Kontor",
     "kind": "innebygd",
     "license": "MIT",
-    "skill": "ponytail"
+    "skill": "ponytail",
+    "prio": "tillegg"
+  },
+  {
+    "id": "driver",
+    "name": "Maideons driver",
+    "cat": "Agenter & løkker",
+    "what": "Går gjennom playbook-stegene ett for ett, starter riktig rolle og stopper ved sperrer til du har sagt ja.",
+    "when": "Alltid. Dette er kjernen i Maideon.",
+    "install": "Innebygd i Maideon. Ingenting å installere.",
+    "cost": "gratis",
+    "costNote": "Maideons egen.",
+    "verdict": "har",
+    "link": "",
+    "note": "lib/driver.mjs",
+    "kind": "innebygd",
+    "team": "Kontor",
+    "prio": "standard"
+  },
+  {
+    "id": "pathfinder",
+    "name": "Pathfinder (arkitekturkart)",
+    "cat": "Agenter & løkker",
+    "what": "Kartlegger arkitekturen og finner duplikater i en kodebase før en refaktorering.",
+    "when": "Før større opprydding eller refaktorering.",
+    "install": "Innebygd i Maideon. Ingenting å installere.",
+    "cost": "gratis",
+    "costNote": "Åpen kilde.",
+    "verdict": "har",
+    "link": "https://github.com/thedotmack/claude-mem",
+    "note": "Ligger i skills/pathfinder. Se SOURCE.md der.",
+    "kind": "innebygd",
+    "team": "Kontor",
+    "prio": "tillegg",
+    "skill": "pathfinder",
+    "license": "Apache-2.0"
   }
 ]

@@ -1,172 +1,216 @@
 [
-  {
-    "id": "validate",
-    "name": "Validér",
-    "icon": "🔎",
-    "color": "#38bdf8",
-    "group": "Byggefaser",
-    "order": 1,
-    "short": "Først: finn ut om vi faktisk løser et ekte problem som folk vil ha løst.",
-    "what": "Markeds- og konkurrentanalyse før vi bygger: finnes problemet, hvor mange har det, hva finnes alt, hva tjener de penger på, hvor er hullet. Unngå å bygge noe ingen vil ha.",
-    "how": "Research via Peekly, App Magic og Sensor Tower (app-marked, nedlastinger, inntekter, paywalls, annonser). Produktsjefen samler funnene. Resultat: en kort go/no-go med tall.",
-    "agent": "produktsjef",
-    "link": "https://appmagic.rocks",
-    "appliesTo": "alle"
-  },
-  {
-    "id": "prd",
-    "name": "PRD (prd.md)",
-    "icon": "📄",
-    "color": "#818cf8",
-    "group": "Byggefaser",
-    "order": 2,
-    "short": "Gjør idéen om til et strukturert produktkravdokument før koding.",
-    "what": "prd.md i prosjektet: hva vi bygger, hvem det er for, problemet det løser, kjernefunksjoner (core features), og hvordan det skal fungere. Én kilde å kode mot.",
-    "how": "Produktsjefen skriver prd.md fra validér-funnene. Coding-agenten bygger mot den — ikke mot løse idéer.",
-    "agent": "produktsjef",
-    "appliesTo": "alle"
-  },
-  {
-    "id": "ui-ref",
-    "name": "UI-referanser",
-    "icon": "🎨",
-    "color": "#f472b6",
-    "group": "Byggefaser",
-    "order": 3,
-    "short": "Byggeren henter ekte UI-referanser FØR den designer skjermer — primært via design-inspirasjon-skillen.",
-    "what": "Design ikke fra løse lufta: finn hvordan de beste appene løser de samme skjermene (onboarding, paywall, feeds, innstillinger) og lån mønstrene.",
-    "how": "Kjør Skill design-inspirasjon (seks referansesider, live) + WebSearch for mønstre (onboarding, paywall, feeds, innstillinger). Mobbin er et fint supplement MEN krever innlogging og er ikke automatisk tilgjengelig for agenten — ikke stopp på det.",
-    "agent": "bygger",
-    "link": "https://mobbin.com",
-    "appliesTo": "ui"
-  },
-  {
-    "id": "mvp",
-    "name": "Bygg MVP",
-    "icon": "🧱",
-    "color": "#34d399",
-    "group": "Byggefaser",
-    "order": 4,
-    "short": "Bygg den minste versjonen som faktisk løser kjerneproblemet — ikke alt på én gang.",
-    "what": "Kjernefunksjonene fra PRD-en, bygget og kjørbare. Nok til å teste med ekte brukere, ikke en ferdig butikk-app.",
-    "how": "Byggeren koder mot prd.md og UI-referansene. Testeren og MiroFish stresstester før lansering.",
-    "agent": "bygger",
-    "appliesTo": "alle"
-  },
-  {
-    "id": "launch",
-    "name": "Lanseringsstack: Auth · RevenueCat · PostHog",
-    "icon": "🚀",
-    "color": "#fbbf24",
-    "group": "Byggefaser",
-    "order": 5,
-    "short": "Før lansering: innlogging, betaling og analyse på plass.",
-    "what": "Auth (innlogging/konto), RevenueCat for abonnement og kjøp på tvers av App Store og Google Play, og PostHog for produktanalyse (hva brukerne faktisk gjør, funnels, retention).",
-    "how": "Byggeren kobler på RevenueCat og PostHog etter deres SDK-er. Erstatter f.eks. en simulert pro-lås (som Buzzed har i dag) med ekte kjøp.",
-    "agent": "bygger",
-    "link": "https://www.revenuecat.com",
-    "note": "Posthog er valgt for analyse. RevenueCat håndterer kjøp uten at du må skrive betalingskode per plattform.",
-    "appliesTo": "apper"
-  },
-  {
-    "id": "testing",
-    "name": "Testing",
-    "icon": "✓",
-    "color": "#f59e0b",
-    "group": "Alltid – sikkerhet & kvalitet",
-    "order": 6,
-    "short": "Ingenting publiseres uten at det er testet.",
-    "what": "Hvert prosjekt kjøres gjennom testene sine (expo-doctor, lint, manuell gjennomgang av skjermer og flyt) før det regnes som ferdig.",
-    "how": "Testeren kjører automatisk. Standardvakten sjekker at siste test er grønn og ikke for gammel.",
-    "agent": "tester",
-    "appliesTo": "alle"
-  },
-  {
-    "id": "cloudflare",
-    "name": "Cloudflare-sikkerhet",
-    "icon": "⛉",
-    "color": "#f6821f",
-    "group": "Alltid – sikkerhet & kvalitet",
-    "order": 7,
-    "short": "Det essensielle for sikkerhet gjøres av Cloudflare — på alle prosjekter som har en nettside eller backend.",
-    "what": "WAF (brannmur), Turnstile mot bots, rate limiting, HTTPS og sikkerhets-headere. For Workers/Pages også secrets i stedet for nøkler i koden.",
-    "how": "Cloudflare security-audit-skillet (MIT) kjører en gjennomgang, og turnstile-spin setter opp bot-vern. Standardvakten sjekker at det er på plass.",
-    "agent": "standardvakt",
-    "link": "https://github.com/cloudflare/security-audit-skill",
-    "appliesTo": "web"
-  },
-  {
-    "id": "bla",
-    "name": "BLA — vern mot AI-reversering",
-    "icon": "🛡",
-    "color": "#a855f7",
-    "group": "Alltid – sikkerhet & kvalitet",
-    "order": 8,
-    "short": "Koden som sendes ut gjøres vanskelig for AI-agenter å reversere.",
-    "what": "BLA (Blind LLM Agents) herder binær, Electron, JS-bundle, Python og WASM: legger inn støy og lokkekoder som får AI-reverseringsagenter til å bruke opp tokens og hallusinere, mens appen kjører likt for brukeren.",
-    "how": "npx bla-agents harden på det ferdige byggesteget. Kjøres sist, rett før publisering, på en kopi — aldri på kildekoden du jobber i.",
-    "agent": "standardvakt",
-    "link": "https://github.com/SairajMN/bla",
-    "note": "Usikker: tallene (token-forbruk) er prosjektets egne, ikke uavhengig verifisert, og det finnes mange like forks. Behandle det som ekstra lag, ikke garanti.",
-    "appliesTo": "publisert"
-  },
-  {
-    "id": "iso",
-    "name": "ISO-krav",
-    "icon": "§",
-    "color": "#60a5fa",
-    "group": "Alltid – sikkerhet & kvalitet",
-    "order": 9,
-    "short": "Prosjekter som håndterer brukerdata følger ISO-rammeverkene.",
-    "what": "ISO 27001 (informasjonssikkerhet), ISO 27701 (personvern) og ISO 42001 (styring av AI). Dette er rutiner og dokumentasjon — tilgangsstyring, dataflyt, sletting, risikovurdering — ikke kode.",
-    "how": "Standardvakten sjekker at et prosjekt har en kort ISO-sjekkliste i wikien og at personvern/sletting er beskrevet. Full sertifisering er en egen jobb.",
-    "agent": "standardvakt",
-    "note": "Bekreftet av Trym: ISO 27001 + 27701 + 42001.",
-    "appliesTo": "brukerdata"
-  },
-  {
-    "id": "mirofish",
-    "name": "MiroFish-simulering",
-    "icon": "🐟",
-    "color": "#00d9a3",
-    "group": "Alltid – sikkerhet & kvalitet",
-    "order": 10,
-    "short": "Alt som kan adopteres av brukere testes i en simulert verden før lansering — både agent-personaer og apper med et publikum.",
-    "what": "MiroFish lager mange agenter fra et frø, slipper dem løs i en simulert sosial verden og lar deg prate med hver av dem. For apper som Buzzed brukes det til å simulere brukeradopsjon: hvordan folk oppdager, prøver, anbefaler og mister interessen — før ekte lansering og markedsføring.",
-    "how": "MiroFish-Offline (nikmcfly) kjører lokalt med Ollama + Neo4j — ingen API-kostnad. Standardvakten sjekker om prosjektet har kjørt en adopsjons- eller persona-simulering.",
-    "agent": "standardvakt",
-    "link": "https://github.com/nikmcfly/mirofish-offline",
-    "note": "Offline-forken er valgt så det ikke koster API-penger. Original MiroFish er AGPL + skytjenester — lån konseptet, ikke koden.",
-    "appliesTo": "brukere"
-  },
-  {
-    "id": "launch-prep",
-    "name": "Launch-prep",
-    "icon": "🚀",
-    "color": "#22c55e",
-    "group": "Alltid",
-    "order": 11,
-    "short": "Fra dag én: landingsside, Vercel, CI/CD, PostHog, paywall, App Store-sjekkliste — tilpasset type.",
-    "how": "Kjør Skill launch-prep ved start av prosjektet. Sett opp lanseringsstacken klar, flagg det Trym må gjøre selv (kontoer/betaling)."
-  },
-  {
-    "id": "pre-launch-qa",
-    "name": "Pre-launch QA",
-    "icon": "🧪",
-    "color": "#f59e0b",
-    "group": "Alltid",
-    "order": 12,
-    "short": "Før launch: offline, state-persistens, debounce (5x trykk=1), dark mode-lesbarhet, tomme tilstander.",
-    "how": "Kjør Skill pre-launch-qa før innsending. PASS/FAIL med bevis i QA.md. Fiks FAIL før launch."
-  },
-  {
-    "id": "security",
-    "name": "Sikkerhet",
-    "icon": "🛡️",
-    "color": "#ef4444",
-    "group": "Alltid",
-    "order": 13,
-    "short": "Granskes mot fast sårbarhetsliste før lansering (Rapid Reset, JWT-confusion, ReDoS, SSTI, XXE, prototype pollution m.fl.).",
-    "how": "Sikkerhetsvakten kjører Skill security-review + sjekker den faste lista. Rapporterer funn + alvorlighet, foreslår fiks (endrer ikke selv)."
-  }
+    {
+        "id": "validate",
+        "name": "Validér",
+        "icon": "🔎",
+        "color": "#38bdf8",
+        "group": "Byggefaser",
+        "order": 1,
+        "short": "Først: finn ut om vi faktisk løser et ekte problem som folk vil ha løst.",
+        "what": "Markeds- og konkurrentanalyse før vi bygger: finnes problemet, hvor mange har det, hva finnes alt, hva tjener de penger på, hvor er hullet. Unngå å bygge noe ingen vil ha.",
+        "how": "Research via Peekly, App Magic og Sensor Tower (app-marked, nedlastinger, inntekter, paywalls, annonser). Produktsjefen samler funnene. Resultat: en kort go/no-go med tall.",
+        "agent": "produktsjef",
+        "link": "https://appmagic.rocks",
+        "appliesTo": "alle",
+        "skills": [
+            "seed",
+            "last30days",
+            "marketingskills"
+        ]
+    },
+    {
+        "id": "prd",
+        "name": "PRD (prd.md)",
+        "icon": "📄",
+        "color": "#818cf8",
+        "group": "Byggefaser",
+        "order": 2,
+        "short": "Gjør idéen om til et strukturert produktkravdokument før koding.",
+        "what": "prd.md i prosjektet: hva vi bygger, hvem det er for, problemet det løser, kjernefunksjoner (core features), og hvordan det skal fungere. Én kilde å kode mot.",
+        "how": "Produktsjefen skriver prd.md fra validér-funnene. Coding-agenten bygger mot den — ikke mot løse idéer.",
+        "agent": "produktsjef",
+        "appliesTo": "alle",
+        "skills": [
+            "superpowers"
+        ]
+    },
+    {
+        "id": "ui-ref",
+        "name": "UI-referanser",
+        "icon": "🎨",
+        "color": "#f472b6",
+        "group": "Byggefaser",
+        "order": 3,
+        "short": "Byggeren henter ekte UI-referanser FØR den designer skjermer — primært via design-inspirasjon-skillen.",
+        "what": "Design ikke fra løse lufta: finn hvordan de beste appene løser de samme skjermene (onboarding, paywall, feeds, innstillinger) og lån mønstrene.",
+        "how": "Kjør Skill design-inspirasjon (seks referansesider, live) + WebSearch for mønstre (onboarding, paywall, feeds, innstillinger). Mobbin er et fint supplement MEN krever innlogging og er ikke automatisk tilgjengelig for agenten — ikke stopp på det.",
+        "agent": "bygger",
+        "link": "https://mobbin.com",
+        "appliesTo": "ui",
+        "skills": [
+            "design-inspirasjon",
+            "ui-ux-pro-max",
+            "impeccable",
+            "emil-skills"
+        ]
+    },
+    {
+        "id": "mvp",
+        "name": "Bygg MVP",
+        "icon": "🧱",
+        "color": "#34d399",
+        "group": "Byggefaser",
+        "order": 4,
+        "short": "Bygg den minste versjonen som faktisk løser kjerneproblemet — ikke alt på én gang.",
+        "what": "Kjernefunksjonene fra PRD-en, bygget og kjørbare. Nok til å teste med ekte brukere, ikke en ferdig butikk-app.",
+        "how": "Byggeren koder mot prd.md og UI-referansene. Testeren og MiroFish stresstester før lansering.",
+        "agent": "bygger",
+        "appliesTo": "alle",
+        "skills": [
+            "superpowers",
+            "ponytail",
+            "context7"
+        ]
+    },
+    {
+        "id": "launch",
+        "name": "Lanseringsstack: Auth · RevenueCat · PostHog",
+        "icon": "🚀",
+        "color": "#fbbf24",
+        "group": "Byggefaser",
+        "order": 5,
+        "short": "Før lansering: innlogging, betaling og analyse på plass.",
+        "what": "Auth (innlogging/konto), RevenueCat for abonnement og kjøp på tvers av App Store og Google Play, og PostHog for produktanalyse (hva brukerne faktisk gjør, funnels, retention).",
+        "how": "Byggeren kobler på RevenueCat og PostHog etter deres SDK-er. Erstatter f.eks. en simulert pro-lås (som Buzzed har i dag) med ekte kjøp.",
+        "agent": "bygger",
+        "link": "https://www.revenuecat.com",
+        "note": "Posthog er valgt for analyse. RevenueCat håndterer kjøp uten at du må skrive betalingskode per plattform.",
+        "appliesTo": "apper",
+        "skills": [
+            "launch-prep",
+            "claude-ads"
+        ]
+    },
+    {
+        "id": "testing",
+        "name": "Testing",
+        "icon": "✓",
+        "color": "#f59e0b",
+        "group": "Alltid – sikkerhet & kvalitet",
+        "order": 6,
+        "short": "Ingenting publiseres uten at det er testet.",
+        "what": "Hvert prosjekt kjøres gjennom testene sine (expo-doctor, lint, manuell gjennomgang av skjermer og flyt) før det regnes som ferdig.",
+        "how": "Testeren kjører automatisk. Standardvakten sjekker at siste test er grønn og ikke for gammel.",
+        "agent": "tester",
+        "appliesTo": "alle",
+        "skills": [
+            "pre-launch-qa",
+            "playwright"
+        ]
+    },
+    {
+        "id": "cloudflare",
+        "name": "Cloudflare-sikkerhet",
+        "icon": "⛉",
+        "color": "#f6821f",
+        "group": "Alltid – sikkerhet & kvalitet",
+        "order": 7,
+        "short": "Det essensielle for sikkerhet gjøres av Cloudflare — på alle prosjekter som har en nettside eller backend.",
+        "what": "WAF (brannmur), Turnstile mot bots, rate limiting, HTTPS og sikkerhets-headere. For Workers/Pages også secrets i stedet for nøkler i koden.",
+        "how": "Cloudflare security-audit-skillet (MIT) kjører en gjennomgang, og turnstile-spin setter opp bot-vern. Standardvakten sjekker at det er på plass.",
+        "agent": "standardvakt",
+        "link": "https://github.com/cloudflare/security-audit-skill",
+        "appliesTo": "web",
+        "skills": [
+            "security-audit"
+        ]
+    },
+    {
+        "id": "bla",
+        "name": "BLA — vern mot AI-reversering",
+        "icon": "🛡",
+        "color": "#a855f7",
+        "group": "Alltid – sikkerhet & kvalitet",
+        "order": 8,
+        "short": "Koden som sendes ut gjøres vanskelig for AI-agenter å reversere.",
+        "what": "BLA (Blind LLM Agents) herder binær, Electron, JS-bundle, Python og WASM: legger inn støy og lokkekoder som får AI-reverseringsagenter til å bruke opp tokens og hallusinere, mens appen kjører likt for brukeren.",
+        "how": "npx bla-agents harden på det ferdige byggesteget. Kjøres sist, rett før publisering, på en kopi — aldri på kildekoden du jobber i.",
+        "agent": "standardvakt",
+        "link": "https://github.com/SairajMN/bla",
+        "note": "Usikker: tallene (token-forbruk) er prosjektets egne, ikke uavhengig verifisert, og det finnes mange like forks. Behandle det som ekstra lag, ikke garanti.",
+        "appliesTo": "publisert"
+    },
+    {
+        "id": "iso",
+        "name": "ISO-krav",
+        "icon": "§",
+        "color": "#60a5fa",
+        "group": "Alltid – sikkerhet & kvalitet",
+        "order": 9,
+        "short": "Prosjekter som håndterer brukerdata følger ISO-rammeverkene.",
+        "what": "ISO 27001 (informasjonssikkerhet), ISO 27701 (personvern) og ISO 42001 (styring av AI). Dette er rutiner og dokumentasjon — tilgangsstyring, dataflyt, sletting, risikovurdering — ikke kode.",
+        "how": "Standardvakten sjekker at et prosjekt har en kort ISO-sjekkliste i wikien og at personvern/sletting er beskrevet. Full sertifisering er en egen jobb.",
+        "agent": "standardvakt",
+        "note": "Bekreftet av Trym: ISO 27001 + 27701 + 42001.",
+        "appliesTo": "brukerdata",
+        "skills": [
+            "security-audit"
+        ]
+    },
+    {
+        "id": "mirofish",
+        "name": "MiroFish-simulering",
+        "icon": "🐟",
+        "color": "#00d9a3",
+        "group": "Alltid – sikkerhet & kvalitet",
+        "order": 10,
+        "short": "Alt som kan adopteres av brukere testes i en simulert verden før lansering — både agent-personaer og apper med et publikum.",
+        "what": "MiroFish lager mange agenter fra et frø, slipper dem løs i en simulert sosial verden og lar deg prate med hver av dem. For apper som Buzzed brukes det til å simulere brukeradopsjon: hvordan folk oppdager, prøver, anbefaler og mister interessen — før ekte lansering og markedsføring.",
+        "how": "MiroFish-Offline (nikmcfly) kjører lokalt med Ollama + Neo4j — ingen API-kostnad. Standardvakten sjekker om prosjektet har kjørt en adopsjons- eller persona-simulering.",
+        "agent": "standardvakt",
+        "link": "https://github.com/nikmcfly/mirofish-offline",
+        "note": "Offline-forken er valgt så det ikke koster API-penger. Original MiroFish er AGPL + skytjenester — lån konseptet, ikke koden.",
+        "appliesTo": "brukere"
+    },
+    {
+        "id": "launch-prep",
+        "name": "Launch-prep",
+        "icon": "🚀",
+        "color": "#22c55e",
+        "group": "Alltid",
+        "order": 11,
+        "short": "Fra dag én: landingsside, Vercel, CI/CD, PostHog, paywall, App Store-sjekkliste — tilpasset type.",
+        "how": "Kjør Skill launch-prep ved start av prosjektet. Sett opp lanseringsstacken klar, flagg det Trym må gjøre selv (kontoer/betaling).",
+        "skills": [
+            "launch-prep",
+            "marketingskills"
+        ]
+    },
+    {
+        "id": "pre-launch-qa",
+        "name": "Pre-launch QA",
+        "icon": "🧪",
+        "color": "#f59e0b",
+        "group": "Alltid",
+        "order": 12,
+        "short": "Før launch: offline, state-persistens, debounce (5x trykk=1), dark mode-lesbarhet, tomme tilstander.",
+        "how": "Kjør Skill pre-launch-qa før innsending. PASS/FAIL med bevis i QA.md. Fiks FAIL før launch.",
+        "skills": [
+            "pre-launch-qa",
+            "impeccable"
+        ]
+    },
+    {
+        "id": "security",
+        "name": "Sikkerhet",
+        "icon": "🛡️",
+        "color": "#ef4444",
+        "group": "Alltid",
+        "order": 13,
+        "short": "Granskes mot fast sårbarhetsliste før lansering (Rapid Reset, JWT-confusion, ReDoS, SSTI, XXE, prototype pollution m.fl.).",
+        "how": "Sikkerhetsvakten kjører Skill security-review + sjekker den faste lista. Rapporterer funn + alvorlighet, foreslår fiks (endrer ikke selv).",
+        "skills": [
+            "security-audit"
+        ]
+    }
 ]

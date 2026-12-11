@@ -51,8 +51,10 @@ The **Motion graphics** tab (below Simulation) shows each project's videos, four
 Nobody using Maideon should ever install a skill or set up a tool themselves.
 
 - **Skills are part of the code.** They live in `skills/<name>/SKILL.md`. Open-source skills are included with their license file and a `SOURCE.md` saying where they came from and what the security check found. The rest are written by Maideon. The agent gets the paths on every run (`lib/skills.mjs`).
-- **The tool list** (`data/tools.json`) marks each tool as `innebygd` (built in), `konto` (account) or `valgfri` (optional). Built-in tools are always on. Optional ones are separate programs outside Maideon, and the agents never ask for them.
-- **Accounts are connected from the panel.** Tick an account under "Accounts" and "Connect" appears with the steps. Maideon never stores keys or passwords: you log in with the provider yourself.
+- **The tool list** (`data/tools.json`) marks each tool as `innebygd` (built in), `konto` (account) or `valgfri` (optional), and puts it in a catalog (Design, Research, Office …). Built-in tools are `standard` (used first) or `tillegg` (extra). Optional ones are separate programs outside Maideon, and the agents never ask for them.
+- **Everything is optional to use.** The panel has one catalog per area, and every row has a switch. The agents only get what is switched on.
+- **Accounts are connected from the panel.** Tick an account and "Connect" appears with the steps. Accounts Maideon finds by itself are marked "found". Maideon never stores keys or passwords: you log in with the provider yourself.
+- **The overview** of catalogs, standards and what covers what is in `wiki/oppsett/skills-og-standarder.md` (Norwegian).
 - **The design library** lives in `wiki/_design/`: rules and original code examples per design source, written for agents. Start with `index.md`.
 
 ## Languages

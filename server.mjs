@@ -16,7 +16,7 @@ import { handleAuth, currentUser, createSession } from './lib/auth.mjs';
 import { admit, accessOf, isOwner, decide, byToken, listAccess, mailOwner } from './lib/access.mjs';
 import { ghUser, ghLoginStart, ghLoginStatus, ghRepos, ghClone, localClones, guessTemplate, localFolders, readRemote, ghPublish } from './lib/github.mjs';
 import { providersStatus, setProvider } from './lib/providers.mjs';
-import { listTools, setTool, listSkills } from './lib/skills.mjs';
+import { listTools, setTool, listSkills, detectMcp, TEAMS } from './lib/skills.mjs';
 import { ensureContext, listContext } from './lib/context.mjs';
 import { profileOf } from './lib/profiles.mjs';
 import { STYLES, SHOWCASE, listMotion, saveVideo, resetVideo, deleteVideo } from './lib/motion.mjs';
@@ -252,7 +252,13 @@ const server = http.createServer(async (req, res) => {
     // Verktøy og skills: innebygd (alltid på), konto (kobles til fra panelet) eller valgfri.
     // Ingen nøkler lagres her: «koblet til» er brukerens egen bekreftelse på at de har logget inn hos leverandøren.
     if (p === '/api/tools' && req.method === 'GET') {
-      return json(res, 200, { tools: listTools(), skills: listSkills().map((x) => ({ id: x.id, name: x.name, group: x.group, source: x.source, description: x.description })) });
+      return json(res, 200, { teams: TEAMS, tools: listTools(), skills: listSkills().map((x) => ({ id: x.id, name: x.name, group: x.group, source: x.source, description: x.description })) });
+    }
+    // Se etter kontoer som alt er koblet til i Claude («claude mcp list»). Leser bare navn og status.
+    if (p === '/api/tools/detect' && req.method === 'POST') {
+      if (!isOwner(currentUser(req))) return json(res, 403, { error: 'Bare eieren kan se etter koblinger.' });
+      const m = await detectMcp(true);
+      return json(res, 200, { ok: m.ok, found: [...m.ids], tools: listTools() });
     }
     if (p === '/api/tools' && req.method === 'POST') {
       if (!isOwner(currentUser(req))) return json(res, 403, { error: 'Bare eieren kan koble verktøy til og fra.' });

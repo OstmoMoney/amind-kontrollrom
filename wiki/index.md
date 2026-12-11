@@ -41,6 +41,7 @@ Les prosjektets wiki-side (`wiki/<prosjekt>/`) og «Lærdom» nederst før du gj
 
 - [Arkitektur: kontroll-plan](arkitektur/kontroll-plan.md) — parken som kontroll-plan: launch-løypa, playbooks, connections, betal-sperrer (spec)
 - [Kontoer & innlogging](oppsett/kontoer.md) — oversikt over alt vi har + trinnvis guide for det Trym må opprette
+- [Skills, kontoer og standarder](oppsett/skills-og-standarder.md) — katalogene, hva som er standard og tillegg, og hva som er dekket av hva
 - [Logg](log.md) — hva som har skjedd, dato for dato
 - [Buzzed](buzzed/index.md)
 - [Porsjekthubben](porsjekthubben/index.md)

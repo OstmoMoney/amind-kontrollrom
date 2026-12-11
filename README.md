@@ -51,8 +51,10 @@ Fanen **Motion graphics** (under Simulation) viser videoene til hvert prosjekt, 
 Den som bruker Maideon skal aldri installere et skill eller sette opp et verktøy selv.
 
 - **Skills er en del av koden.** De ligger i `skills/<navn>/SKILL.md`. Åpne skills er tatt inn med lisensfila og en `SOURCE.md` som sier hvor de kom fra og hva sikkerhetssjekken fant. Resten er skrevet av Maideon. Agenten får stiene ved hver kjøring (`lib/skills.mjs`).
-- **Verktøylista** (`data/tools.json`) merker hvert verktøy som `innebygd`, `konto` eller `valgfri`. Innebygde er alltid på. Valgfrie er egne programmer utenfor Maideon, og agentene ber aldri om dem.
-- **Kontoer kobles til fra panelet.** Huker du av en konto under «Kontoer», kommer «Koble til» opp med stegene. Maideon lagrer aldri nøkler eller passord: du logger inn hos leverandøren selv.
+- **Verktøylista** (`data/tools.json`) merker hvert verktøy som `innebygd`, `konto` eller `valgfri`, og legger det i en katalog (Design, Research, Kontor …). Innebygde er `standard` (brukes først) eller `tillegg`. Valgfrie er egne programmer utenfor Maideon, og agentene ber aldri om dem.
+- **Alt er valgfritt å bruke.** Panelet har én katalog per område, og hver rad har en bryter. Agentene får bare det som er skrudd på.
+- **Kontoer kobles til fra panelet.** Huker du av en konto, kommer «Koble til» opp med stegene. Kontoer Maideon finner selv, blir merket «funnet». Maideon lagrer aldri nøkler eller passord: du logger inn hos leverandøren selv.
+- **Oversikten** over kataloger, standarder og hva som er dekket av hva, står i `wiki/oppsett/skills-og-standarder.md`.
 - **Designbiblioteket** ligger i `wiki/_design/`: regler og egne kodeeksempler per designkilde, skrevet for agenter. Start i `index.md`.
 
 ## Språk

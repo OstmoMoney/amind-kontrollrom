@@ -31,3 +31,7 @@ Hent aldri fulle poster uten å filtrere først. En indeksrad er omtrent en tide
 - Ikke slå på skysynkronisering (cmem.ai), endre `~/.claude-mem/settings.json` eller start og stopp tjenesten. Det bestemmer brukeren.
 - Brukeren kan holde noe utenfor minnet med `<private>`-blokker. Respekter det, og gjengi ikke hemmeligheter du finner i gamle poster.
 - Si i rapporten hvilke poster (ID-er) du bygde på.
+
+## Innebygd fra samme kilde: pathfinder
+
+`skills/pathfinder/SKILL.md` (egen mappe, alltid innebygd) er et rent tekst-skill fra claude-mem som virker uten minnet og uten at noe er installert. Det kartlegger en kodebase i flytdiagrammer per funksjon, finner dupliserte løsninger på tvers og foreslår én samlet arkitektur før en refaktorering. Der det viser til `/make-plan` og `/do`, bruker du `superpowers/writing-plans` og `superpowers/executing-plans`.

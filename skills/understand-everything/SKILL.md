@@ -1,46 +1,46 @@
 ---
 name: understand-everything
-description: Forklarer en kodebase ved hjelp av Understand-Anything, et eget program som bygger en kunnskapsgraf over filer, funksjoner og avhengigheter og viser den i et lokalt dashbord. Bruk når noen skal lære seg en ukjent kodebase, trenger en onboarding-guide, eller vil se hva en endring berører. Programmet må være installert på forhånd; er det ikke det, sier du fra og forklarer koden på vanlig måte.
+description: Bruk når noen skal sette seg inn i en ukjent kodebase, trenger en onboarding-guide, eller vil vite hva en endring berører. Maideons egen metode - leser koden og skriver et kart og en omvisning i wikien, uten å installere noe.
 ---
 
-# Understand-Anything («læreren»)
+# Forstå kodebasen
 
-Understand-Anything er et tillegg (plugin) til kodeagenter, ikke en ren tekst-skill. Det analyserer et prosjekt og skriver `knowledge-graph.json` i prosjektets datamappe (`.ua/`, eller `.understand-anything/` hvis den finnes fra før). Maideon har ikke programmet innebygd. Denne fila forklarer når og hvordan du bruker det hvis det allerede er på plass.
+Maideons egen metode. Du leser med Read, Glob og Grep, og skriver resultatet i prosjektets wiki. Ingen programmer installeres, og ingen kode endres.
 
-## Sjekk først om det er tilgjengelig
+## 1. Kartlegg
 
-1. Finnes `.ua/knowledge-graph.json` eller `.understand-anything/knowledge-graph.json` i prosjektet? Da kan du lese grafen direkte og svare ut fra den.
-2. Har økten kommandoen `/understand` (i Codex: `$understand`)? Da er tillegget installert.
-3. Hvis ingen av delene stemmer: ikke installer noe selv. Skriv i rapporten at Understand-Anything ikke er koblet til, og forklar koden ved å lese den på vanlig måte.
+1. Les README, pakkefilene (`package.json`, `pyproject.toml` og lignende), og konfigurasjonen for bygg og utrulling.
+2. List mappene to nivåer ned. Finn inngangspunktene: hvor starter programmet, og hvor kommer forespørsler inn?
+3. Finn de fem til ti viktigste filene: de som importeres mest, og de som eier data og tilstand.
+4. Følg én ekte flyt fra start til slutt (for eksempel: bruker logger inn, eller en bestilling lagres). Noter fil og linje for hvert steg.
 
-## Kommandoer (når tillegget er installert)
+## 2. Skriv kartet
 
-- `/understand` analyserer hele kodebasen. Senere kjøringer er inkrementelle. `/understand src/frontend` avgrenser til en undermappe, `--full` tvinger full ny analyse, `--language <kode>` velger språk for forklaringene.
-- `/understand-dashboard` åpner det interaktive dashbordet lokalt.
-- `/understand-chat <spørsmål>` svarer på spørsmål ut fra grafen.
-- `/understand-explain <fil eller funksjon>` går i dybden på én del.
-- `/understand-onboard` lager en onboarding-guide for nye på laget.
-- `/understand-diff` viser hva de gjeldende endringene berører.
-- `/understand-domain` henter ut forretningsdomener og flyter.
-- `/understand-knowledge <mappe>` lager graf av en markdown-wiki.
+Lag `wiki/<prosjekt>/kodekart.md`:
 
-## Dette må du vite før du kjører noe
+- **Hva prosjektet er**, i tre setninger.
+- **Slik starter du det:** kommandoene, og hva som må være på plass.
+- **Delene:** én linje per mappe eller modul, med hva den eier.
+- **Dataflyt:** flyten du fulgte, som nummererte steg med `fil:linje`.
+- **Der data lagres:** database, filer, eksterne tjenester.
+- **Ting som overrasker:** uvanlige mønstre, gammel kode som fortsatt brukes, skjulte avhengigheter.
+- **Ikke sjekket:** deler du ikke leste.
 
-- Første `/understand` leser hele kodebasen og kan bruke svært mange tokens på store prosjekter. Si fra til brukeren før du starter, og foreslå en undermappe hvis prosjektet er stort.
-- Første kjøring bygger tillegget med `pnpm install`. Det krever Node.js 22 eller nyere og pnpm 10 eller nyere, og nett.
-- `/understand --auto-update` legger inn automatisk oppdatering ved commit. Slå det bare på når brukeren ber om det.
-- Datamappa (`.ua/`) inneholder sammendrag av koden. Spør brukeren om den skal sjekkes inn eller legges i `.gitignore`.
+Trenger kartet en figur, bruk skillet `diagram-design`.
 
-## Slik installerer brukeren det selv
+## 3. Omvisning
 
-Dette gjør brukeren, ikke du:
+Lag `wiki/<prosjekt>/omvisning.md`: fem til åtte stopp i den rekkefølgen en ny utvikler bør lese koden. Hvert stopp har fil, hva man skal legge merke til, og ett spørsmål leseren skal kunne svare på etterpå.
 
-1. I Claude Code: `/plugin marketplace add Egonex-AI/Understand-Anything`
-2. Deretter: `/plugin install understand-anything`
-3. Start økten på nytt og kjør `/understand`.
+## 4. Hva berører en endring?
 
-Ingen konto eller API-nøkkel trengs. Analysen bruker modellen agenten allerede kjører på.
+Når noen spør hva en endring berører:
 
-## I rapporten
+1. Finn alle steder symbolet brukes (Grep på navn, import og rute).
+2. Følg ett nivå utover: hvem kaller dem som kaller?
+3. Lever en liste med `fil:linje`, hva som må endres, og hvilke tester som dekker det. Si hva som ikke har tester.
 
-Skriv alltid om du brukte grafen, eller om Understand-Anything manglet og du leste koden direkte. Ikke påstå at en analyse er kjørt når den ikke er det.
+## Regler
+
+- Skriv det du har lest, ikke det du antar. Merk antakelser som antakelser.
+- Skriv aldri hemmeligheter eller nøkler inn i wikien.
