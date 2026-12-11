@@ -36,6 +36,16 @@ An agent = loop + model + context + tools. To the user there is one agent. What 
 - **Waitlist after sign-in:** the first account to sign in (or the logins in `MAIDEON_OWNER`) is the owner. Everyone else waits until the owner approves them under "Needs approval" in the app, or via the link in the e-mail (needs mail signed in). Stored in `data/access.local.json` (`lib/access.mjs`).
 - **Memory:** every finding has an id, a project and a trust level. A new finding can replace an older one, or contradict it (then you decide). Findings based on an unknown source sit in quarantine and are not used until you approve them. Findings older than 30 days are weighted down.
 
+## Motion graphics
+
+The **Motion graphics** tab (below Simulation) shows each project's videos, four styles per project. Maideon's own examples come first, with the originals alongside.
+
+- **Skills are built in as code.** The styles build on four skills we tested: Remotion, manim_skill, manim-skill (Yusuke710) and animation-studio. What we learned is rewritten as Maideon's own engine in `public/motion.js`. Users install nothing: no skills, Remotion, Python or ffmpeg. The same goes for every skill Maideon takes in.
+- **Each video is an editable setup** (scenes, text, colours, format) drawn live in the browser. Change a name or a sentence and the video updates instantly. "Replace everywhere" swaps, say, a product name across the whole video, and the full setup can be edited as JSON.
+- **Export** to MP4 (or WebM) happens in the browser, with synthesised music.
+- **The Ad maker** delivers the four videos in its report. They are saved in `data/motion/<project>.json` (gitignored).
+- **The originals** from the skill test live in `public/media/motion/_maideon/` (gitignored, large files).
+
 ## Languages
 
 Every page exists in Norwegian and English (`public/i18n.js` + `public/i18n/*.en.js`). The default follows the browser language; the NO/EN switch remembers your choice.

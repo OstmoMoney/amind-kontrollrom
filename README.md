@@ -36,6 +36,16 @@ En agent = loop + modell + kontekst + verktøy. Utad er det én agent. Det som s
 - **Venteliste etter innlogging:** første konto som logger inn (eller loginene i `MAIDEON_OWNER`) er eier. Alle andre havner på ventelista til eieren godkjenner dem under «Til godkjenning» i appen, eller via lenken i e-posten (krever innlogget e-post). Lagres i `data/access.local.json` (`lib/access.mjs`).
 - **Hukommelse:** hvert funn har id, prosjekt og tillit. Et nytt funn kan erstatte et eldre, eller motsi det (da avgjør du). Funn som bygger på en ukjent kilde ligger i karantene og brukes ikke før du godkjenner dem. Funn eldre enn 30 dager vektes ned.
 
+## Motion graphics
+
+Fanen **Motion graphics** (under Simulation) viser videoene til hvert prosjekt, fire stiler per prosjekt. Maideons egne eksempler ligger øverst, med originalene ved siden av.
+
+- **Skills er bygget inn som kode.** Stilene bygger på fire skills vi testet: Remotion, manim_skill, manim-skill (Yusuke710) og animation-studio. Det vi lærte er skrevet om til Maideons egen motor i `public/motion.js`. Brukerne installerer ingenting: ingen skills, Remotion, Python eller ffmpeg. Det gjelder alle skills Maideon tar inn.
+- **Hver video er et redigerbart oppsett** (scener, tekst, farger, format) som tegnes live i nettleseren. Endre et navn eller en setning, så oppdateres videoen med en gang. «Bytt overalt» bytter for eksempel et produktnavn i hele videoen, og hele oppsettet kan redigeres som JSON.
+- **Eksport** til MP4 (eller WebM) skjer i nettleseren, med syntetisert musikk.
+- **Reklamemakeren** leverer de fire videoene i rapporten sin. De lagres i `data/motion/<prosjekt>.json` (gitignored).
+- **Originalene** fra skill-testen ligger i `public/media/motion/_maideon/` (gitignored, store filer).
+
 ## Språk
 
 Alle sidene finnes på norsk og engelsk (`public/i18n.js` + `public/i18n/*.en.js`). Standard følger nettleserens språk; NO/EN-bryteren lagrer valget.

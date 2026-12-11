@@ -18,6 +18,7 @@ import { ghUser, ghLoginStart, ghLoginStatus, ghRepos, ghClone, localClones, gue
 import { providersStatus, setProvider } from './lib/providers.mjs';
 import { ensureContext, listContext } from './lib/context.mjs';
 import { profileOf } from './lib/profiles.mjs';
+import { STYLES, SHOWCASE, listMotion, saveVideo, resetVideo, deleteVideo } from './lib/motion.mjs';
 
 loadEnv();
 const PORT = Number(process.env.MAIDEON_PORT || 4310);
@@ -334,6 +335,25 @@ const server = http.createServer(async (req, res) => {
     if ((m = p.match(/^\/api\/projects\/([\w-]+)\//))) {
       const pr = seeds().projects.find((x) => x.id === m[1]);
       if (pr && !canSee(req, pr)) return json(res, 404, { error: 'Fant ikke prosjektet.' });
+    }
+
+    // Motion graphics: videoene til et prosjekt som redigerbar spesifikasjon (lib/motion.mjs).
+    // «_maideon» er Maideons egne eksempelvideoer, laget med de fire skillene.
+    if ((m = p.match(/^\/api\/projects\/([\w-]+)\/motion(?:\/([\w-]+)(\/reset)?)?$/))) {
+      const pr = m[1] === SHOWCASE ? null : seeds().projects.find((x) => x.id === m[1]);
+      if (m[1] !== SHOWCASE && !pr) return json(res, 404, { error: 'Fant ikke prosjektet.' });
+      try {
+        if (req.method === 'GET' && !m[2]) return json(res, 200, { styles: STYLES, ...listMotion(pr) });
+        if (req.method === 'PUT' && m[2] && !m[3]) {
+          const b = await body(req);
+          const v = saveVideo(pr, { ...b, id: m[2] });
+          logEvent({ kind: 'info', text: `Motion: «${v.title}» lagret for ${pr ? pr.name : 'Maideon'}.` });
+          return json(res, 200, { video: v });
+        }
+        if (req.method === 'POST' && m[2] && m[3]) return json(res, 200, { video: resetVideo(pr, m[2]) });
+        if (req.method === 'DELETE' && m[2] && !m[3]) { deleteVideo(pr, m[2]); return json(res, 200, { ok: true }); }
+      } catch (err) { return json(res, 400, { error: err.message }); }
+      return json(res, 405, { error: 'Ikke støttet.' });
     }
 
     // Kontekstkildene til et prosjekt, med tillitsnivå (vises i playbook-popupen).
