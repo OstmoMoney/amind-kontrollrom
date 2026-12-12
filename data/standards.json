@@ -212,5 +212,17 @@
         "skills": [
             "security-audit"
         ]
+    },
+    {
+        "id": "honeypot",
+        "name": "Honeypot (honeytokens)",
+        "icon": "🍯",
+        "color": "#f43f5e",
+        "group": "Alltid",
+        "order": 14,
+        "short": "Fake nøkler/passord som varsler ved misbruk — tidlig varsel om snoking eller en agent som løper løpsk.",
+        "what": "Canary-tokens: hemmeligheter som ser ekte ut men er verdiløse. Dukker en opp i en forespørsel, eller treffer noen en lokke-sti (/.env, /api/admin, /wp-login …), blinker Maideon rødt og Postmannen mailer eieren. Ekte nøkler forblir trygge. For nettsider: plant en honeytoken i genererte sider som ringer hjem ved bruk.",
+        "how": "Innebygd honeypot (lib/honeypot.mjs + data/honeypot/). Standardvakten sjekker at lokke-hemmeligheter er plantet og at varselet er koblet til Postmannen. Status i /api/all → honeypot.tripped. ALDRI ekte nøkler i data/honeypot/.",
+        "appliesTo": "web"
     }
 ]

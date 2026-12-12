@@ -41,3 +41,15 @@ site/public/
 # Motion graphics: redigerte videoer per installasjon, og ferdig rendrede originaler (store filer)
 data/motion/
 public/media/motion/
+
+# Honeypot: canary-verdiene ser ut som ekte nøkler — holdes LOKALE, aldri pushet (README beholdes)
+data/honeypot/.env.bak
+data/honeypot/decoys.json
+
+# Launch-gate: kvitteringer er runtime-data (behold bare README)
+data/receipts/*
+!data/receipts/README.md
+
+# Prosjekt-previews: bilder + manifest er runtime-data (behold bare README)
+data/previews/*
+!data/previews/README.md

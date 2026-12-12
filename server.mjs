@@ -13,6 +13,9 @@ import { runDoctor } from './lib/doctor.mjs';
 import { runDriver } from './lib/driver.mjs';
 import { tickLocalModel, localModelStatus, detectOllama } from './lib/localmodel.mjs';
 import { handleAuth, currentUser, createSession } from './lib/auth.mjs';
+import { honeypotStatus, checkRequest, ackHoneypot } from './lib/honeypot.mjs';
+import { launchGate, recordReceipt, REQUIRED as GATE_REQUIRED } from './lib/gate.mjs';
+import { listPreviews, addPreview, redesignPreviews, clearPreviews, previewFile, previewsSnapshot, MIME as PREVIEW_MIME } from './lib/previews.mjs';
 import { admit, accessOf, isOwner, decide, byToken, listAccess, mailOwner } from './lib/access.mjs';
 import { ghUser, ghLoginStart, ghLoginStatus, ghRepos, ghClone, localClones, guessTemplate, localFolders, readRemote, ghPublish } from './lib/github.mjs';
 import { providersStatus, setProvider } from './lib/providers.mjs';
@@ -39,6 +42,12 @@ async function bodyText(req) {
 async function body(req) {
   let raw = '';
   for await (const c of req) { raw += c; if (raw.length > 1e6) break; }
+  try { return raw ? JSON.parse(raw) : {}; } catch { return {}; }
+}
+// Større body-leser for bildeopplasting (previews): data-URL-er er base64 og kan være noen MB.
+async function bodyBig(req) {
+  let raw = '';
+  for await (const c of req) { raw += c; if (raw.length > 9e6) break; }
   try { return raw ? JSON.parse(raw) : {}; } catch { return {}; }
 }
 
@@ -111,7 +120,6 @@ function snapshot(req) {
     projects: sd.projects.filter((pr) => canSee(req, pr)),
     me: currentUser(req),
     access: accessOf(currentUser(req)),
-    honeypot: s.honeypot || null,
     agents: sd.agents.map((a) => ({ ...a, profile: profileOf(a), state: { status: 'idle', ...s.agentState[a.id], running: isRunning(a.id) } })),
     sessions: Object.values(s.sessions),
     inbox: s.inbox.slice(-100).reverse(),
@@ -128,6 +136,8 @@ function snapshot(req) {
     budget: budgetStatus(),
     night: nightStatus(),
     localModel: localModelStatus(),
+    honeypot: honeypotStatus(),
+    previews: previewsSnapshot(sd.projects.filter((pr) => canSee(req, pr)).map((pr) => pr.id)),
     now: new Date().toISOString()
   };
 }
@@ -228,6 +238,14 @@ const server = http.createServer(async (req, res) => {
   const url = new URL(req.url, 'http://localhost');
   const p = url.pathname;
   try {
+    // Honeypot: treffer noen en lokke-sti (/.env, /api/admin …) eller sender en decoy-verdi,
+    // utløses rødt varsel + e-post. Svar troverdig-men-falskt så snokeren ikke skjønner de ble sett.
+    if (checkRequest(req, url)) {
+      const adminish = /admin|wp-login|wp-admin|phpmyadmin/i.test(p);
+      res.writeHead(adminish ? 401 : 200, { 'Content-Type': 'text/plain; charset=utf-8' });
+      res.end(adminish ? 'Unauthorized' : '# not found\n');
+      return;
+    }
     // Venteliste-sperre: innlogget, men ikke godkjent ennå → ingen tilgang til appens API.
     if (p.startsWith('/api/') && p !== '/api/waitlist' && p !== '/api/me') {
       const me = currentUser(req);
@@ -481,6 +499,9 @@ const server = http.createServer(async (req, res) => {
     if (p === '/api/tokenfreeze/clear' && req.method === 'POST') {
       clearTokenFreeze(); return json(res, 200, { ok: true, tokenFreeze: tokenFreezeStatus() });
     }
+    if (p === '/api/honeypot/ack' && req.method === 'POST') {
+      return json(res, 200, { ok: true, honeypot: ackHoneypot() });
+    }
     if (p === '/api/budget' && req.method === 'POST') {
       const b = await body(req);
       return json(res, 200, { ok: true, budget: b.reset ? resetBudget() : setBudget(b.capUsd) });
@@ -581,6 +602,72 @@ const server = http.createServer(async (req, res) => {
       logEvent({ kind: 'info', text: `Standard «${sid}» satt til ${st} for ${proj.name}.` });
       emit('project', { id: m[1], standards: proj.standards });
       return json(res, 200, { ok: true, id: sid, state: st, standards: proj.standards });
+    }
+    // Previews: serve ett bilde som rå bytes (må stå FØR den generelle previews-GET-en).
+    if ((m = p.match(/^\/api\/projects\/([\w-]+)\/previews\/([\w-]+)$/)) && req.method === 'GET') {
+      const hit = previewFile(m[1], m[2]);
+      if (!hit) return json(res, 404, { error: 'ukjent bilde' });
+      const buf = fs.readFileSync(hit.path);
+      res.writeHead(200, { 'Content-Type': PREVIEW_MIME[hit.ext] || 'application/octet-stream', 'Cache-Control': 'no-cache' });
+      return res.end(buf);
+    }
+    // Previews: liste for ett prosjekt.
+    if ((m = p.match(/^\/api\/projects\/([\w-]+)\/previews$/)) && req.method === 'GET') {
+      if (!seeds().projects.some((x) => x.id === m[1])) return json(res, 404, { error: 'ukjent prosjekt' });
+      return json(res, 200, { previews: previewsSnapshot([m[1]])[m[1]] || { current: [], reference: null } });
+    }
+    // Previews: legg til ett bilde.
+    if ((m = p.match(/^\/api\/projects\/([\w-]+)\/previews$/)) && req.method === 'POST') {
+      if (!seeds().projects.some((x) => x.id === m[1])) return json(res, 404, { error: 'ukjent prosjekt' });
+      const b = await bodyBig(req);
+      try { addPreview(m[1], { dataUrl: b.dataUrl, label: b.label }); return json(res, 200, { ok: true, previews: previewsSnapshot([m[1]])[m[1]] }); }
+      catch (e) { return json(res, 400, { error: String(e.message || e) }); }
+    }
+    // Previews: nytt design (slett gamle, behold 1 referanse).
+    if ((m = p.match(/^\/api\/projects\/([\w-]+)\/previews\/redesign$/)) && req.method === 'POST') {
+      if (!seeds().projects.some((x) => x.id === m[1])) return json(res, 404, { error: 'ukjent prosjekt' });
+      const b = await bodyBig(req);
+      try { redesignPreviews(m[1], Array.isArray(b.images) ? b.images : []); return json(res, 200, { ok: true, previews: previewsSnapshot([m[1]])[m[1]] }); }
+      catch (e) { return json(res, 400, { error: String(e.message || e) }); }
+    }
+    // Previews: tøm alt.
+    if ((m = p.match(/^\/api\/projects\/([\w-]+)\/previews\/clear$/)) && req.method === 'POST') {
+      if (!seeds().projects.some((x) => x.id === m[1])) return json(res, 404, { error: 'ukjent prosjekt' });
+      clearPreviews(m[1]);
+      return json(res, 200, { ok: true });
+    }
+    // Launch-gate: portstatus for et prosjekt (ready + hver kvittering).
+    if ((m = p.match(/^\/api\/projects\/([\w-]+)\/gate$/)) && req.method === 'GET') {
+      if (!seeds().projects.some((x) => x.id === m[1])) return json(res, 404, { error: 'ukjent prosjekt' });
+      return json(res, 200, { gate: launchGate(m[1]), required: GATE_REQUIRED });
+    }
+    // Registrer en kvittering (agentene kaller denne når de er ferdige).
+    if ((m = p.match(/^\/api\/projects\/([\w-]+)\/receipt$/)) && req.method === 'POST') {
+      if (!seeds().projects.some((x) => x.id === m[1])) return json(res, 404, { error: 'ukjent prosjekt' });
+      const b = await body(req);
+      try {
+        const rec = recordReceipt(m[1], String(b.kind || ''), { status: b.status, detail: b.detail, log: b.log, by: b.by });
+        return json(res, 200, { ok: true, receipt: rec, gate: launchGate(m[1]) });
+      } catch (e) {
+        return json(res, 400, { error: String(e.message || e) });
+      }
+    }
+    // PORTEN: prøv å merke prosjektet klart til lansering. Koden NEKTER uten alle kvitteringer.
+    if ((m = p.match(/^\/api\/projects\/([\w-]+)\/launch-ready$/)) && req.method === 'POST') {
+      const projects = seeds().projects;
+      const proj = projects.find((x) => x.id === m[1]);
+      if (!proj) return json(res, 404, { error: 'ukjent prosjekt' });
+      const gate = launchGate(m[1]);
+      if (!gate.ready) {
+        logEvent({ kind: 'gate', text: `Lansering NEKTET for ${proj.name}: mangler ${gate.missing.concat(gate.failing).join(', ') || 'kvitteringer'}.` });
+        return json(res, 409, { ok: false, error: 'Porten nekter: kvittering mangler eller feilet.', gate });
+      }
+      proj.launchReady = true;
+      proj.launchReadyAt = new Date().toISOString();
+      saveJson('projects.json', projects);
+      logEvent({ kind: 'gate', text: `${proj.name} merket KLART til lansering — alle kvitteringer bestått.` });
+      emit('project', { id: m[1], launchReady: true });
+      return json(res, 200, { ok: true, launchReady: true, gate });
     }
     if (p === '/api/mail/test' && req.method === 'POST') {
       await sendMail({ subject: 'Test fra Maideon 2.0', html: '<p>E-posten fungerer. Agentene kan nå skrive til deg.</p>' });
