@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title data-t>Maideon — kontrollrommet</title>
   <link rel="icon" href="/icon.svg">
-  <script src="/i18n.js"></script><script src="/i18n/common.en.js"></script><script src="/i18n/app.en.js"></script><script src="/motion.js"></script>
+  <script src="/i18n.js"></script><script src="/i18n/common.en.js"></script><script src="/i18n/app.en.js"></script><script src="/motion.js"></script><script src="/qr.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&family=Silkscreen&display=swap" rel="stylesheet">
@@ -727,6 +727,20 @@
     .tl-i.here .w{color:var(--accent)}.tl-i.blocked .w{color:var(--warn)}
     .pg-model{font:400 10.5px var(--mono);color:var(--fg-5);line-height:1.7;border-top:1px solid var(--line);padding:12px 2px 0;margin:10px 0 4px}
     .pg-model b{color:var(--fg-3);font-weight:500}
+    .pg-dev{border-top:1px solid var(--line);padding:16px 2px 2px;margin-top:14px;display:flex;flex-direction:column;align-items:flex-start;gap:10px}
+    .pg-dev .pg-k{margin-bottom:2px}
+    .pg-dev .pg-btns{margin:0}
+    .qrwrap{align-self:center;background:#fff;padding:12px;border-radius:12px;box-shadow:var(--shadow-soft,0 2px 10px rgba(0,0,0,.25));line-height:0}
+    .qrwrap svg{display:block;width:200px;height:200px}
+    .dev-link{font:400 11px var(--mono);color:var(--accent);word-break:break-all;text-decoration:none;align-self:center;text-align:center}
+    .dev-link:hover{text-decoration:underline}
+    .dev-note{font:400 11px var(--sans);color:var(--fg-5);line-height:1.5}
+    .pg-dev.err .dev-note{color:var(--warn,#e0a030)}
+    .dev-log{font:400 10px var(--mono);color:var(--fg-4);background:var(--bg-1);border:1px solid var(--line);border-radius:8px;padding:8px;white-space:pre-wrap;word-break:break-word;max-height:120px;overflow:auto;width:100%;box-sizing:border-box;margin:0}
+    .mact{margin:8px 0 2px}
+    .grant-btn{font:500 12px var(--sans);background:var(--accent);color:var(--on-fill,#06251d);border:none;border-radius:8px;padding:7px 13px;cursor:pointer}
+    .grant-btn:hover{filter:brightness(1.08)}
+    .grant-btn:disabled{opacity:.6;cursor:default}
     .rfold{border-top:1px solid var(--line);padding:12px 0 2px;margin-top:10px}
     .rfold summary{display:flex;align-items:center;justify-content:space-between;cursor:pointer;list-style:none;font:500 10px var(--mono);text-transform:uppercase;letter-spacing:.14em;color:var(--fg-4);padding:2px}
     .rfold summary::-webkit-details-marker{display:none}
@@ -1292,8 +1306,15 @@
       el.innerHTML = msgs.map(m=>{
         if(m.role==='user') return `<div class="msg user"><div class="mb">${esc(m.text)}</div><div class="mt">${clock(m.at)}</div></div>`;
         const who = m.role==='system' ? 'Maideon' : (m.agentName || (DATA?.agents||[]).find(a=>a.id===m.agentId)?.name || T('Agenten'));
-        return `<div class="msg ${m.role==='system'?'system':'agent'} ${esc(m.status||'')}"><div class="mh"><span class="dot"></span><b>${esc(who)}</b>${m.model?`<span class="mdl">${esc(String(m.model).replace('claude-',''))}</span>`:''}${m.status==='needs_human'?`<span>${T('venter på deg')}</span>`:m.status==='error'?`<span>${T('feilet')}</span>`:''}</div><div class="mb">${esc(m.text)}</div><div class="mt">${clock(m.at)}</div></div>`;
+        const grantBtn = (m.status==='needs_human'&&m.agentId)?`<div class="mact"><button class="grant-btn" data-grant="${esc(m.agentId)}">${T('Gi tillatelse og fortsett')}</button></div>`:'';
+        return `<div class="msg ${m.role==='system'?'system':'agent'} ${esc(m.status||'')}"><div class="mh"><span class="dot"></span><b>${esc(who)}</b>${m.model?`<span class="mdl">${esc(String(m.model).replace('claude-',''))}</span>`:''}${m.status==='needs_human'?`<span>${T('venter på deg')}</span>`:m.status==='error'?`<span>${T('feilet')}</span>`:''}</div><div class="mb">${esc(m.text)}</div>${grantBtn}<div class="mt">${clock(m.at)}</div></div>`;
       }).join('') + (waiting ? `<div class="typing"><i></i><i></i><i></i><span>${esc(busy[0].name)}${busy[0].state?.activity?' · '+esc(String(busy[0].state.activity).slice(0,70)):' '+T('jobber')} …</span></div>` : '');
+      el.querySelectorAll('[data-grant]').forEach(b=>b.addEventListener('click',async e=>{
+        e.stopPropagation(); const aid=b.dataset.grant; b.disabled=true; b.textContent=T('Gir tillatelse …');
+        try{ const r=await fetch('/api/agents/'+encodeURIComponent(aid)+'/grant',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({project:p.id,threadId:curThread(p)?.id,rerun:true})}); const j=await r.json(); if(!r.ok) throw new Error(j.error||r.status);
+          toast(T('Tillatelse gitt — {a} fortsetter.',{a:(DATA?.agents||[]).find(x=>x.id===aid)?.name||aid})); CHAT.sig=''; load();
+        }catch(err){ toast(String(err.message||err)); b.disabled=false; b.textContent=T('Gi tillatelse og fortsett'); }
+      }));
       if(atEnd) box.scrollTop=box.scrollHeight;
     }
 
@@ -1311,6 +1332,12 @@
       const stopTxt = blocked ? T('Steg {n}: {t}',{n:blocked.n,t:esc(blocked.title)}) : openQ ? T('Venter på svar fra deg') : busy.length ? T('Ikke stoppet, jobber nå') : here ? T('Venter på at du sier «neste steg»') : T('Ferdig');
       const stopSub = blocked ? (blocked.who==='pay'?T('Koster penger. Du må si ja.'):blocked.who==='trym'?T('Krever at du gjør noe.'):esc(blocked.note||'')) : openQ ? esc(String(openQ.question||openQ.text||'').slice(0,140)) : '';
       const mp=DATA?.modelPlan, sh=m=>String(m||'').replace('claude-','');
+      const hasDev=!!p.dev, dev=DATA?.dev?.[p.id], devSt=dev?.status||'off';
+      const devBlock = !hasDev ? '' :
+        devSt==='ready'&&dev.url ? `<div class="pg-dev ready"><div class="pg-k">${T('Vis appen på mobil')}</div><div class="qrwrap" id="qrWrap"></div><a class="dev-link" href="${esc(dev.url)}" target="_blank" rel="noopener">${esc(dev.url)}</a><div class="dev-note">${T('Skann med mobilkameraet eller Expo Go. Direkte-skann virker uansett hvilken Expo-konto mobilen er logget på.')}</div><div class="pg-btns"><button id="devStop">${T('Stopp')}</button></div></div>`
+        : (devSt==='starting'||devSt==='tunnel') ? `<div class="pg-dev busy"><div class="pg-k">${T('Starter appen …')}</div><div class="dev-note">${devSt==='tunnel'?T('Åpner Cloudflare-tunnel …'):T('Starter Expo …')}</div><div class="pg-btns"><button id="devStop">${T('Avbryt')}</button></div></div>`
+        : devSt==='error' ? `<div class="pg-dev err"><div class="pg-k">${T('Kunne ikke starte')}</div><div class="dev-note">${esc(dev.error||'')}</div>${(dev.log||[]).length?`<pre class="dev-log">${esc((dev.log||[]).slice(-6).join('\n'))}</pre>`:''}<div class="pg-btns"><button class="pri" id="devStart">${T('Prøv igjen')}</button></div></div>`
+        : `<div class="pg-dev"><div class="pg-btns"><button class="pri" id="devStart">${T('Vis appen på mobil')}</button></div><div class="dev-note">${T('Starter dev-serveren bak en tunnel og lager en QR du kan skanne.')}</div></div>`;
       el.innerHTML=`<div class="pg-k">${T('Fremdrift')}</div>
         <div class="pg-h"><h2>${esc(p.name)}</h2><span class="pg-live"><span class="pulse ${busy.length?'':'off'}"></span>${busy.length?T('jobber'):(blocked||openQ)?T('venter på deg'):T('rolig')}</span></div>
         <div class="pg-bar"><i style="width:${Math.round(doneReady/readyAt*100)}%"></i></div>
@@ -1322,13 +1349,19 @@
         </div>
         <div class="pg-btns"><button id="btnDoctor">${T('Sjekk status')}</button><button class="pri" id="btnDriver">${T('Neste steg')}</button></div>
         <div class="tl">${steps.map(s=>{ const blk=s.state==='blocked'||(s===here&&s.who!=='auto'); return `<div class="tl-i ${s.state==='done'?'done':''} ${s===here&&!blk?'here':''} ${blk?'blocked':''}" data-step="${esc(s.id)}" title="${esc(s.note||'')}"><span class="d"></span><span class="n">${esc(s.title)}</span><span class="w">${s.state==='done'?'':blk?whoLabel(s.who):s===here?T('her'):s.who!=='auto'?whoLabel(s.who):''}</span></div>`; }).join('')}</div>
-        ${mp?.on?`<div class="pg-model">${T('Modellstandard')}: <b>${sh(mp.strongest)}</b> ${T('planlegger og kontrollerer')} · <b>${sh(mp.builder)}</b> ${T('bygger')}</div>`:''}`;
+        ${mp?.on?`<div class="pg-model">${T('Modellstandard')}: <b>${sh(mp.strongest)}</b> ${T('planlegger og kontrollerer')} · <b>${sh(mp.builder)}</b> ${T('bygger')}</div>`:''}
+        ${devBlock}`;
       el.querySelector('#btnDoctor').addEventListener('click',()=>callDoctor(p.id));
       el.querySelector('#btnDriver').addEventListener('click',()=>callDriver(p.id));
       el.querySelectorAll('.tl-i').forEach(i=>i.addEventListener('click',()=>openPlaybook({step:i.dataset.step})));
       const fw=busy[0];
       $('#curAgent').textContent = fw?.name || T('ingen nå');
       $('#curModel').textContent = fw ? sh(fw.model) : (mp?.on ? sh(mp.strongest)+' → '+sh(mp.builder) : '—');
+      if(hasDev){
+        el.querySelector('#devStart')?.addEventListener('click',()=>startDevServer(p.id));
+        el.querySelector('#devStop')?.addEventListener('click',()=>stopDevServer(p.id));
+        const qw=el.querySelector('#qrWrap'); if(qw && dev?.url) qw.innerHTML=qrSvg(dev.url,200);
+      }
     }
 
     /* ---------- Tilkoblet: kontoer og tjenester ---------- */
@@ -1442,10 +1475,41 @@
     async function callDriver(id){
       toast(T('Regner ut neste steg (tørrkjøring — ingenting startes før du sier ja) …'));
       try{ const r=await (await fetch(`/api/projects/${id}/driver`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({dry:true})})).json();
-        const plan = r.plan || r.next || r.step || r;
-        const txt = typeof plan==='string'? plan : (plan.title || plan.summary || JSON.stringify(plan).slice(0,200));
-        toast(T('Neste steg agenten ville tatt:')+'\n'+txt);
+        if(r.error) throw new Error(r.error);
+        const p=(DATA?.projects||[]).find(x=>x.id===id), steps=p?mergeSteps(p):[];
+        const titleOf=sid=>steps.find(s=>s.id===sid)?.title||sid;
+        const agentName=aid=>(DATA?.agents||[]).find(a=>a.id===aid)?.name||aid;
+        const d=r.dispatched, q=r.queued;
+        let msg;
+        if(d&&d.agent) msg=T('{agent} ville startet på «{t}».',{agent:agentName(d.agent),t:titleOf(d.id)});
+        else if(d&&d.infra) msg=T('Ville kjørt «{t}» automatisk (gratis).',{t:titleOf(d.id)});
+        else if(q){ const why=q.gate==='pay'?T('koster penger — du må si ja'):q.gate==='grant'?T('trenger din tillatelse'):q.gate==='trym'?T('krever at du gjør noe'):T('venter på deg');
+          msg=T('Stopper ved «{t}» — {why}.',{t:titleOf(q.id),why}); }
+        else msg=T('Alle steg er ferdige — ingenting å gjøre nå.');
+        toast(T('Neste steg:')+' '+msg);
       }catch(e){ toast(T('Kunne ikke regne ut neste steg: {e}',{e:e.message})); }
+    }
+
+    /* ---------- dev-server + QR (vis appen på mobil) ---------- */
+    function qrSvg(text, px){
+      try{
+        if(typeof qrcode!=='function') return '';
+        const q=qrcode(0,'M'); q.addData(String(text)); q.make();
+        const n=q.getModuleCount(), cell=Math.max(2,Math.round((px||200)/(n+8)));
+        return q.createSvgTag({cellSize:cell, margin:cell*4, scalable:false});
+      }catch(e){ return ''; }
+    }
+    async function startDevServer(id){
+      toast(T('Starter appen bak en tunnel — dette kan ta et halvt minutt …'));
+      try{ const res=await fetch(`/api/dev/${encodeURIComponent(id)}/start`,{method:'POST'}); const d=await res.json();
+        if(!res.ok) throw new Error(d.error||res.status);
+        if(DATA){ DATA.dev={...(DATA.dev||{}),[id]:d}; renderProgress(ACTIVE); }
+      }catch(e){ toast(T('Kunne ikke starte dev-serveren: {e}',{e:e.message})); }
+    }
+    async function stopDevServer(id){
+      try{ const res=await fetch(`/api/dev/${encodeURIComponent(id)}/stop`,{method:'POST'}); const d=await res.json().catch(()=>({status:'off'}));
+        if(DATA){ DATA.dev={...(DATA.dev||{}),[id]:(d&&d.status)?d:{status:'off'}}; renderProgress(ACTIVE); }
+      }catch(e){ toast(String(e.message||e)); }
     }
 
     /* ---------- right rail ---------- */
@@ -2153,6 +2217,7 @@
         if(e.type==='agent'){ const a=ag.find(x=>x.id===e.payload?.id); if(a){ a.state={...(a.state||{}), ...e.payload, running: e.payload.status==='working'}; renderSimTab(); } }
         else if(e.type==='access'||e.type==='review'){ renderReview(); }
         else if(e.type==='chat'||e.type==='run'){ clearTimeout(CHAT.t); CHAT.t=setTimeout(load,250); }
+        else if(e.type==='dev'){ const d=e.payload; if(DATA&&d?.projectId){ DATA.dev={...(DATA.dev||{}),[d.projectId]:d}; if(ACTIVE&&d.projectId===ACTIVE.id&&['chat','conn','detail'].includes(VIEW.type)) renderProgress(ACTIVE); } }
         else if(e.type==='activity'){ const a=ag.find(x=>x.id===e.payload?.agentId); if(a){ a.state={...(a.state||{}), status:'working', activity:e.payload.activity, running:true}; renderSimTab(); } }
       };
     }catch(e){}

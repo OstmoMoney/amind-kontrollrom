@@ -82,6 +82,13 @@ Forslag (krever Tryms OK, ikke gjort og ikke testet): del bare på punktum som a
 
 Rettelsen stopper oppstykkingen, men punktet om settings står i Buzzed sin `missing`-liste til forslaget er limt inn og punktet fjernet. Det kan derfor fortsatt bli plukket opp om natten.
 
+## Sjekk 2026-12-13 (Bibliotekaren, lest fra disk)
+
+- `Party-Games-App/.claude/settings.local.json` er uendret. Den har git-regler, `npx expo-doctor`, `Edit` og `Write`, men ingen npm-regel. Forslaget over er fortsatt ikke limt inn.
+- Testeren rapporterte `npm test` 107/107 12.12, uten at denne filen har npm-regel. Det er uavklart hvilken tillatelse som ga det.
+- `.git/config` i mappa har `origin` = `OstmoMoney/Party-Games-App`, og Byggeren har to aktive branches i loggen (`apple-redesign`, `design/alternativ`).
+- Vokterens `bypassPermissions` er ikke rørt. Det er fortsatt et Tryms valg (se over).
+
 ## Kilder
 
 - [Claude Code: permissions](https://code.claude.com/docs/en/permissions)

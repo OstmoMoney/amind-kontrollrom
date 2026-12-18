@@ -549,6 +549,22 @@ const server = http.createServer(async (req, res) => {
       if (s.grants[m[1]]) { delete s.grants[m[1]]; saveState(); logEvent({ agentId: m[1], kind: 'info', text: 'Maideon-tillatelsen ble trukket tilbake.' }); emit('agent', { id: m[1] }); }
       return json(res, 200, { ok: true });
     }
+    // «Gi tillatelse»-knappen i chatten: TRYM (ikke agenten selv) gir en menneske-gitt Maideon-
+    // tillatelse og lar driveren ta steget på nytt. Agenten gir aldri seg selv lov.
+    if ((m = p.match(/^\/api\/agents\/([\w-]+)\/grant$/)) && req.method === 'POST') {
+      const s = getState();
+      const agent = seeds().agents.find((a) => a.id === m[1]);
+      if (!agent) return json(res, 404, { error: 'Ukjent agent' });
+      const b = await body(req);
+      s.grants[m[1]] = { level: b.level === 'full' ? 'full' : 'basic', at: new Date().toISOString(), by: 'Trym (chat)' };
+      if (s.agentState[m[1]]?.status === 'needs_human') s.agentState[m[1]].status = 'idle';
+      saveState();
+      logEvent({ agentId: m[1], kind: 'grant', text: `Maideon ga ${agent.name} ${s.grants[m[1]].level === 'full' ? 'full tillatelse (også penger/uopprettelig)' : 'tillatelse til å handle uten å spørre'} — gitt fra chatten.` });
+      emit('agent', { id: m[1] });
+      let started = false;
+      if (b.project && b.rerun !== false) { try { await runDriver(b.project, { dry: false }); started = true; } catch (e) { logEvent({ agentId: m[1], kind: 'error', text: e.message }); } }
+      return json(res, 200, { ok: true, grant: s.grants[m[1]], started });
+    }
     if ((m = p.match(/^\/api\/agents\/([\w-]+)\/toggle$/)) && req.method === 'POST') {
       const agents = seeds().agents;
       const a = agents.find((x) => x.id === m[1]);

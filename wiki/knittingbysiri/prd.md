@@ -1,7 +1,7 @@
 # KnittingBySiri: PRD
 
 Status: ferdig, 2026-12-07 (Produktsjefen). Grunnlag: [validering.md](validering.md) (GO med vilkår) og [mirofish.md](mirofish.md). Personvern og sikkerhet: [iso.md](iso.md).
-Mappe: `C:\Users\trymr\Desktop\Prosjekter\knittingbysiri`. MVP (P0) er bygget. 2026-12-07 gikk check (0 feil), build, 41 Vitest-tester og 9 Playwright-tester gjennom etter at seks feil fra Testeren ble rettet (Byggeren). Ikke committet (ingen git-repo), ikke utrullet, ikke testet på ekte strikkere.
+Mappe: `C:\Users\trymr\Desktop\Prosjekter\knittingbysiri`. MVP (P0) er bygget. 2026-12-07 gikk check (0 feil), build, 41 Vitest-tester og 9 Playwright-tester gjennom etter at seks feil fra Testeren ble rettet (Byggeren). Ikke committet (ingen git-repo), ikke utrullet, ikke testet på ekte strikkere. *Korreksjon 2026-12-13: git-repo finnes siden 08.12 (`4d11611`, `1add01d`), se [index](index.md).*
 
 Historikk: et tidligere forsøk som Expo-app (2026-12-06) finnes ikke lenger på disk. Dette er en nettside. Mørkt tema ble avvist.
 

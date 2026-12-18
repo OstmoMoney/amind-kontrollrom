@@ -1,8 +1,10 @@
-# Buzzed: shell-quote og ws (2026-12-08)
+# Buzzed: shell-quote og ws (2026-12-08, oppdatert 2026-12-13)
 
-Natt-research. Ingen kode, lockfil eller git er endret. `npm audit` er **ikke kjørt** (Bash ble avslått).
+**Status 2026-12-13: utført.** Lockfilen er oppdatert og committet som `e3f1425` på `apple-redesign` (12.12). Git-loggen på disk bekrefter hashen. `design/alternativ` er fast-forwardet til samme commit. `npm test` 107/107 og `npm audit` (27 moderate, ingen høye eller kritiske) er rapportert av Byggeren, Testeren og Sikkerhetsvakten 12.12. Planen under er stående som dokumentasjon, og den er utført.
 
-**Status 2026-12-08:** fortsatt ikke kjørt. `npm` ble avslått hos Arkitekten, Testeren og Sikkerhetsvakten. `Party-Games-App/.claude` har ingen npm- eller git-regel (sjekket 2026-12-08). Byggeren rapporterte `npm test` grønn samme dag, så det er uklart hvilken tillatelse som gjelder. Ingen oppdatering av lockfilen er rapportert.
+Under: det som var status 08.12. Det er ikke lenger gjeldende.
+
+**Status 2026-12-08 (utdatert):** `npm audit` var ikke kjørt. `npm` ble avslått hos Arkitekten, Testeren og Sikkerhetsvakten. `Party-Games-App/.claude` har ingen npm- eller git-regel (sjekket 2026-12-08). Byggeren rapporterte `npm test` grønn samme dag, så det er uklart hvilken tillatelse som gjelder.
 
 ## Konklusjon
 

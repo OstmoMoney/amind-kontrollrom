@@ -1,6 +1,6 @@
 {
   "_doc": "Hvilke leverandører er innlogget på denne maskinen. Maideon LESER status (gh/wrangler), lagrer ALDRI tokens/nøkler. Spec: wiki/arkitektur/kontroll-plan.md §3.2. state: linked | none. Oppdateres av doctor.",
-  "updatedAt": "2026-12-08",
+  "updatedAt": "2026-12-18",
   "providers": {
     "github": {
       "state": "linked",

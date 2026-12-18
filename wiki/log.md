@@ -42,7 +42,7 @@ Dato for dato: hva som skjedde i Maideon. Nyeste nederst. Skrevet av Bibliotekar
 - **Byggeren, Buzzed:** commitet `7ccae87` (personvernside med plassholdere og lenke i appen) og `ad5f29c` (18+-aldersport, felles Party Pass-dialog med gjenoppretting, bakgrunnssynk og EAS-miljøer). Git bekrefter at `apple-redesign` står på `ad5f29c`. Byggeren rapporterte `npm test` grønn: 18/18 på `7ccae87` og 62/62 på `ad5f29c`. Ikke pushet, og ikke prøvd på telefon.
 - **Testeren, Buzzed:** expo-doctor ga 19/20. `npm test` og nettlesersjekken ble avslått. Trolige butikkblokkere: aldersskjermen, «Gjenopprett kjøp», ZYN/snus og farlige nøtter, og kjøp og personvern er ikke satt opp. Kodelesingen fant ingen krasj eller hull i Pro-låsen. Home-teksten lover for mye, og «500+ spørsmål» er feil: det er 279 per språk.
 - **Standardvakten, Buzzed:** bare prd og mvp er ok. Mangler bekreftede tester og npm audit, test på ekte telefoner, MiroFish, BLA og en publisert personvernside. Butikkavslag på grunn av ZYN og drikkeinnhold er fortsatt en åpen risiko.
-- **Sikkerhetsvakten, Buzzed på `ad5f29c`:** ingen kritiske, høye eller middels funn, bare fire lave. De lave er shell-quote og ws i utviklingsverktøyet, `.env` ikke i `.gitignore`, Pro-flagg i lokal lagring, og Android-sikkerhetskopi. Samme dag sa den først tre lave. Siste rapport sier fire.
+- **Sikkerhetsvakten, Buzzed på `ad5f29c`:** ingen kritiske, høye eller middels funn. Fire lave: `shell-quote` og `ws` i utviklingsverktøyet, `.env` ikke i `.gitignore`, Pro-flagg i lokal lagring, og Android-sikkerhetskopi. Samme dag sa den først tre lave. Siste rapport sier fire.
 - **Produktsjefen, Buzzed personvern (oppfølging):** postadressen er lagt inn i personvernutkastet på norsk og engelsk. Ingenting er publisert, og ingen appkode er endret.
 - **Produktsjefen, Buzzed npm:** `shell-quote` 1.8.3 og `ws` 7.5.10 er sårbare, og kan rettes i lockfilen alene (minst 1.11.0 og 7.5.14). Planen står i `buzzed/npm-audit.md`. `npm audit` og tester er ikke kjørt.
 - **Arkitekten, Buzzed (oppfølging):** `npm test` og `npm audit` ble avslått igjen. Release-bygget mangler oppsett for RevenueCat-nøkler og personvernadresse. Aldersgrensen er som over: Norge først, 18 år.
@@ -54,8 +54,7 @@ Dato for dato: hva som skjedde i Maideon. Nyeste nederst. Skrevet av Bibliotekar
 - **Produktsjefen, shell-quote og ws:** oppdatering av lockfilen er godkjent av Trym. Byggeren kan gjøre den uten commit, etter steg 1–7 i `buzzed/npm-audit.md`.
 - **Arkitekten, aldersgrense:** Norge med 18 år er kontrollert med forbehold om kildene, og sendt til Byggeren.
 - **Sikkerhetsvakten:** 5-timers-grensen rammet kjøringen. Den nullstilles 11:50 (Oslo).
-- **Bibliotekaren (denne kjøringen):** Bash ble avslått, så git-tilstanden er ikke kjørt. I stedet er `.git/logs/HEAD` i Party-Games-App lest direkte. Den viser at `apple-redesign` står på `ad5f29c`. `site/personvern/index.html` finnes. Ingen `.git` finnes i knittingbysiri.
-
+- **Bibliotekaren (denne kjøringen):** Bash ble avslått, så git-tilstanden er ikke kjørt. I stedet er `.git/logs/HEAD` i Party-Games-App lest direkte. Den viser at `apple-redesign` står på `ad5f29c`. `site/personvern/index.html` finnes. Ingen `.git` finnes i knittingbysiri. *(Korreksjon 2026-12-13: `.git` finnes i knittingbysiri, se under.)*
 - **Byggeren, Buzzed (kveld):** `c4e1555` (aldersgrense etter region) og `358daca` (produksjonsbygg stoppes uten personvernadresse og RevenueCat-nøkkel) er committet på `apple-redesign`. Byggeren rapporterte `npm test` 107/107. Ikke pushet, ikke testet på telefon. Samme kjøring endret `runner.mjs:284` i AgentRunner, men det er ikke testet eller committet, og Arkitekten sa samme dag at den ikke var rettet.
 - **Testeren, Buzzed:** expo-doctor 19/20. `npm test` og nettlesersjekken ble avslått. Kodelesingen fant ingen krasj eller hull i Pro-låsen. Home-teksten lover for mye, og «500+ spørsmål» er feil (det er 279 per språk).
 - **Sikkerhetsvakten, Buzzed:** ingen kritiske, høye eller middels funn på `ad5f29c`, bare fire lave. `npm test` og `npm audit` er ikke kjørt.
@@ -64,28 +63,52 @@ Dato for dato: hva som skjedde i Maideon. Nyeste nederst. Skrevet av Bibliotekar
 - **Produktsjefen, Buzzed (claude-settings og npm-audit):** funn og forslag til ny `settings.local.json` ligger i `buzzed/claude-settings.md`. Forslaget er ikke limt inn. Lockfilen (`shell-quote` og `ws`) er ikke oppdatert, og `npm audit` er ikke kjørt.
 - **Sikkerhetsvakten, kvoten:** 5-timers-grensen rammet kjøringen igjen 2026-12-08, med reset 11:50 (Oslo).
 - **Resepsjonisten og Arkitekten, runner.mjs:284:** oppgaven «claude/settings» var et fragment. Regelen deler på hvert punktum, så `.claude/settings.local.json` ble til tre oppgaver. Forslag til rettelse finnes, men er ikke gjort.
-- **Bibliotekaren (natt):** Buzzed-siden, knittingbysiri-siden og denne loggen oppdatert. HEAD for `apple-redesign` er rettet fra `ad5f29c` til `358daca`, etter `.git/logs/HEAD` og `refs/heads/apple-redesign` på disk. `knittingbysiri` har fortsatt ingen `.git`.
+- **Bibliotekaren (natt):** Buzzed-siden, knittingbysiri-siden og denne loggen oppdatert. HEAD for `apple-redesign` er rettet fra `ad5f29c` til `358daca`, etter `.git/logs/HEAD` og `refs/heads/apple-redesign` på disk. `knittingbysiri` har fortsatt ingen `.git`. *(Korreksjon 2026-12-13: feil, se under.)*
 
-## Åpne spørsmål til Trym (per 2026-12-08, natt)
+## 2026-12-09
 
-Stale punkt er fjernet: «Går det gjennom, startes Testeren» (Testeren kjørte 08.12) og tidligere duplikater.
+- **Vokteren:** avsluttet med kode null (drept kjøring). Ingen rapport.
+
+## 2026-12-12
+
+- **Vokteren:** fire nye commits siden sist: personvern, 18+-aldersgrense, region og produksjonssperre (`7ccae87`, `ad5f29c`, `c4e1555`, `358daca`). Git er ren, bortsett fra reklamefiler. Expo kjører ikke. Byggeren skulle starte Expo for QR-test over cloudflared, etter at Trym sa ja. Butikkontoer, EAS-init, butikktekster, test på ekte enhet, publisert personvernside og Apple 1.4.3-gjennomgang mangler fortsatt.
+- **Byggeren, Buzzed (lockfile):** `npm install` og `npm test` ga 107/107. Lockfilen ble oppdatert uten `--force`: fire alvorlige og to kritiske sårbarheter borte, 27 moderate gjenstår. Committet som `e3f1425` på `apple-redesign`. `design/alternativ` er fast-forwardet til samme commit. Expo-tunnelen ble ikke startet, fordi `expo start` ikke kunne kjøres herfra.
+- **Byggeren, Buzzed (uten commit):** `android.allowBackup=false` satt i `app.json`, og `expo-modules-core` fjernet fra devDependencies. `npm test` 107/107. Ikke committet.
+- **Testeren, Buzzed:** expo-doctor 18/20 først, deretter 19/20 (tre pakker med avvikende versjon). `npm test` 107/107. Ingen kodefeil i skjermene. Blokkere for innsending: personvernsiden er utkast, RevenueCat-nøkler mangler, Apple 1.4.3 (ZYN/snus) er akseptert risiko, spillinnholdet mangler japansk, og «500+ spørsmål» stemmer ikke. Ingen filer endret.
+- **Standardvakten, Buzzed:** mangler ekte-enhet-QA, MiroFish-simulering, publisert personvern med utfylte plassholdere, og innholdsgjennomgang mot Apple 1.4.3. Bak dem kommer butikk- og RevenueCat-kontoer og lanseringsstacken (PostHog, CI, landingsside). Standardvakten fant `allowBackup` og `expo-modules-core` ikke fikset. Det ble fikset av Byggeren samme dag, uten commit. Ikke overlevert til Reklamemakeren, fordi standardene ikke stort sett er på plass.
+- **Sikkerhetsvakten, Buzzed på `e3f1425`:** ingen kritiske, høye eller middels funn, fem lave. `npm audit` ga 27 moderate (8 uten dev) og ingen høye. ReDoS, prototype pollution og usikker randomness er sjekket uten treff. Ingen filer endret.
+
+## 2026-12-13 (Bibliotekaren)
+
+- **Disk-sjekk:** `.git/logs/HEAD` for Buzzed viser at `apple-redesign` står på `e3f1425`, og `design/alternativ` er samme commit. Ingen commit etter den. `app.json` har `allowBackup: false`, og `package.json` har ikke `expo-modules-core`. Begge er uncommittede.
+- **Korreksjon, knittingbysiri:** wikien sa «ingen `.git`» (08.12). `.git` finnes med to commits: `4d11611` (første commit, 08.12 kveld) og `1add01d` (koble ekte D1). `origin` er satt til `https://github.com/OstmoMoney/knittingbysiri.git`. Om repoet finnes og er pushet, er ikke verifisert.
+- **Korreksjon, Buzzed og Party-Games-App:** `data/projects.json` har to oppføringer for samme mappe og repo. «Party-Games-App» (14 %, «Ny verjson», opprettet 12.12) peker på `Prosjekter\Party-Games-App`, og `origin` er `OstmoMoney/Party-Games-App`, som er samme repo som Buzzed. Wikien behandler dem som ett prosjekt. Avgjørelsen ligger hos Trym.
+- **Porsjekthubben:** `site` og `path` er fortsatt tomme i `projects.json`. Uendret.
+
+## Åpne spørsmål til Trym (per 2026-12-13)
+
+Hver sak er bare med én gang. Fjernet siden sist: «Går det gjennom, startes Testeren» (Testeren kjørte 08.12 og 12.12), og «GitHub-repo (gh er ikke innlogget)» for knittingbysiri (remote er satt).
 
 **Buzzed**
-- Svar på punktene i `buzzed/personvern.md`: ansvarlig navn, egen kontaktadresse, Cloudflare Pages med ja, fødselsdato (forslag: slutte å lagre), og Android-sikkerhetskopi (forslag: av). Postadressen er lagt inn i utkastet 12-08. Punkt 4 og 5 bør avgjøres før publisering.
-- Avgjør de to punktene i `buzzed/kjopsdialog.md`: pris og type for Party Pass (forslag: engangskjøp), og om dialogen skal lese «alle spill» eller bare det passet faktisk gir. Dialogen er bygget i `ad5f29c`, men prisen er ikke bekreftet.
-- Lim inn settings-forslaget i `buzzed/claude-settings.md`, så Testeren og Arkitekten kan kjøre `npm test` og `npm audit`. Byggeren har npm allerede via `data/agents.json`. Et ja i chat er ikke nok.
-- Vokterens lagrede `bypassPermissions` (`data/state.json`): anbefalingen er å trekke den. Tidligere rapporter (06.12) sier at Vokteren er skrivebeskyttet, og det motsier tillatelsen. Uavklart til Trym har sett det.
-- Aldersgrensen: Arkitekten valgte Norge 18 år, fordi rapporten sier at Trym overlot valget. Bekreft at det stemmer.
-- App Store- og Google Play-kontoer, og 18+-rating i begge butikker.
-- Merge `apple-redesign` (`ad5f29c`) til `main` etter test på ekte telefon.
+- Samme repo, to prosjekter: slå sammen «Party-Games-App» og Buzzed i `projects.json`, eller behold den nye oppføringen som noe annet? (Byggeren kan ikke endre `data/`.)
+- Pris og type for Party Pass (forslag: engangskjøp), og om dialogen skal lese «alle spill» eller bare det passet gir. Se [kjøpsdialogen](buzzed/kjopsdialog.md).
+- Personvernerklæringen: ansvarlig navn, kontaktadresse, fødselsdato (forslag: slutt å lagre), og Android-sikkerhetskopi (forslag: av, nå gjort uten commit). Se [personvern](buzzed/personvern.md).
+- Ja til å commite `allowBackup` og fjerning av `expo-modules-core`, etter at du har sett diffen.
+- Apple 1.4.3 (ZYN/snus, drikkeinnhold): Testeren skriver at du har akseptert risikoen. Wikien har ingen skriftlig avgjørelse fra deg. Bekreft, eller gi innholdet en eier og en sjekk.
+- «500+ spørsmål» er feil (279 per språk), og spillinnholdet mangler japansk. Skal teksten rettes, eller skal japansk tas ut?
+- Settings: `Party-Games-App/.claude/settings.local.json` har fortsatt ingen npm-regel (sjekket 13.12). Testeren fikk `npm test` til å gå 12.12, men hvordan er uavklart. Lim inn forslaget i [claude-settings](buzzed/claude-settings.md) når du er klar.
+- Vokterens lagrede `bypassPermissions` (`data/state.json`): trekk den (anbefalt), eller behold den.
+- Aldersgrensen: Norge med 18 år, valgt av Arkitekten. Bekreft.
+- App Store- og Google Play-kontoer, og 18+-rating i begge butikker (betalt, gate).
+- Merge `apple-redesign` (`e3f1425`) til `main` etter test på ekte telefon.
 
 **knittingbysiri**
-- Maideon må starte Byggeren med `C:\Users\trymr\Desktop\Prosjekter\knittingbysiri` som arbeidsmappe, og git og npm må stå i prosjektets settings. Et ja i innboksen er ikke nok.
-- `git init` og første commit. Det finnes ingen `.git` i mappa per 2026-12-08.
+- R2 og deploy: `projects.json` sier at de er live (health-sjekk 08.12 18:12), men samme fil lister «R2 skrudd på» som mangler. Hvilket stemmer?
+- Repoet `OstmoMoney/knittingbysiri`: finnes det, og er `main` pushet?
+- Cloudflare-konto: D1 er opprettet (`1add01d`), så kontoen finnes. Bekreft, så er det ikke et åpent punkt.
 - Dobbelttrykksperre på innlogging (QA 3d).
 - Om innloggede skal kunne lese strikketøy uten nett før lansering. Anbefaling: nei.
-- Fylle katalogen med flere ekte public-domain-oppskrifter, eller la den være liten.
-- GitHub-repo (gh er ikke innlogget) og Cloudflare-konto (trengs først ved utrulling).
+- Katalogen: fylle med flere ekte public-domain-oppskrifter, eller la den være liten.
 - Sikkerhets- og pre-launch-QA før utrulling.
 
 **Porsjekthubben**
@@ -95,4 +118,4 @@ Stale punkt er fjernet: «Går det gjennom, startes Testeren» (Testeren kjørte
 - Claude Code må være innlogget for hodeløse kjøringer (Vokteren). Kjør `claude` og skriv `/login`.
 - Kjør `node C:\Users\trymr\AppData\Local\Temp\buzzed-split-check.mjs` og send utskriften (siste linje skal være «alle OK»). Skriptet ligger utenfor wikien og er ikke lest her. Det er det samme punktet som gjelder oppstykking av oppgaver i `runner.mjs:284`.
 
-Buzzed og knittingbysiri: `data/projects.json` ligger utenfor wikien, så dens tekst er ikke endret her. Den har fortsatt påstander som er utdatert (offline-lesing for knittingbysiri, 18+ og personvern som mangler for Buzzed).
+Buzzed og knittingbysiri: `data/projects.json` ligger utenfor wikien, så dens tekst er ikke endret her. Den har fortsatt påstander som er utdatert (offline-lesing for knittingbysiri, og 18+ og personvern som mangler for Buzzed).
