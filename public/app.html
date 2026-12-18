@@ -551,6 +551,22 @@
     .v3 .cols{grid-template-columns:272px minmax(0,1fr) 344px}
     .v3 .cols.mo-wide{grid-template-columns:272px minmax(0,1fr) 344px}
     .v3 .cols.mo-wide>.pane.right{display:block}
+    #simSide .agrid{display:flex;flex-direction:column;gap:6px}
+    #simSide .acard{background:var(--bg);min-width:0}
+    #simSide .acard .ax{min-width:0} #simSide .acard small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    #simSide .sec-h{justify-content:flex-end;margin:0 0 10px}
+    .ccard.pick{border-color:var(--line-3);background:var(--bg-2)}
+    .cs-box{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--bg);margin-bottom:14px}
+    .cs-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;border-top:1px solid var(--line);font-size:13px;color:var(--fg-2)}
+    .cs-row:first-child{border-top:0}
+    .cs-row[data-pick]{cursor:pointer}.cs-row[data-pick]:hover{background:rgba(255,255,255,.035)}
+    .cs-row b{font:500 10px var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--accent);white-space:nowrap}
+    .cs-steps{margin:0 0 14px;padding:0 0 0 20px;color:var(--fg-2);font-size:13px;line-height:1.55}
+    .cs-steps li{margin-bottom:8px}
+    .cs-cmd{font:400 11.5px var(--mono);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;color:var(--fg-2);cursor:pointer;word-break:break-all;margin-bottom:12px}
+    .cs-note{color:var(--fg-5);font-size:11.5px;margin:0 0 12px}
+    .cs-link{display:inline-block;color:var(--fg-1);font-size:13px;margin-bottom:16px;border-bottom:1px solid var(--line-3)}
+    .cs-back{color:var(--fg-4);font-size:12px;cursor:pointer;margin-top:4px}.cs-back:hover{color:var(--fg-1)}
     #moSide{min-width:0}
     #moSide .mo-edit{grid-template-columns:minmax(0,1fr);gap:12px}
     #moSide .mo-edit *{min-width:0;max-width:100%}
@@ -605,7 +621,13 @@
     .lmore summary::-webkit-details-marker{display:none}
     .lmore summary:hover{color:var(--fg-1)}
     .lmore[open] summary{margin-bottom:8px}
-    .lfoot{margin-top:auto;padding-top:16px;display:flex;flex-direction:column;gap:8px}
+    .v3 .pane.left{overflow:hidden}
+    .lscroll{flex:1;min-height:0;overflow:auto;margin:0 -6px;padding:0 6px}
+    .lfoot{flex:none;padding-top:14px;display:flex;flex-direction:column;gap:8px;border-top:1px solid var(--line);margin-top:8px}
+    .lfoot .av{width:24px;height:24px;flex:none;border-radius:50%;overflow:hidden;display:grid;place-items:center}
+    .lfoot .av img{width:24px;height:24px;display:block;object-fit:cover}
+    .lfoot #whoName{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .v3 .proj.sel .proj-body{display:flex}
     .lfoot .meter{border:0;background:none;padding:0 10px;font-size:10.5px;color:var(--fg-5)}
     .lfoot .meter b{font:600 11px var(--mono);color:var(--fg-3);letter-spacing:0}
     .lfoot-row{display:flex;align-items:center;justify-content:space-between;gap:8px;border-top:1px solid var(--line);padding:10px 6px 0}
@@ -723,6 +745,7 @@
       <aside class="pane left">
         <div class="brand"><span class="brand-mark">M</span> Maideon</div>
         <button class="lnew" id="newProjTop"><span>+</span> <span data-t>Nytt prosjekt</span></button>
+        <div class="lscroll">
         <div class="lh"><span data-t>Prosjekter</span></div>
         <div class="ptree" id="ptree"><div class="loading" data-t>Laster …</div></div>
         <div class="lh"><span data-t>Chatter</span><span class="a" id="newChat" data-t>+ Ny</span></div>
@@ -732,6 +755,7 @@
           <div class="ghsec" id="localSec"></div>
         </details>
         <div class="ghsec revsec" id="revSec"></div>
+        </div>
         <div class="lfoot">
           <div class="meter" id="tokenMeter"><span class="pulse" id="tokenDot"></span> TOKENS <b id="tokenNum">–</b> <small data-t>5 t</small></div>
           <div class="meter" id="localMeter"><span class="pulse off"></span> <span data-t>LOKAL</span></div>
@@ -776,6 +800,8 @@
       <!-- HØYRE: fremdriftsbanner -->
       <aside class="pane right">
         <div id="moSide" hidden></div>
+        <div id="simSide" hidden></div>
+        <div id="connSide" hidden></div>
         <div id="rightMain">
         <div id="progress"></div>
         <details class="rfold" id="stdFold"><summary><span data-t>Standarder</span><span class="cnt" id="stdCnt"></span></summary>
@@ -830,7 +856,7 @@
 
       const me = d.me;
       $('#whoName').textContent = me ? (me.login || me.name) : T('Gjest');
-      $('#whoAv').innerHTML = me?.avatar ? `<img src="${esc(me.avatar)}" alt="">` : esc(initials(me?.name||T('Gjest')));
+      { const av = me?.avatar ? `<img src="${esc(me.avatar)}" alt="" width="24" height="24">` : esc(initials(me?.name||T('Gjest'))); const el=$('#whoAv'); if(el.dataset.k!==av){ el.dataset.k=av; el.innerHTML=av; } }
       $('#who').title = me ? T('Innlogget via {p} — klikk for å logge ut',{p:me.provider==='github'?'GitHub':me.provider}) : T('Gjest — klikk for å gå til innlogging');
 
       const b = d.budget||{}; const spent=b.spentUsd||0, cap=b.capUsd||0;
@@ -1212,7 +1238,7 @@
       $('#connTab').classList.toggle('on', vt==='conn');
       $('#chatView').hidden = vt!=='chat'; $('#promptBar').hidden = vt!=='chat';
       $('#connView').hidden = vt!=='conn'; el.hidden = vt==='chat'||vt==='conn';
-      $('#moSide').hidden = vt!=='motion'; $('#rightMain').hidden = vt==='motion'; if(vt!=='motion') $('#moSide').innerHTML='';
+      $('#moSide').hidden = vt!=='motion'; $('#simSide').hidden = vt!=='sim'; $('#connSide').hidden = vt!=='conn'; $('#rightMain').hidden = ['motion','sim','conn'].includes(vt);
       renderProgress(ACTIVE); renderChatList();
       if(vt==='chat'||vt==='conn'){ if(MO.player){ MO.player.destroy(); MO.player=null; } stopSim(); document.querySelector('.cols').classList.remove('mo-wide'); return vt==='chat'?renderChat():renderConn(); }
       document.querySelector('.cols').classList.toggle('mo-wide', VIEW.type==='motion');
@@ -1321,8 +1347,45 @@
         + (prov.length?`<div class="cgroup"><h3>${T('Drift og utvikling')}</h3><div class="cgrid">${prov.map(([id,v])=>card(PROVN[id]||id, v.account||v.user||v.note||'', v.state==='linked', v.state==='linked'?T('koblet til'):T('ikke koblet'), '', true)).join('')}</div></div>`:'')
         + groups.map(g=>`<div class="cgroup"><h3>${esc(T(g))}</h3><div class="cgrid">${accts.filter(t=>t.team===g).map(t=>card(t.name,t.what,t.linked&&t.on, t.linked?(t.on?(t.found?T('funnet og koblet til'):T('koblet til')):T('koblet til, skrudd av')):T('ikke koblet'), `data-tool="${esc(t.id)}"`)).join('')}</div></div>`).join('');
       el.querySelectorAll('[data-tool]').forEach(c=>c.addEventListener('click',()=>{ const t=byId(c.dataset.tool); if(!t) return;
-        if(!t.linked){ CAT_OPEN.add(t.team); CONN_OPEN=t.id; renderUsed(ACTIVE); setTimeout(()=>document.querySelector('.conn')?.scrollIntoView({behavior:'smooth',block:'center'}),60); }
-        else toggleTool(t.id); }));
+        CONN_SIDE=t.id; renderConnSide(); }));
+      el.querySelectorAll('.ccard').forEach(c=>c.classList.toggle('pick', c.dataset.tool===CONN_SIDE));
+      renderConnSide();
+    }
+    let CONN_SIDE=null;
+    function renderConnSide(){
+      const side=$('#connSide'); if(!side) return;
+      const tools=TOOLS||[], accts=tools.filter(t=>t.kind==='konto'), linked=accts.filter(t=>t.linked&&t.on);
+      const t=tools.find(x=>x.id===CONN_SIDE);
+      document.querySelectorAll('#connAccts .ccard').forEach(c=>c.classList.toggle('pick', !!t && c.dataset.tool===t.id));
+      if(t){
+        const c=t.connect||{}, steps=c.steps||[];
+        side.innerHTML=`<div class="ms-h"><div class="pg-k">${t.linked?T('Koblet til'):T('Koble til')}</div><h2>${esc(t.name)}</h2><p>${esc(t.what||'')}</p></div>
+          ${t.linked?`<div class="cs-box"><div class="cs-row"><span>${T('Status')}</span><b>${t.on?(t.found?T('funnet og koblet til'):T('koblet til')):T('koblet til, skrudd av')}</b></div></div>
+            <div class="pg-btns"><button id="csToggle">${t.on?T('Skru av'):T('Skru på')}</button><button id="csUnlink">${T('Koble fra')}</button></div>`
+          :`<ol class="cs-steps">${steps.map(x=>`<li>${esc(x)}</li>`).join('')||`<li>${T('Logg inn hos leverandøren i nettleseren.')}</li>`}</ol>
+            ${c.cmd?`<div class="cs-cmd" id="csCmd" title="${T('Klikk for å kopiere')}">${esc(c.cmd)}</div>`:''}
+            <p class="cs-note">${T('Maideon lagrer aldri nøkler eller passord.')}</p>
+            ${(c.url||t.link)?`<a class="cs-link" href="${esc(c.url||t.link)}" target="_blank" rel="noopener">${T('Åpne {name} →',{name:esc(t.name)})}</a>`:''}
+            <div class="pg-btns"><button id="csBack">${T('Avbryt')}</button><button class="pri" id="csDone">${T('Jeg er koblet til')}</button></div>`}
+          <div class="cs-back" id="csAll">${T('← Tilbake til oversikten')}</div>`;
+        const go=async patch=>{ await saveTool(t.id,patch,true); renderConn(); };
+        side.querySelector('#csDone')?.addEventListener('click',()=>go({linked:true}));
+        side.querySelector('#csUnlink')?.addEventListener('click',()=>go({linked:false}));
+        side.querySelector('#csToggle')?.addEventListener('click',()=>go({on:!t.on}));
+        side.querySelector('#csCmd')?.addEventListener('click',()=>{ navigator.clipboard?.writeText(c.cmd); toast(T('Kopiert.')); });
+        side.querySelector('#csBack')?.addEventListener('click',()=>{ CONN_SIDE=null; renderConnSide(); });
+        side.querySelector('#csAll').addEventListener('click',()=>{ CONN_SIDE=null; renderConnSide(); });
+        return;
+      }
+      const prov=(PROVIDERS||[]).filter(x=>x.enabled&&x.installed!==false);
+      side.innerHTML=`<div class="ms-h"><div class="pg-k">${T('Tilkoblet')}</div><h2>${T('{n} av {m} kontoer koblet til',{n:linked.length,m:accts.length})}</h2><p>${T('Klikk på et kort for å koble til, skru av eller koble fra.')}</p></div>
+        <div class="cs-box">${linked.map(x=>`<div class="cs-row" data-pick="${esc(x.id)}"><span>${esc(x.name)}</span><b>${x.found?T('funnet'):T('koblet')}</b></div>`).join('')||`<div class="cs-row"><span>${T('Ingen kontoer er koblet til ennå.')}</span></div>`}</div>
+        <div class="pg-btns"><button id="csDetect" title="${T('Ser etter kontoer du alt har koblet til i Claude. Leser bare navn og status.')}">${T('Finn kontoer')}</button></div>
+        <div class="pg-k" style="margin-top:22px">${T('Modell-kilder')}</div>
+        <div class="cs-box" style="margin-top:8px">${prov.map(x=>`<div class="cs-row"><span>${esc(x.name)}</span><b>${T('på')}</b></div>`).join('')||`<div class="cs-row"><span>${T('Ingen modell-kilde er på.')}</span></div>`}</div>
+        ${DATA?.modelPlan?.on?`<div class="pg-model">${T('Modellstandard')}: <b>${String(DATA.modelPlan.strongest).replace('claude-','')}</b> ${T('planlegger og kontrollerer')} · <b>${String(DATA.modelPlan.builder).replace('claude-','')}</b> ${T('bygger')}</div>`:''}`;
+      side.querySelector('#csDetect').addEventListener('click',async()=>{ await detectTools(); renderConn(); });
+      side.querySelectorAll('[data-pick]').forEach(r=>r.addEventListener('click',()=>{ CONN_SIDE=r.dataset.pick; renderConnSide(); }));
     }
 
     function renderDetail(p, node){
@@ -1661,7 +1724,17 @@
       $('#simSub').textContent = SIM.pick==='new' ? T('Nytt prosjekt · playbook {tpl} · agenten venter på målet ditt',{tpl:p.pipeline.template}) : T('{name} · playbook {tpl} · én agent, mange roller',{name:p.name,tpl:p.pipeline?.template||''});
       renderBanner();
       $('#newP').hidden = SIM.pick!=='new';
+      simSideSync();
       renderSimCards();
+    }
+    // Høyrepanelet i Simulasjon: rollene agenten tar på seg. På smale skjermer blir de stående under lerretet.
+    function simSideSync(){
+      const side=$('#simSide'), cards=document.querySelector('#stage #simCards'); if(!side||!cards) return;
+      if(getComputedStyle(document.querySelector('.pane.right')).display==='none') return;
+      const bar=cards.previousElementSibling;
+      side.innerHTML=`<div class="ms-h"><div class="pg-k">${T('Simulasjon')}</div><h2>${T('Rollene agenten tar på seg')}</h2><p>${T('Én agent, mange roller. Klikk på en rolle for å se hva den gjør i playbooken.')}</p></div>`;
+      if(bar && bar.classList.contains('sec-h')){ bar.querySelector('.t')?.remove(); side.append(bar); }
+      side.append(cards);
     }
     function renderSimCards(){
       const box=$('#simCards'); if(!box) return;

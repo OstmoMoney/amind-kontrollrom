@@ -489,5 +489,19 @@ I18N.add({
   "Denne videoen": "This video",
   "Ingen video valgt": "No video selected",
   "Endre tekst, farger og scener her. Videoen oppdateres med en gang.": "Change text, colours and scenes here. The video updates right away.",
-  "Velg en video i midten, eller la Maideon lage videoene for prosjektet.": "Pick a video in the middle, or let Maideon make the videos for the project."
+  "Velg en video i midten, eller la Maideon lage videoene for prosjektet.": "Pick a video in the middle, or let Maideon make the videos for the project.",
+  "Rollene agenten tar på seg": "The roles the agent takes on",
+  "Én agent, mange roller. Klikk på en rolle for å se hva den gjør i playbooken.": "One agent, many roles. Click a role to see what it does in the playbook.",
+  "Koblet til": "Connected",
+  "Koble til": "Connect",
+  "Skru av": "Switch off",
+  "Skru på": "Switch on",
+  "Koble fra": "Disconnect",
+  "Logg inn hos leverandøren i nettleseren.": "Log in with the provider in your browser.",
+  "← Tilbake til oversikten": "← Back to the overview",
+  "{n} av {m} kontoer koblet til": "{n} of {m} accounts connected",
+  "Klikk på et kort for å koble til, skru av eller koble fra.": "Click a card to connect, switch off or disconnect.",
+  "Ingen kontoer er koblet til ennå.": "No accounts are connected yet.",
+  "Finn kontoer": "Find accounts",
+  "Ingen modell-kilde er på.": "No model source is on."
 });
