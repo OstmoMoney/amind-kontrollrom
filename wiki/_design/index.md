@@ -7,7 +7,7 @@ hentet: 2026-12-11
 
 # Designbiblioteket
 
-Ti sider som agentene leser før de designer et prosjekt. Hver side har prinsipper med tall og ferdige kodeeksempler, så ingen trenger å besøke kildene selv.
+Tolv sider som agentene leser før de designer et prosjekt. Hver side har prinsipper med tall og ferdige kodeeksempler, så ingen trenger å besøke kildene selv.
 
 ## Slik bruker du biblioteket
 
@@ -25,6 +25,7 @@ Ti sider som agentene leser før de designer et prosjekt. Hver side har prinsipp
 | [coss-ui.md](coss-ui.md) | Prosjektet er React og skal se stramt og «tegnet» ut: 1 px kanter i stedet for skygger, og blueprint-rutenett som bakgrunn. |
 | [kokonutui.md](kokonutui.md) | Prosjektet er en chat- eller agent-app, eller du trenger hårstreker og fyll som virker på enhver bakgrunn (forgrunn med alfa). |
 | [bklit-ui.md](bklit-ui.md) | Prosjektet skal ha diagrammer og nøkkeltall, eller ett kort med kantlys som følger markøren. |
+| [arc-ui.md](arc-ui.md) | Prosjektet er React uten Tailwind-krav og skal ha runde, rolige flater, eller du trenger en ferdig tabell for varigheter, kurver og fjærer uten sprett. |
 | [manus.md](manus.md) | Skjermen blir for urolig: du trenger regelen om ett fremhevet element per skjerm og hårstreker ellers. |
 
 ## Bevegelse og effekter
@@ -35,6 +36,7 @@ Ti sider som agentene leser før de designer et prosjekt. Hver side har prinsipp
 | [animejs.md](animejs.md) | Prosjektet skal ha varm mørk base og én fargetone som styrer hele paletten (`--hue` og `--c1`–`--c8`), eller tidslinje-animasjon uten rammeverk. |
 | [casberry-particles.md](casberry-particles.md) | Forsiden skal ha et partikkelfelt som bakgrunn (noen hundre punkter, ikke titusener). |
 | [retro-3d.md](retro-3d.md) | Prosjektet skal ha en 3D-visning i lav oppløsning med flate farger og PS1-aktig stil (Verden-visningen i Maideon 2.0). |
+| [skecher-ui.md](skecher-ui.md) | Én kontroll skal ha «gooey»-effekt der former smelter sammen, en knapp skal vokse til en meny, eller du trenger fjærtall for ting som dras. Bare teknikkene: kilden har ingen lisens. |
 
 ## Flyter og skjermer
 

@@ -542,68 +542,234 @@
     .rrow.off{opacity:.78}
     .rrow.off .rd{background:var(--bad)!important;box-shadow:0 0 6px color-mix(in oklch,var(--bad) 70%,transparent)!important}
     .rrow.off .rn{color:var(--fg-4)}
+  
+    /* ================= v3: chat i midten, prosjekter og logg til venstre, fremdrift til høyre ================= */
+    :root{ --bg:#0c0c0d; --bg-1:#141415; --bg-2:#1a1a1c; --bg-3:#242426; --line:rgba(255,255,255,.065); --line-2:rgba(255,255,255,.11); --line-3:rgba(255,255,255,.18); --radius:10px }
+    body{background:var(--bg);font-size:14px}
+    .app.v3{grid-template-rows:auto 1fr}
+    .v3 [hidden]{display:none!important}
+    .v3 .cols{grid-template-columns:272px minmax(0,1fr) 344px}
+    .v3 .cols.mo-wide{grid-template-columns:272px minmax(0,1fr)}
+    .v3 .pane{padding:0}
+    .v3 .pane.left{display:flex;flex-direction:column;padding:18px 12px 12px;background:var(--bg-1);border-right:1px solid var(--line);overflow:auto}
+    .v3 .pane.right{padding:22px 20px 28px;background:var(--bg-1);border-left:1px solid var(--line)}
+    .v3 .pane.center{display:flex;flex-direction:column;min-width:0;background:var(--bg)}
+    .v3 .brand{display:flex;align-items:center;gap:10px;font-weight:600;font-size:15px;letter-spacing:-.01em;padding:2px 8px 18px}
+    .v3 .brand-mark{width:26px;height:26px;border-radius:8px;background:var(--fg-1);color:var(--bg);border:0;font-size:13px}
+    .lnew{display:flex;align-items:center;gap:9px;width:100%;padding:9px 12px;border:1px solid var(--line-2);border-radius:10px;background:transparent;color:var(--fg-2);font:500 13px var(--sans);cursor:pointer;transition:background .15s,border-color .15s}
+    .lnew:hover{background:rgba(255,255,255,.04);border-color:var(--line-3);color:var(--fg-1)}
+    .lnew span:first-child{color:var(--fg-4);font-size:15px;line-height:1}
+    .lh{display:flex;align-items:center;justify-content:space-between;font:500 10px var(--mono);text-transform:uppercase;letter-spacing:.14em;color:var(--fg-5);padding:22px 10px 8px}
+    .lh .a{cursor:pointer;color:var(--fg-4);letter-spacing:.04em;text-transform:none;font-size:11px}
+    .lh .a:hover{color:var(--fg-1)}
+    .v3 .ptree{gap:1px}
+    .v3 .ptree .new-proj{display:none}
+    .v3 .proj{border:0;background:none;border-radius:9px;overflow:visible;box-shadow:none}
+    .v3 .proj-h{padding:8px 10px;border-radius:9px;gap:10px}
+    .v3 .proj-h:hover{background:rgba(255,255,255,.035)}
+    .v3 .proj.sel{border:0;box-shadow:none;background:none}
+    .v3 .proj.sel>.proj-h{background:rgba(255,255,255,.07)}
+    .v3 .proj-h .cdot{width:7px;height:7px;border-radius:50%}
+    .v3 .proj-h .nm{font-weight:500;font-size:13.5px;color:var(--fg-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .v3 .proj.sel .proj-h .nm{color:var(--fg-1)}
+    .v3 .proj-h .st{display:none}
+    .v3 .proj-prog{display:none}
+    .v3 .proj:not(.sel) .proj-body{display:none}
+    .v3 .proj-body{padding:2px 0 6px 14px}
+    .v3 .node{font-size:12.5px;padding:5px 8px}
+    .v3 .node .tag{border:0;padding:0;color:var(--fg-5)}
+    .clist{display:flex;flex-direction:column;gap:1px;min-height:28px}
+    .crow{display:flex;align-items:center;gap:8px;padding:7px 10px;border-radius:9px;cursor:pointer;color:var(--fg-3);font-size:13px}
+    .crow:hover{background:rgba(255,255,255,.035);color:var(--fg-1)}
+    .crow.on{background:rgba(255,255,255,.07);color:var(--fg-1)}
+    .crow .ct{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .crow .ca{font:400 10px var(--mono);color:var(--fg-5);flex:none}
+    .crow .cx{display:none;color:var(--fg-5);flex:none;padding:0 2px}
+    .crow:hover .cx{display:block}.crow:hover .ca{display:none}
+    .crow .cx:hover{color:var(--bad)}
+    .clist .none{color:var(--fg-5);font-size:12px;padding:4px 10px}
+    .lmore{margin-top:18px;border-top:1px solid var(--line);padding-top:10px}
+    .lmore summary{cursor:pointer;list-style:none;color:var(--fg-4);font-size:12px;padding:4px 10px}
+    .lmore summary::-webkit-details-marker{display:none}
+    .lmore summary:hover{color:var(--fg-1)}
+    .lmore[open] summary{margin-bottom:8px}
+    .lfoot{margin-top:auto;padding-top:16px;display:flex;flex-direction:column;gap:8px}
+    .lfoot .meter{border:0;background:none;padding:0 10px;font-size:10.5px;color:var(--fg-5)}
+    .lfoot .meter b{font:600 11px var(--mono);color:var(--fg-3);letter-spacing:0}
+    .lfoot-row{display:flex;align-items:center;justify-content:space-between;gap:8px;border-top:1px solid var(--line);padding:10px 6px 0}
+    .lfoot .who{display:flex;align-items:center;gap:9px;cursor:pointer;color:var(--fg-2);font-size:12.5px;min-width:0}
+    /* faner */
+    .tabs{display:flex;justify-content:center;padding:14px 16px 10px;flex:none}
+    .seg{display:inline-flex;gap:2px;padding:3px;border-radius:12px;background:var(--bg-2);border:1px solid var(--line)}
+    .tab{display:inline-flex;align-items:center;gap:8px;padding:7px 16px;border:0;border-radius:9px;background:none;color:var(--fg-4);font:500 13px var(--sans);cursor:pointer;transition:color .15s,background .15s;white-space:nowrap}
+    .tab:hover{color:var(--fg-1)}
+    .tab.on{background:var(--bg-3);color:var(--fg-1);box-shadow:0 1px 0 rgba(255,255,255,.05) inset,0 1px 2px rgba(0,0,0,.4)}
+    .tab .orbs{display:inline-flex}.tab .orbs i{display:block;width:6px;height:6px;border-radius:50%}
+    .tab .st{font:400 10px var(--mono);color:var(--fg-5)}
+    .tab.busy .st{color:var(--accent)}
+    /* chat */
+    .chat{flex:1;min-height:0;overflow:auto;padding:8px 24px 24px}
+    .chat-log{max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:22px;min-height:100%}
+    .hello{margin:auto 0;padding:40px 0;text-align:center}
+    .hello h1{font-size:28px;font-weight:600;letter-spacing:-.025em;margin:0 0 8px}
+    .hello p{color:var(--fg-4);margin:0 auto 22px;max-width:460px;line-height:1.55}
+    .sugg{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+    .sugg button{border:1px solid var(--line-2);background:none;color:var(--fg-2);border-radius:20px;padding:8px 15px;font:500 12.5px var(--sans);cursor:pointer;transition:background .15s,border-color .15s}
+    .sugg button:hover{background:rgba(255,255,255,.05);border-color:var(--line-3);color:var(--fg-1)}
+    .msg{display:flex;flex-direction:column;gap:6px;max-width:100%}
+    .msg.user{align-items:flex-end}
+    .msg.user .mb{background:var(--bg-3);border-radius:18px 18px 4px 18px;padding:10px 15px;max-width:82%;white-space:pre-wrap;word-break:break-word}
+    .msg .mh{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--fg-4)}
+    .msg .mh b{color:var(--fg-1);font-weight:600;font-size:13px}
+    .msg .mh .mdl{font:400 10px var(--mono);color:var(--fg-5);border:1px solid var(--line);border-radius:10px;padding:1px 7px}
+    .msg .mh .dot{width:7px;height:7px;border-radius:50%;background:var(--accent);flex:none}
+    .msg.needs_human .mh .dot{background:var(--warn)}.msg.error .mh .dot,.msg.system .mh .dot{background:var(--bad)}
+    .msg.agent .mb,.msg.system .mb{color:var(--fg-2);line-height:1.62;white-space:pre-wrap;word-break:break-word;padding-left:15px}
+    .msg .mt{font:400 10px var(--mono);color:var(--fg-5);padding-left:15px}
+    .msg.user .mt{padding:0 6px 0 0}
+    .typing{display:flex;align-items:center;gap:10px;color:var(--fg-4);font-size:12.5px;padding-left:15px}
+    .typing i{width:5px;height:5px;border-radius:50%;background:var(--fg-4);animation:ty 1.2s infinite}
+    .typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+    @keyframes ty{0%,60%,100%{opacity:.25;transform:translateY(0)}30%{opacity:1;transform:translateY(-3px)}}
+    .v3 .prompt{border:0;background:none;backdrop-filter:none;padding:0 24px 18px;flex:none}
+    .prompt-in{max-width:760px;margin:0 auto}
+    .v3 .prompt-box{border-radius:18px;background:var(--bg-2);border-color:var(--line-2);padding:12px 12px 12px 18px;box-shadow:0 8px 30px -12px rgba(0,0,0,.6)}
+    .v3 .prompt-box:focus-within{border-color:var(--line-3)}
+    .v3 .send{border-radius:50%;background:var(--fg-1);color:var(--bg)}
+    .v3 .prompt-box:has(textarea:placeholder-shown) .send{background:var(--bg-3);color:var(--fg-5);box-shadow:none}
+    .v3 .prompt-foot{justify-content:center;font-size:9.5px;margin-top:10px}
+    .v3 .stage{flex:1;min-height:0;padding:14px 34px 34px}
+    /* Tilkoblet */
+    .conn-view{flex:1;min-height:0;overflow:auto;padding:14px 34px 40px}
+    .conn-in{max-width:980px;margin:0 auto}
+    .cv-head h1{font-size:24px;font-weight:600;letter-spacing:-.02em;margin:6px 0 6px}
+    .cv-head .sub{color:var(--fg-4);font-size:13px}
+    .cv-sub{font:500 10px var(--mono);text-transform:uppercase;letter-spacing:.14em;color:var(--fg-5);margin:34px 0 12px}
+    .cgroup{margin-top:26px}
+    .cgroup h3{font:500 10px var(--mono);text-transform:uppercase;letter-spacing:.14em;color:var(--fg-5);margin:0 0 10px}
+    .cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
+    .ccard{display:flex;flex-direction:column;gap:6px;border:1px solid var(--line);border-radius:14px;padding:14px 15px;background:var(--bg-1);cursor:pointer;transition:border-color .15s,background .15s;min-height:92px}
+    .ccard:hover{border-color:var(--line-3);background:var(--bg-2)}
+    .ccard.ro{cursor:default}
+    .ccard .cn{display:flex;align-items:center;gap:9px;font-weight:600;font-size:13.5px}
+    .ccard .cn i{width:8px;height:8px;border-radius:50%;background:var(--fg-5);flex:none}
+    .ccard.on .cn i{background:var(--accent);box-shadow:0 0 8px var(--accent)}
+    .ccard .cd{color:var(--fg-4);font-size:12px;line-height:1.45;flex:1;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+    .ccard .cs{font:500 10px var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--fg-5)}
+    .ccard.on .cs{color:var(--accent)}
+    .conn-view #rail{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:8px 28px;align-items:start}
+    .conn-view #rail .r-sec{margin-bottom:14px}
+    /* høyre: fremdrift */
+    .pg-k{font:500 10px var(--mono);text-transform:uppercase;letter-spacing:.14em;color:var(--fg-5)}
+    .pg-h{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin:6px 0 4px}
+    .pg-h h2{font-size:19px;font-weight:600;letter-spacing:-.02em;margin:0;line-height:1.25}
+    .pg-live{display:inline-flex;align-items:center;gap:7px;font:500 10px var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--fg-4);white-space:nowrap;padding-top:5px}
+    .pg-bar{height:4px;border-radius:4px;background:var(--bg-3);overflow:hidden;margin:14px 0 6px}
+    .pg-bar i{display:block;height:100%;background:var(--fg-1);border-radius:4px;transition:width .4s}
+    .pg-frac{font:400 11px var(--mono);color:var(--fg-4);display:flex;justify-content:space-between}
+    .pg-3{display:flex;flex-direction:column;margin:18px 0 16px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--bg)}
+    .pg-3 div{padding:11px 14px;border-top:1px solid var(--line)}
+    .pg-3 div:first-child{border-top:0}
+    .pg-3 span{display:block;font:500 9.5px var(--mono);text-transform:uppercase;letter-spacing:.12em;color:var(--fg-5);margin-bottom:3px}
+    .pg-3 b{font-weight:500;font-size:13px;color:var(--fg-1);line-height:1.4}
+    .pg-3 small{display:block;color:var(--fg-4);font-size:11.5px;margin-top:2px;line-height:1.4}
+    .pg-3 .stop b{color:var(--warn)}
+    .pg-btns{display:flex;gap:8px;margin-bottom:22px}
+    .pg-btns button{flex:1;padding:9px 10px;border-radius:10px;border:1px solid var(--line-2);background:none;color:var(--fg-2);font:500 12.5px var(--sans);cursor:pointer}
+    .pg-btns button:hover{border-color:var(--line-3);color:var(--fg-1)}
+    .pg-btns button.pri{background:var(--fg-1);color:var(--bg);border-color:var(--fg-1)}
+    .pg-btns button.pri:hover{opacity:.9}
+    .tl{display:flex;flex-direction:column;margin-bottom:8px}
+    .tl-i{display:grid;grid-template-columns:18px 1fr auto;gap:10px;align-items:start;padding:6px 4px;border-radius:8px;cursor:pointer;position:relative}
+    .tl-i:hover{background:rgba(255,255,255,.035)}
+    .tl-i .d{width:9px;height:9px;border-radius:50%;border:1.5px solid var(--fg-5);margin:5px 0 0 4px;background:var(--bg-1);position:relative;z-index:1}
+    .tl-i:not(:last-child)::before{content:"";position:absolute;left:12px;top:18px;bottom:-8px;width:1px;background:var(--line-2)}
+    .tl-i.done .d{background:var(--fg-3);border-color:var(--fg-3)}
+    .tl-i.here .d{border-color:var(--accent);background:var(--accent);box-shadow:0 0 0 4px color-mix(in oklch,var(--accent) 18%,transparent)}
+    .tl-i.blocked .d{border-color:var(--warn);background:var(--warn);box-shadow:none}
+    .tl-i .n{font-size:13px;color:var(--fg-4);line-height:1.4}
+    .tl-i.done .n{color:var(--fg-3)}.tl-i.here .n,.tl-i.blocked .n{color:var(--fg-1);font-weight:500}
+    .tl-i .w{font:400 10px var(--mono);color:var(--fg-5);padding-top:3px;white-space:nowrap}
+    .tl-i.here .w{color:var(--accent)}.tl-i.blocked .w{color:var(--warn)}
+    .pg-model{font:400 10.5px var(--mono);color:var(--fg-5);line-height:1.7;border-top:1px solid var(--line);padding:12px 2px 0;margin:10px 0 4px}
+    .pg-model b{color:var(--fg-3);font-weight:500}
+    .rfold{border-top:1px solid var(--line);padding:12px 0 2px;margin-top:10px}
+    .rfold summary{display:flex;align-items:center;justify-content:space-between;cursor:pointer;list-style:none;font:500 10px var(--mono);text-transform:uppercase;letter-spacing:.14em;color:var(--fg-4);padding:2px}
+    .rfold summary::-webkit-details-marker{display:none}
+    .rfold summary:hover{color:var(--fg-1)}
+    .rfold[open] summary{margin-bottom:10px}
+    .rfold .cnt{letter-spacing:.04em;color:var(--fg-5)}
+    @media (max-width:1180px){ .v3 .cols{grid-template-columns:232px minmax(0,1fr)} .v3 .pane.right{display:none} }
+    @media (prefers-reduced-motion:reduce){ .typing i{animation:none} }
   </style>
 </head>
 <body>
-  <div class="app">
-    <header class="bar">
-      <div class="brand"><span class="brand-mark">M</span> Maideon <em data-t>· kontrollrommet</em></div>
-      <div class="bar-right">
-        <div class="meter" id="tokenMeter">
-          <span class="pulse" id="tokenDot"></span> TOKENS <b id="tokenNum" style="font:600 11px var(--mono);color:var(--fg-2);letter-spacing:0">–</b> <small style="color:var(--fg-5)" data-t>5 t</small>
-        </div>
-        <div class="meter" id="localMeter"><span class="pulse off"></span> <span data-t>LOKAL</span></div>
-        <span id="langSw"></span>
-        <div class="who" id="who" title="Logg ut" data-t-title><span id="whoName" data-t>Gjest</span><span class="av" id="whoAv">G</span></div>
-      </div>
-    </header>
-
+  <div class="app v3">
     <div class="hpbanner" id="hpBanner" hidden></div>
-
     <div class="cols">
-      <!-- LEFT: projects -->
+      <!-- VENSTRE: prosjekter og chatlogg -->
       <aside class="pane left">
-        <div class="simtab" id="simTab" title="Se agenten jobbe live" data-t-title>
-          <span class="orbs" id="simOrbs"></span><span class="nm">Simulation</span><span class="st" id="simSt" data-t>rolig</span>
-        </div>
-        <div class="simtab mtab" id="motionTab" title="Videoer for prosjektene, laget i Maideon" data-t-title>
-          <span class="ic"><svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg></span><span class="nm">Motion graphics</span><span class="st" data-t>4 stiler</span>
-        </div>
-        <div class="sec-h"><span class="t" data-t>Prosjekter</span><span class="a" id="newProjTop" data-t>+ Nytt</span></div>
+        <div class="brand"><span class="brand-mark">M</span> Maideon</div>
+        <button class="lnew" id="newProjTop"><span>+</span> <span data-t>Nytt prosjekt</span></button>
+        <div class="lh"><span data-t>Prosjekter</span></div>
         <div class="ptree" id="ptree"><div class="loading" data-t>Laster …</div></div>
-        <div class="ghsec" id="ghSec"></div>
-        <div class="ghsec" id="localSec"></div>
+        <div class="lh"><span data-t>Chatter</span><span class="a" id="newChat" data-t>+ Ny</span></div>
+        <div class="clist" id="chatList"></div>
+        <details class="lmore"><summary data-t>Legg til fra GitHub eller mappe</summary>
+          <div class="ghsec" id="ghSec"></div>
+          <div class="ghsec" id="localSec"></div>
+        </details>
         <div class="ghsec revsec" id="revSec"></div>
+        <div class="lfoot">
+          <div class="meter" id="tokenMeter"><span class="pulse" id="tokenDot"></span> TOKENS <b id="tokenNum">–</b> <small data-t>5 t</small></div>
+          <div class="meter" id="localMeter"><span class="pulse off"></span> <span data-t>LOKAL</span></div>
+          <div class="lfoot-row"><div class="who" id="who" title="Logg ut" data-t-title><span class="av" id="whoAv">G</span><span id="whoName" data-t>Gjest</span></div><span id="langSw"></span></div>
+        </div>
       </aside>
 
-      <!-- CENTER: stage (playbook / detail) + prompt -->
+      <!-- MIDTEN: faner, chat mot prosjektet -->
       <section class="pane center">
-        <div class="stage" id="stage"><div class="loading" data-t>Laster …</div></div>
-        <div class="prompt">
-          <div class="prompt-box">
-            <button class="attach" title="Legg ved" data-t-title>
-              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 10.5 12 19.5a5 5 0 0 1-7-7l9-9a3.5 3.5 0 0 1 5 5l-9 9a1.5 1.5 0 0 1-2-2l8.5-8.5"/></svg>
-            </button>
-            <textarea id="ask" rows="1" placeholder="Gi agenten et mål for dette prosjektet …" data-t-placeholder></textarea>
-            <button class="send" id="sendBtn" title="Send">
-              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-            </button>
+        <nav class="tabs" id="tabs">
+          <div class="seg">
+            <button class="tab" id="chatTab" data-t>Chat</button>
+            <button class="tab" id="simTab" title="Se agenten jobbe live" data-t-title><span class="orbs" id="simOrbs"></span><span data-t>Simulasjon</span><span class="st" id="simSt" data-t>rolig</span></button>
+            <button class="tab" id="motionTab" title="Videoer for prosjektene, laget i Maideon" data-t-title>Motion graphics</button>
+            <button class="tab" id="connTab" data-t>Tilkoblet</button>
           </div>
-          <div class="prompt-foot"><span><span data-t>Rolle:</span> <b id="curAgent">—</b></span><span><span data-t>Modell:</span> <b id="curModel">—</b></span><span><b id="budgetFoot" data-t>budsjett</b></span></div>
+        </nav>
+        <div class="chat" id="chatView"><div class="chat-log" id="chatLog"></div></div>
+        <div class="stage" id="stage" hidden><div class="loading" data-t>Laster …</div></div>
+        <div class="conn-view" id="connView" hidden>
+          <div class="conn-in">
+            <div class="cv-head"><div class="kicker" data-t>Tilkoblet</div><h1 data-t>Kontoer og tjenester</h1>
+              <div class="sub" data-t>Det agenten har tilgang til akkurat nå. Maideon lagrer aldri nøkler eller passord.</div></div>
+            <div id="connAccts"></div>
+            <div class="cv-sub" data-t>Skills, modeller og tillegg</div>
+            <div id="rail"></div>
+          </div>
+        </div>
+        <div class="prompt" id="promptBar">
+          <div class="prompt-in">
+            <div class="prompt-box">
+              <textarea id="ask" rows="1" placeholder="Skriv til agenten om dette prosjektet …" data-t-placeholder></textarea>
+              <button class="send" id="sendBtn" title="Send">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
+              </button>
+            </div>
+            <div class="prompt-foot"><span><span data-t>Rolle:</span> <b id="curAgent">—</b></span><span><span data-t>Modell:</span> <b id="curModel">—</b></span><span><b id="budgetFoot" data-t>budsjett</b></span></div>
+          </div>
         </div>
       </section>
 
-      <!-- RIGHT: standards + skills-in-use + feed -->
+      <!-- HØYRE: fremdriftsbanner -->
       <aside class="pane right">
-        <div class="r-sec">
-          <div class="rhead"><span class="t" data-t>Standarder</span><span class="cnt" id="stdCnt"></span></div>
+        <div id="progress"></div>
+        <details class="rfold" id="stdFold"><summary><span data-t>Standarder</span><span class="cnt" id="stdCnt"></span></summary>
           <div class="sec-list" id="standards"><div class="loading">…</div></div>
-        </div>
-        <div id="rail"></div>
-        <div class="r-sec">
-          <div class="sec-h"><span class="t" data-t>Hendelsesforløp</span><span class="pulse" id="feedDot"></span></div>
+        </details>
+        <details class="rfold" id="feedFold" open><summary><span data-t>Hendelser</span><span class="pulse" id="feedDot"></span></summary>
           <div class="feed" id="feed"><div class="loading" data-t>Laster …</div></div>
-        </div>
+        </details>
       </aside>
     </div>
   </div>
@@ -619,7 +785,7 @@
   <script type="module">
     const $ = s=>document.querySelector(s);
     $('#langSw').innerHTML = I18N.switcher();
-    let DATA=null, ACTIVE=null, VIEW={type:'playbook'}; // or {type:'detail', node:'kode'|resultsKey}
+    let DATA=null, ACTIVE=null, VIEW={type:'chat'}; // or {type:'detail', node:'kode'|resultsKey}
     const esc = s=>String(s??'').replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
     const ago = t=>{ if(!t) return ''; const d=(Date.now()-new Date(t).getTime())/1000;
       if(d<60)return Math.floor(d)+'s'; if(d<3600)return Math.floor(d/60)+'m'; if(d<86400)return T('{n}t',{n:Math.floor(d/3600)}); return Math.floor(d/86400)+'d'; };
@@ -1011,9 +1177,17 @@
       // Ingen prosjekter ennå → Simulation med «Nytt prosjekt» er startsiden.
       // «Reklame»-noden i prosjektet åpner prosjektets videoer i Motion-fanen.
       if(VIEW.type==='detail' && VIEW.node==='brag' && ACTIVE){ VIEW={type:'motion'}; MO.pid=ACTIVE.id; MO.sel=null; $('#mo')?.remove(); }
-      if(!ACTIVE && VIEW.type!=='sim' && VIEW.type!=='motion'){ VIEW={type:'sim'}; SIM.pick='new'; }
-      $('#simTab').classList.toggle('on', VIEW.type==='sim');
-      $('#motionTab').classList.toggle('on', VIEW.type==='motion');
+      if(VIEW.type==='playbook') VIEW={type:'chat'};
+      if(!ACTIVE && !['sim','motion','conn'].includes(VIEW.type)){ VIEW={type:'sim'}; SIM.pick='new'; }
+      const vt=VIEW.type;
+      $('#chatTab').classList.toggle('on', vt==='chat'||vt==='detail');
+      $('#simTab').classList.toggle('on', vt==='sim');
+      $('#motionTab').classList.toggle('on', vt==='motion');
+      $('#connTab').classList.toggle('on', vt==='conn');
+      $('#chatView').hidden = vt!=='chat'; $('#promptBar').hidden = vt!=='chat';
+      $('#connView').hidden = vt!=='conn'; el.hidden = vt==='chat'||vt==='conn';
+      renderProgress(ACTIVE); renderChatList();
+      if(vt==='chat'||vt==='conn'){ if(MO.player){ MO.player.destroy(); MO.player=null; } stopSim(); document.querySelector('.cols').classList.remove('mo-wide'); return vt==='chat'?renderChat():renderConn(); }
       document.querySelector('.cols').classList.toggle('mo-wide', VIEW.type==='motion');
       if(VIEW.type==='motion') return renderMotion();
       if(MO.player){ MO.player.destroy(); MO.player=null; }
@@ -1022,68 +1196,106 @@
       if(VIEW.type==='sim') return renderSim();
       stopSim();
 
-      const p=ACTIVE, steps=mergeSteps(p), here=hereStep(steps);
-      const readyAt = p.pipeline?.readyAt || steps.length;
-      const doneReady = steps.filter(s=>s.n<=readyAt && s.state==='done').length;
-      const working = agentsWorking(DATA?.agents||[], DATA?.events||[]).length;
-      const nowEv = (DATA?.events||[]).find(e=>e.text);
+    }
 
-      el.innerHTML = `
-        <div class="stage-head">
-          <div>
-            <div class="kicker">${T('Aktivt prosjekt')}</div>
-            <h1>${esc(p.name)}</h1>
-            <div class="sub">${esc(p.tagline||p.summary||'').slice(0,96)}</div>
-          </div>
-          <div class="live"><span class="pulse ${working?'':'off'}"></span> ${working?T('{n} jobber',{n:working}):T('rolig')}</div>
+    /* ---------- chat mot prosjektet ---------- */
+    const CHAT = { tid: (()=>{ try{ return JSON.parse(localStorage.getItem('maideon.chat')||'{}'); }catch(e){ return {}; } })(), sig:'', fast:0, t:0 };
+    const threadsOf = p => (DATA?.chats?.[p?.id]) || [];
+    function curThread(p){ const l=threadsOf(p); return l.find(t=>t.id===CHAT.tid[p?.id]) || null; }
+    function setThread(p, id){ if(!p) return; if(id) CHAT.tid[p.id]=id; else delete CHAT.tid[p.id]; try{ localStorage.setItem('maideon.chat',JSON.stringify(CHAT.tid)); }catch(e){} }
+    const clock = t=>{ const d=new Date(t); return isNaN(d)?'':d.toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'}); };
+    function renderChatList(){
+      const el=$('#chatList'); if(!el) return; const p=ACTIVE;
+      if(!p){ el.innerHTML=''; return; }
+      const l=threadsOf(p), cur=curThread(p);
+      el.innerHTML = l.map(t=>`<div class="crow ${cur&&t.id===cur.id?'on':''}" data-tid="${esc(t.id)}"><span class="ct">${esc(t.title||T('Ny chat'))}</span><span class="ca">${ago(t.updatedAt)}</span><span class="cx" data-del="${esc(t.id)}" title="${T('Slett chatten')}">✕</span></div>`).join('')
+        || `<div class="none">${T('Ingen chatter ennå.')}</div>`;
+      el.querySelectorAll('.crow').forEach(r=>r.addEventListener('click',async e=>{
+        const del=e.target.dataset.del;
+        if(del){ e.stopPropagation(); if(!confirm(T('Slette denne chatten? Det kan ikke angres.'))) return;
+          try{ const res=await fetch('/api/projects/'+encodeURIComponent(p.id)+'/chat',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({delete:del})}); const j=await res.json(); DATA.chats={...(DATA.chats||{}),[p.id]:j.threads||[]}; if(CHAT.tid[p.id]===del) setThread(p,null); }catch(err){ toast(String(err.message||err)); }
+          CHAT.sig=''; return renderStage(); }
+        setThread(p, r.dataset.tid); VIEW={type:'chat'}; CHAT.sig=''; renderStage();
+      }));
+    }
+    function renderChat(){
+      const el=$('#chatLog'), p=ACTIVE; if(!el||!p) return;
+      const t=curThread(p), msgs=t?.messages||[];
+      const busy=agentsWorking(DATA?.agents||[], DATA?.events||[]);
+      const waiting = msgs.length>0 && busy.length>0 && (msgs[msgs.length-1].role==='user' || busy.some(a=>a.state?.running));
+      const key=p.id+'|'+(t?.id||'')+'|';
+      const sig=key+[msgs.length,msgs[msgs.length-1]?.id||'',waiting?busy.map(a=>a.id+(a.state?.activity||'')).join(','):'',document.documentElement.lang||''].join('|');
+      if(sig===CHAT.sig) return; const first = !CHAT.sig.startsWith(key); CHAT.sig=sig;
+      const box=$('#chatView'), atEnd = first || box.scrollHeight-box.scrollTop-box.clientHeight < 120;
+      if(!msgs.length){
+        const steps=mergeSteps(p), here=hereStep(steps);
+        el.innerHTML=`<div class="hello"><h1>${esc(p.name)}</h1><p>${esc(String(p.tagline||p.summary||T('Skriv hva du vil ha gjort, så sender agenten det til riktig rolle.')).slice(0,180))}</p>
+          <div class="sugg"><button data-s="next">${here?T('Ta neste steg: {t}',{t:esc(here.title)}):T('Ta neste steg')}</button><button data-s="status">${T('Sjekk status')}</button><button data-s="ask">${T('Hva gjenstår før lansering?')}</button></div></div>`;
+        el.querySelector('[data-s="next"]').addEventListener('click',()=>callDriver(p.id));
+        el.querySelector('[data-s="status"]').addEventListener('click',()=>callDoctor(p.id));
+        el.querySelector('[data-s="ask"]').addEventListener('click',()=>{ ask.value=T('Hva gjenstår før lansering?'); sendPrompt(); });
+        return;
+      }
+      el.innerHTML = msgs.map(m=>{
+        if(m.role==='user') return `<div class="msg user"><div class="mb">${esc(m.text)}</div><div class="mt">${clock(m.at)}</div></div>`;
+        const who = m.role==='system' ? 'Maideon' : (m.agentName || (DATA?.agents||[]).find(a=>a.id===m.agentId)?.name || T('Agenten'));
+        return `<div class="msg ${m.role==='system'?'system':'agent'} ${esc(m.status||'')}"><div class="mh"><span class="dot"></span><b>${esc(who)}</b>${m.model?`<span class="mdl">${esc(String(m.model).replace('claude-',''))}</span>`:''}${m.status==='needs_human'?`<span>${T('venter på deg')}</span>`:m.status==='error'?`<span>${T('feilet')}</span>`:''}</div><div class="mb">${esc(m.text)}</div><div class="mt">${clock(m.at)}</div></div>`;
+      }).join('') + (waiting ? `<div class="typing"><i></i><i></i><i></i><span>${esc(busy[0].name)}${busy[0].state?.activity?' · '+esc(String(busy[0].state.activity).slice(0,70)):' '+T('jobber')} …</span></div>` : '');
+      if(atEnd) box.scrollTop=box.scrollHeight;
+    }
+
+    /* ---------- høyre: hvor den har jobbet, hvor den er, hvor den stoppet ---------- */
+    function renderProgress(p){
+      const el=$('#progress'); if(!el) return;
+      if(!p){ el.innerHTML=`<div class="pg-k">${T('Fremdrift')}</div><div class="muted" style="margin-top:10px">${T('Velg eller lag et prosjekt.')}</div>`; return; }
+      const steps=mergeSteps(p), here=hereStep(steps);
+      const readyAt=p.pipeline?.readyAt||steps.length||1, doneReady=steps.filter(s=>s.n<=readyAt&&s.state==='done').length;
+      const done=steps.filter(s=>s.state==='done'), last=done[done.length-1];
+      const busy=agentsWorking(DATA?.agents||[], DATA?.events||[]);
+      const blocked=steps.find(s=>s.state==='blocked') || (here && here.who!=='auto' ? here : null);
+      const openQ=(DATA?.inbox||[]).find(q=>q.status==='open'&&q.projectId===p.id);
+      const lastRun=(DATA?.runs||[]).find(r=>r.project===p.id);
+      const stopTxt = blocked ? T('Steg {n}: {t}',{n:blocked.n,t:esc(blocked.title)}) : openQ ? T('Venter på svar fra deg') : busy.length ? T('Ikke stoppet, jobber nå') : here ? T('Venter på at du sier «neste steg»') : T('Ferdig');
+      const stopSub = blocked ? (blocked.who==='pay'?T('Koster penger. Du må si ja.'):blocked.who==='trym'?T('Krever at du gjør noe.'):esc(blocked.note||'')) : openQ ? esc(String(openQ.question||openQ.text||'').slice(0,140)) : '';
+      const mp=DATA?.modelPlan, sh=m=>String(m||'').replace('claude-','');
+      el.innerHTML=`<div class="pg-k">${T('Fremdrift')}</div>
+        <div class="pg-h"><h2>${esc(p.name)}</h2><span class="pg-live"><span class="pulse ${busy.length?'':'off'}"></span>${busy.length?T('jobber'):(blocked||openQ)?T('venter på deg'):T('rolig')}</span></div>
+        <div class="pg-bar"><i style="width:${Math.round(doneReady/readyAt*100)}%"></i></div>
+        <div class="pg-frac"><span>${T('Klar til publisering')}</span><span>${doneReady}/${readyAt}</span></div>
+        <div class="pg-3">
+          <div><span>${T('Har jobbet')}</span><b>${done.length?T('{n} steg ferdig',{n:done.length}):T('Ikke startet')}</b>${last?`<small>${T('Sist: {t}',{t:esc(last.title)})}${lastRun?' · '+ago(lastRun.at):''}</small>`:''}</div>
+          <div><span>${T('Er her')}</span><b>${here?T('Steg {n}: {t}',{n:here.n,t:esc(here.title)}):T('Alle steg er ferdige')}</b>${busy.length?`<small>${esc(busy[0].name)}${busy[0].state?.activity?' · '+esc(String(busy[0].state.activity).slice(0,60)):''}</small>`:''}</div>
+          <div class="${blocked||openQ?'stop':''}"><span>${T('Stoppet')}</span><b>${stopTxt}</b>${stopSub?`<small>${stopSub}</small>`:''}</div>
         </div>
-
-        <div class="driver">
-          <div class="dav">◆</div>
-          <div class="dinfo">
-            <b>${T('Agenten')}</b>
-            <small>${T('Går playbooken')} · ${here? T('ved steg {n}/{total}: {title}',{n:here.n,total:steps.length,title:esc(here.title)}) : T('ferdig')}</small>
-          </div>
-          <div class="dbtns">
-            <button class="dbtn" id="btnDoctor">${T('Sjekk status')}</button>
-            <button class="dbtn pri" id="btnDriver">${T('Neste steg ▸')}</button>
-          </div>
-        </div>
-
-        <div class="pb-prompt">
-          <div class="pl">${T('Prompt · målet')}</div>
-          <div class="pq">${esc(p.next || p.tagline || T('Bygg og klargjør for lansering.'))}</div>
-        </div>
-
-        <div class="pbwrap">
-          <span class="lbl">${T('Klar til publisering')}</span>
-          <span class="bar2"><i style="width:${Math.round(doneReady/readyAt*100)}%"></i></span>
-          <span class="frac">${doneReady}/${readyAt}</span>
-        </div>
-
-        <div class="pb">
-          ${steps.map(s=>{
-            const isHere = s===here;
-            const chips = pbChips(s.playbook);
-            return `<div class="pbn ${s.state} ${isHere?'here':''}">
-              <span class="dot"></span>
-              <div class="ph">
-                <span class="pn">${s.n}</span>
-                <span class="pt">${esc(s.title)}</span>
-                <span class="stw">${stateWord(s.state)}</span>
-                <span class="wtag ${s.who}">${whoLabel(s.who)}</span>
-              </div>
-              ${s.note?`<div class="pnote">${esc(s.note)}</div>`:''}
-              ${chips.length?`<div class="pskills">${chips.map(c=>`<span class="pch ${c.cls}">${esc(c.label)}</span>`).join('')}</div>`:''}
-            </div>`;
-          }).join('')}
-        </div>`;
-
-      const fw = agentsWorking(DATA?.agents||[], DATA?.events||[])[0];
+        <div class="pg-btns"><button id="btnDoctor">${T('Sjekk status')}</button><button class="pri" id="btnDriver">${T('Neste steg')}</button></div>
+        <div class="tl">${steps.map(s=>{ const blk=s.state==='blocked'||(s===here&&s.who!=='auto'); return `<div class="tl-i ${s.state==='done'?'done':''} ${s===here&&!blk?'here':''} ${blk?'blocked':''}" data-step="${esc(s.id)}" title="${esc(s.note||'')}"><span class="d"></span><span class="n">${esc(s.title)}</span><span class="w">${s.state==='done'?'':blk?whoLabel(s.who):s===here?T('her'):s.who!=='auto'?whoLabel(s.who):''}</span></div>`; }).join('')}</div>
+        ${mp?.on?`<div class="pg-model">${T('Modellstandard')}: <b>${sh(mp.strongest)}</b> ${T('planlegger og kontrollerer')} · <b>${sh(mp.builder)}</b> ${T('bygger')}</div>`:''}`;
+      el.querySelector('#btnDoctor').addEventListener('click',()=>callDoctor(p.id));
+      el.querySelector('#btnDriver').addEventListener('click',()=>callDriver(p.id));
+      el.querySelectorAll('.tl-i').forEach(i=>i.addEventListener('click',()=>openPlaybook({step:i.dataset.step})));
+      const fw=busy[0];
       $('#curAgent').textContent = fw?.name || T('ingen nå');
-      $('#curModel').textContent = fw?.model || (DATA?.agents?.[0]?.model) || '—';
-      $('#btnDoctor').addEventListener('click',()=>callDoctor(p.id));
-      $('#btnDriver').addEventListener('click',()=>callDriver(p.id));
+      $('#curModel').textContent = fw ? sh(fw.model) : (mp?.on ? sh(mp.strongest)+' → '+sh(mp.builder) : '—');
+    }
+
+    /* ---------- Tilkoblet: kontoer og tjenester ---------- */
+    const CHANNELS = [['Instagram',['postiz','meta-ads']],['TikTok',['postiz','higgsfield']],['YouTube',['postiz']],['Facebook',['postiz','meta-ads']],['LinkedIn',['postiz']],['X',['postiz']]];
+    const PROVN = { github:'GitHub', cloudflare:'Cloudflare', vercel:'Vercel', expo:'Expo', stripe:'Stripe', revenuecat:'RevenueCat', 'apple-developer':'Apple Developer', 'google-play':'Google Play', posthog:'PostHog', mirofish:'MiroFish' };
+    function renderConn(){
+      renderUsed(ACTIVE);
+      const el=$('#connAccts'); if(!el) return;
+      const tools=TOOLS||[], byId=id=>tools.find(t=>t.id===id), accts=tools.filter(t=>t.kind==='konto');
+      const prov=Object.entries(DATA?.connections?.providers||{});
+      const card=(name,desc,on,status,attr='',ro=false)=>`<div class="ccard ${on?'on':''} ${ro?'ro':''}" ${attr}><div class="cn"><i></i>${esc(name)}</div><div class="cd">${esc(desc||'')}</div><div class="cs">${esc(status)}</div></div>`;
+      const social=CHANNELS.map(([n,via])=>{ const v=via.map(byId).filter(Boolean), hit=v.find(t=>t.linked&&t.on), first=v[0];
+        return card(n, hit?T('Agenten når kontoen gjennom {t}.',{t:hit.name}):first?T('Kobles til gjennom {t}.',{t:v.map(x=>x.name).join(' / ')}):'', !!hit, hit?T('koblet til'):T('ikke koblet'), first?`data-tool="${esc((hit||first).id)}"`:'', !first); }).join('');
+      const groups=[...new Set(accts.map(t=>t.team))];
+      el.innerHTML=`<div class="cgroup"><h3>${T('Sosiale kanaler')}</h3><div class="cgrid">${social}</div></div>`
+        + (prov.length?`<div class="cgroup"><h3>${T('Drift og utvikling')}</h3><div class="cgrid">${prov.map(([id,v])=>card(PROVN[id]||id, v.account||v.user||v.note||'', v.state==='linked', v.state==='linked'?T('koblet til'):T('ikke koblet'), '', true)).join('')}</div></div>`:'')
+        + groups.map(g=>`<div class="cgroup"><h3>${esc(T(g))}</h3><div class="cgrid">${accts.filter(t=>t.team===g).map(t=>card(t.name,t.what,t.linked&&t.on, t.linked?(t.on?(t.found?T('funnet og koblet til'):T('koblet til')):T('koblet til, skrudd av')):T('ikke koblet'), `data-tool="${esc(t.id)}"`)).join('')}</div></div>`).join('');
+      el.querySelectorAll('[data-tool]').forEach(c=>c.addEventListener('click',()=>{ const t=byId(c.dataset.tool); if(!t) return;
+        if(!t.linked){ CAT_OPEN.add(t.team); CONN_OPEN=t.id; renderUsed(ACTIVE); setTimeout(()=>document.querySelector('.conn')?.scrollIntoView({behavior:'smooth',block:'center'}),60); }
+        else toggleTool(t.id); }));
     }
 
     function renderDetail(p, node){
@@ -1305,7 +1517,7 @@
         toast(r.found?.length?T('Fant {n}: {list}',{n:r.found.length,list:r.found.map(id=>(TOOLS.find(x=>x.id===id)||{}).name||id).join(', ')}):T('Fant ingen nye koblinger.'));
       }catch(e){ toast(T('Kunne ikke lagre: {e}',{e:e.message})); }
     }
-    async function saveTool(id,patch,quiet){
+    async function saveTool(id,patch,quiet){ setTimeout(()=>{ if(VIEW.type==='conn') renderConn(); },500);
       try{ const res=await fetch('/api/tools',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id,...patch})}); const r=await res.json();
         if(!res.ok) throw new Error(r.error||res.status);
         TOOLS=r.tools||TOOLS; CONN_OPEN=null; renderUsed(ACTIVE);
@@ -1840,6 +2052,7 @@
         const ag=(DATA?.agents||[]);
         if(e.type==='agent'){ const a=ag.find(x=>x.id===e.payload?.id); if(a){ a.state={...(a.state||{}), ...e.payload, running: e.payload.status==='working'}; renderSimTab(); } }
         else if(e.type==='access'||e.type==='review'){ renderReview(); }
+        else if(e.type==='chat'||e.type==='run'){ clearTimeout(CHAT.t); CHAT.t=setTimeout(load,250); }
         else if(e.type==='activity'){ const a=ag.find(x=>x.id===e.payload?.agentId); if(a){ a.state={...(a.state||{}), status:'working', activity:e.payload.activity, running:true}; renderSimTab(); } }
       };
     }catch(e){}
@@ -1849,12 +2062,20 @@
     // prompt: send = gi agenten målet (tørrkjøring, trygt)
     const ask=$('#ask');
     ask.addEventListener('input',()=>{ask.style.height='auto';ask.style.height=Math.min(ask.scrollHeight,120)+'px';});
-    function sendPrompt(){
+    async function sendPrompt(){
       const txt=ask.value.trim(); if(!txt||!ACTIVE) return;
-      toast(T('Målet sendt til agenten for {name}. Jeg regner ut neste steg (ingenting startes før du sier ja).',{name:ACTIVE.name}));
-      ask.value=''; ask.style.height='auto';
-      callDriver(ACTIVE.id);
+      const p=ACTIVE; ask.value=''; ask.style.height='auto';
+      try{
+        const res=await fetch('/api/projects/'+encodeURIComponent(p.id)+'/chat',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({threadId:CHAT.tid[p.id]||null,text:txt})});
+        const r=await res.json(); if(!res.ok) throw new Error(r.error||res.status);
+        DATA.chats={...(DATA.chats||{}),[p.id]:r.threads||[]}; setThread(p, r.thread?.id); VIEW={type:'chat'}; renderStage();
+        const box=$('#chatView'); box.scrollTop=box.scrollHeight;
+        clearInterval(CHAT.fast); let n=0; CHAT.fast=setInterval(()=>{ load(); if(++n>40) clearInterval(CHAT.fast); },3000);   // rask oppdatering mens agenten svarer
+      }catch(e){ ask.value=txt; toast(T('Kunne ikke sende: {e}',{e:e.message})); }
     }
+    $('#chatTab').addEventListener('click',()=>{ VIEW={type:'chat'}; document.querySelectorAll('.node').forEach(x=>x.classList.remove('on')); renderStage(); });
+    $('#connTab').addEventListener('click',()=>{ VIEW={type:'conn'}; renderStage(); });
+    $('#newChat').addEventListener('click',()=>{ if(!ACTIVE) return; setThread(ACTIVE,null); VIEW={type:'chat'}; CHAT.sig=''; renderStage(); ask.focus(); });
     $('#sendBtn').addEventListener('click',sendPrompt);
     ask.addEventListener('keydown',e=>{ if(e.key==='Enter'&&!e.shiftKey){ e.preventDefault(); sendPrompt(); } });
 

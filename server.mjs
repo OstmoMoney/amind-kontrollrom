@@ -20,6 +20,7 @@ import { admit, accessOf, isOwner, decide, byToken, listAccess, mailOwner } from
 import { ghUser, ghLoginStart, ghLoginStatus, ghRepos, ghClone, localClones, guessTemplate, localFolders, readRemote, ghPublish } from './lib/github.mjs';
 import { providersStatus, setProvider } from './lib/providers.mjs';
 import { listTools, setTool, listSkills, detectMcp, TEAMS } from './lib/skills.mjs';
+import { listThreads, newThread, addMessage, deleteThread, chatsSnapshot } from './lib/chat.mjs';
 import { status as modelPlanStatus, setOn as setModelPlan } from './lib/modelplan.mjs';
 import { ensureContext, listContext } from './lib/context.mjs';
 import { profileOf } from './lib/profiles.mjs';
@@ -139,6 +140,8 @@ function snapshot(req) {
     localModel: localModelStatus(),
     honeypot: honeypotStatus(),
     previews: previewsSnapshot(sd.projects.filter((pr) => canSee(req, pr)).map((pr) => pr.id)),
+    chats: chatsSnapshot(sd.projects.filter((pr) => canSee(req, pr)).map((pr) => pr.id)),
+    modelPlan: modelPlanStatus(),
     now: new Date().toISOString()
   };
 }
@@ -498,6 +501,27 @@ const server = http.createServer(async (req, res) => {
         logEvent({ kind: 'info', text: `Klonet ${pr.repo.owner}/${pr.repo.name} til ${dest}.` });
         return json(res, 200, { path: dest });
       } catch (e) { return json(res, 400, { error: e.message }); }
+    }
+    // Chat mot prosjektet: meldingen lagres i en tråd og går til resepsjonen, som sender den til riktig rolle.
+    if ((m = p.match(/^\/api\/projects\/([\w-]+)\/chat$/))) {
+      const pr = seeds().projects.find((x) => x.id === m[1]);
+      if (!pr) return json(res, 404, { error: 'Fant ikke prosjektet.' });
+      if (req.method === 'GET') return json(res, 200, { threads: listThreads(pr.id) });
+      if (req.method === 'POST') {
+        const b = await body(req);
+        const text = String(b.text || '').trim();
+        if (b.delete) return json(res, 200, { ok: deleteThread(pr.id, String(b.delete)), threads: listThreads(pr.id) });
+        let thread = listThreads(pr.id).find((t) => t.id === b.threadId);
+        if (!thread) thread = newThread(pr.id, text);
+        if (!text) return json(res, 200, { thread, threads: listThreads(pr.id) });
+        addMessage(pr.id, thread.id, { role: 'user', text, by: currentUser(req)?.login || '' });
+        try {
+          runAgent('resepsjon', { task: text, reason: 'chat', project: pr.id, chat: { projectId: pr.id, threadId: thread.id } });
+        } catch (e) {
+          addMessage(pr.id, thread.id, { role: 'system', status: 'error', text: 'Meldingen er lagret, men agenten kunne ikke starte nå: ' + e.message });
+        }
+        return json(res, 200, { thread: listThreads(pr.id).find((t) => t.id === thread.id), threads: listThreads(pr.id) });
+      }
     }
     if ((m = p.match(/^\/api\/agents\/([\w-]+)\/run$/)) && req.method === 'POST') {
       const b = await body(req);

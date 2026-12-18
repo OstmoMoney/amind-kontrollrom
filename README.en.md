@@ -57,6 +57,13 @@ Nobody using Maideon should ever install a skill or set up a tool themselves.
 - **The overview** of catalogs, standards and what covers what is in `wiki/oppsett/skills-og-standarder.md` (Norwegian).
 - **The design library** lives in `wiki/_design/`: rules and original code examples per design source, written for agents. Start with `index.md`.
 
+## The control room
+
+- **Left:** the projects, and the chats in the selected project as a log.
+- **Center:** the tabs Chat, Simulation, Motion graphics and Connected. The chat goes to reception, which routes the message to the right role. Replies land in the same thread (`lib/chat.mjs`).
+- **Right:** the progress banner: where the agent has worked, where it is, and where it stopped, with the playbook steps below.
+- **Connected** shows accounts and services (social channels, operations, and the accounts in the tool list) and the catalog of skills and add-ons.
+
 ## Model standard
 
 The strongest model available (Fable, otherwise Opus) does analysis, planning and architecture, and writes a build plan. Sonnet reads the plan and writes the code. Review, testing and security go back to the strongest model. The expensive model does not write all the code: better results with fewer tokens.

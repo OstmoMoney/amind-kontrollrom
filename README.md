@@ -57,6 +57,13 @@ Den som bruker Maideon skal aldri installere et skill eller sette opp et verktø
 - **Oversikten** over kataloger, standarder og hva som er dekket av hva, står i `wiki/oppsett/skills-og-standarder.md`.
 - **Designbiblioteket** ligger i `wiki/_design/`: regler og egne kodeeksempler per designkilde, skrevet for agenter. Start i `index.md`.
 
+## Kontrollrommet
+
+- **Venstre:** prosjektene, og chattene i det valgte prosjektet som en logg.
+- **Midten:** fanene Chat, Simulasjon, Motion graphics og Tilkoblet. Chatten går til resepsjonen, som sender meldingen til riktig rolle. Svarene havner i samme tråd (`lib/chat.mjs`).
+- **Høyre:** fremdriftsbanneret: hvor agenten har jobbet, hvor den er, og hvor den stoppet, med playbook-stegene under.
+- **Tilkoblet** viser kontoer og tjenester (sosiale kanaler, drift, og kontoene i verktøylista) og katalogen med skills og tillegg.
+
 ## Modellstandard
 
 Den kraftigste modellen som er tilgjengelig (Fable, ellers Opus) gjør analyse, plan og arkitektur, og skriver en byggeplan. Sonnet leser planen og skriver koden. Review, test og sikkerhet gjøres igjen av den kraftigste modellen. Den dyre modellen skriver altså ikke all koden: det gir bedre resultat med færre tokens.
