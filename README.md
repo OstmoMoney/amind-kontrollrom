@@ -57,6 +57,15 @@ Den som bruker Maideon skal aldri installere et skill eller sette opp et verktø
 - **Oversikten** over kataloger, standarder og hva som er dekket av hva, står i `wiki/oppsett/skills-og-standarder.md`.
 - **Designbiblioteket** ligger i `wiki/_design/`: regler og egne kodeeksempler per designkilde, skrevet for agenter. Start i `index.md`.
 
+## Modellstandard
+
+Den kraftigste modellen som er tilgjengelig (Fable, ellers Opus) gjør analyse, plan og arkitektur, og skriver en byggeplan. Sonnet leser planen og skriver koden. Review, test og sikkerhet gjøres igjen av den kraftigste modellen. Den dyre modellen skriver altså ikke all koden: det gir bedre resultat med færre tokens.
+
+- Gjelder alle prosjekter, nye og pågående, og håndheves i koden (`lib/modelplan.mjs`).
+- Driveren ber om byggeplan før byggeren starter på design, MVP og launch-prep. Planen lagres i `wiki/<prosjekt>/context/byggeplan-<steg>.md`.
+- Har ikke abonnementet ditt den kraftigste modellen, går Maideon ett trinn ned av seg selv.
+- Rutineroller (resepsjon, postmann, bibliotekar) bruker fortsatt Haiku.
+
 ## Språk
 
 Alle sidene finnes på norsk og engelsk (`public/i18n.js` + `public/i18n/*.en.js`). Standard følger nettleserens språk; NO/EN-bryteren lagrer valget.

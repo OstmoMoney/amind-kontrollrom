@@ -57,6 +57,15 @@ Nobody using Maideon should ever install a skill or set up a tool themselves.
 - **The overview** of catalogs, standards and what covers what is in `wiki/oppsett/skills-og-standarder.md` (Norwegian).
 - **The design library** lives in `wiki/_design/`: rules and original code examples per design source, written for agents. Start with `index.md`.
 
+## Model standard
+
+The strongest model available (Fable, otherwise Opus) does analysis, planning and architecture, and writes a build plan. Sonnet reads the plan and writes the code. Review, testing and security go back to the strongest model. The expensive model does not write all the code: better results with fewer tokens.
+
+- Applies to every project, new and ongoing, and is enforced in code (`lib/modelplan.mjs`).
+- The driver asks for a build plan before the builder starts on design, MVP and launch prep. The plan is saved in `wiki/<project>/context/byggeplan-<step>.md`.
+- If your subscription lacks the strongest model, Maideon steps down one level by itself.
+- Routine roles (reception, postman, librarian) still use Haiku.
+
 ## Languages
 
 Every page exists in Norwegian and English (`public/i18n.js` + `public/i18n/*.en.js`). The default follows the browser language; the NO/EN switch remembers your choice.

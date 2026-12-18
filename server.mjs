@@ -20,6 +20,7 @@ import { admit, accessOf, isOwner, decide, byToken, listAccess, mailOwner } from
 import { ghUser, ghLoginStart, ghLoginStatus, ghRepos, ghClone, localClones, guessTemplate, localFolders, readRemote, ghPublish } from './lib/github.mjs';
 import { providersStatus, setProvider } from './lib/providers.mjs';
 import { listTools, setTool, listSkills, detectMcp, TEAMS } from './lib/skills.mjs';
+import { status as modelPlanStatus, setOn as setModelPlan } from './lib/modelplan.mjs';
 import { ensureContext, listContext } from './lib/context.mjs';
 import { profileOf } from './lib/profiles.mjs';
 import { STYLES, SHOWCASE, listMotion, saveVideo, resetVideo, deleteVideo } from './lib/motion.mjs';
@@ -288,6 +289,15 @@ const server = http.createServer(async (req, res) => {
     }
 
     // Modell-kilder: Claude, GPT (Codex), Gemini, OpenCode. Ingen nøkler her — CLI-ene logger inn selv.
+    // Modellstandarden: kraftigste modell planlegger og kontrollerer, Sonnet bygger.
+    if (p === '/api/modelplan' && req.method === 'GET') return json(res, 200, modelPlanStatus());
+    if (p === '/api/modelplan' && req.method === 'POST') {
+      if (!isOwner(currentUser(req))) return json(res, 403, { error: 'Bare eieren kan endre modellstandarden.' });
+      const b = await body(req);
+      const st = setModelPlan(b.on !== false);
+      logEvent({ kind: 'info', text: `Modellstandard ${st.on ? 'slått på' : 'slått av'}.` });
+      return json(res, 200, st);
+    }
     if (p === '/api/providers' && req.method === 'GET') return json(res, 200, { providers: await providersStatus() });
     if (p === '/api/providers' && req.method === 'POST') {
       const b = await body(req);
