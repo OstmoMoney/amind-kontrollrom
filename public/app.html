@@ -549,7 +549,19 @@
     .app.v3{grid-template-rows:auto 1fr}
     .v3 [hidden]{display:none!important}
     .v3 .cols{grid-template-columns:272px minmax(0,1fr) 344px}
-    .v3 .cols.mo-wide{grid-template-columns:272px minmax(0,1fr)}
+    .v3 .cols.mo-wide{grid-template-columns:272px minmax(0,1fr) 344px}
+    .v3 .cols.mo-wide>.pane.right{display:block}
+    #moSide{min-width:0}
+    #moSide .mo-edit{grid-template-columns:minmax(0,1fr);gap:12px}
+    #moSide .mo-edit *{min-width:0;max-width:100%}
+    #moSide input:not([type=checkbox]):not([type=color]),#moSide textarea,#moSide select{width:100%;box-sizing:border-box}
+    #moSide .mo-btns{flex-wrap:wrap}
+    #moSide .mo-box{background:var(--bg);border-radius:14px}
+    #moSide .mo-row,#moSide .mo-row3{grid-template-columns:minmax(0,1fr)}
+    .ms-h{margin:6px 0 16px}
+    .ms-h h2{font-size:19px;font-weight:600;letter-spacing:-.02em;margin:6px 0 4px;line-height:1.25}
+    .ms-h p{color:var(--fg-4);font-size:12.5px;line-height:1.5;margin:0}
+    @media (max-width:1180px){ .v3 .cols.mo-wide{grid-template-columns:232px minmax(0,1fr)} .v3 .cols.mo-wide>.pane.right{display:none} }
     .v3 .pane{padding:0}
     .v3 .pane.left{display:flex;flex-direction:column;padding:18px 12px 12px;background:var(--bg-1);border-right:1px solid var(--line);overflow:auto}
     .v3 .pane.right{padding:22px 20px 28px;background:var(--bg-1);border-left:1px solid var(--line)}
@@ -763,6 +775,8 @@
 
       <!-- HØYRE: fremdriftsbanner -->
       <aside class="pane right">
+        <div id="moSide" hidden></div>
+        <div id="rightMain">
         <div id="progress"></div>
         <details class="rfold" id="stdFold"><summary><span data-t>Standarder</span><span class="cnt" id="stdCnt"></span></summary>
           <div class="sec-list" id="standards"><div class="loading">…</div></div>
@@ -770,6 +784,7 @@
         <details class="rfold" id="feedFold" open><summary><span data-t>Hendelser</span><span class="pulse" id="feedDot"></span></summary>
           <div class="feed" id="feed"><div class="loading" data-t>Laster …</div></div>
         </details>
+        </div>
       </aside>
     </div>
   </div>
@@ -1100,6 +1115,17 @@
           </div>
         </div>`:''}`;
       wireMotion(v);
+      moSideSync(v);
+    }
+    // Høyrepanelet i Motion graphics: videoens innstillinger står der fremdriften ellers står,
+    // så layouten er lik i alle faner. På smale skjermer (uten høyrepanel) blir skjemaet stående under spilleren.
+    function moSideSync(v){
+      const side=$('#moSide'); if(!side) return; side.innerHTML='';
+      const head=document.createElement('div'); head.className='ms-h';
+      head.innerHTML=`<div class="pg-k">${T('Denne videoen')}</div><h2>${esc(v?.title||T('Ingen video valgt'))}</h2><p>${v?T('Endre tekst, farger og scener her. Videoen oppdateres med en gang.'):T('Velg en video i midten, eller la Maideon lage videoene for prosjektet.')}</p>`;
+      side.append(head);
+      const ed=document.querySelector('#mo .mo-edit');
+      if(ed && getComputedStyle(document.querySelector('.pane.right')).display!=='none') side.append(ed);
     }
 
     function wireMotion(v){
@@ -1186,6 +1212,7 @@
       $('#connTab').classList.toggle('on', vt==='conn');
       $('#chatView').hidden = vt!=='chat'; $('#promptBar').hidden = vt!=='chat';
       $('#connView').hidden = vt!=='conn'; el.hidden = vt==='chat'||vt==='conn';
+      $('#moSide').hidden = vt!=='motion'; $('#rightMain').hidden = vt==='motion'; if(vt!=='motion') $('#moSide').innerHTML='';
       renderProgress(ACTIVE); renderChatList();
       if(vt==='chat'||vt==='conn'){ if(MO.player){ MO.player.destroy(); MO.player=null; } stopSim(); document.querySelector('.cols').classList.remove('mo-wide'); return vt==='chat'?renderChat():renderConn(); }
       document.querySelector('.cols').classList.toggle('mo-wide', VIEW.type==='motion');

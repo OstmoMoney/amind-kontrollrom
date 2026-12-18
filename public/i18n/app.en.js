@@ -485,5 +485,9 @@ I18N.add({
   "Drift og utvikling": "Operations and development",
   "funnet og koblet til": "found and connected",
   "koblet til, skrudd av": "connected, switched off",
-  "Kunne ikke sende: {e}": "Could not send: {e}"
+  "Kunne ikke sende: {e}": "Could not send: {e}",
+  "Denne videoen": "This video",
+  "Ingen video valgt": "No video selected",
+  "Endre tekst, farger og scener her. Videoen oppdateres med en gang.": "Change text, colours and scenes here. The video updates right away.",
+  "Velg en video i midten, eller la Maideon lage videoene for prosjektet.": "Pick a video in the middle, or let Maideon make the videos for the project."
 });
