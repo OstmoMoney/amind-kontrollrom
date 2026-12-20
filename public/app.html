@@ -475,6 +475,27 @@
     .mo-empty b{color:var(--fg-1);display:block;font-size:15px;margin-bottom:6px}
     .mo-empty .mo-btns{justify-content:center;margin-top:14px}
     .mo-empty .mo-btns button.pri{background:var(--accent);color:#0d0c0b;border-color:transparent;font-weight:600}
+    .mo-styles{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px;margin-bottom:14px}
+    .mo-style{text-align:left;padding:11px 12px;border:1px solid var(--line);border-radius:11px;background:transparent;color:inherit;font:inherit;cursor:pointer;display:flex;flex-direction:column;gap:5px}
+    .mo-style:hover{border-color:var(--line-2)}
+    .mo-style.on{border-color:var(--on-line);background:var(--on-fill);box-shadow:0 0 0 1px var(--on-line)}
+    .mo-style .nm{font-size:13px;font-weight:600;color:var(--fg-1);display:flex;align-items:center;gap:7px}
+    .mo-style .nm em,.mo-style .nm i{font:500 10.5px var(--sans);border-radius:99px;padding:2px 7px}
+    .mo-style .nm em{background:var(--accent);color:#0d0c0b}
+    .mo-style .nm i{border:1px solid var(--line-2);color:var(--fg-3)}
+    .mo-style .ds{font-size:12px;line-height:1.45;color:var(--fg-3)}
+    .mo-go{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+    .mo-go select{font:13px var(--sans);color:var(--fg-1);background:rgba(0,0,0,.25);border:1px solid var(--line);border-radius:8px;padding:8px 9px}
+    .mo-go .pri{font:600 13px var(--sans);background:var(--accent);color:#0d0c0b;border:0;border-radius:8px;padding:9px 18px;cursor:pointer}
+    .mo-go .pri:disabled{opacity:.4;cursor:not-allowed}
+    .mo-go .nt{font-size:12px;color:var(--fg-3)}
+    .mo-job{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin-top:10px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;font-size:12.5px;color:var(--fg-2)}
+    .mo-job span{flex:1;min-width:0;overflow-wrap:anywhere}
+    .mo-job button{font:500 12px var(--sans);color:var(--fg-2);background:transparent;border:1px solid var(--line-2);border-radius:8px;padding:4px 10px;cursor:pointer}
+    .mo-job.bad{border-color:color-mix(in oklch,var(--bad) 45%,transparent)}
+    .mo-job .bar{flex-basis:100%;height:3px;background:var(--line);border-radius:2px;overflow:hidden}
+    .mo-job .bar i{display:block;height:100%;background:var(--accent);transition:width .4s}
+    .mo-btns .dl{font:600 12px var(--sans);background:var(--accent);color:#0d0c0b;border-radius:8px;padding:7px 12px;text-decoration:none}
     .mo-chips{display:flex;flex-wrap:wrap;gap:6px}
     .mo-chip{font-size:12px;padding:5px 11px;border-radius:99px;border:1px solid var(--line);color:var(--fg-3);cursor:pointer;background:transparent}
     .mo-chip:hover{border-color:var(--line-2);color:var(--fg-2)}
@@ -489,6 +510,7 @@
     .mo-player{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#0b0a09}
     .mo-screen{position:relative;display:grid;place-items:center;background:#000}
     .mo-screen canvas,.mo-screen video{display:block;width:100%;height:auto;max-height:62vh;object-fit:contain}
+    .mo-screen #moVid{max-height:54vh}
     .mo-ctl{display:flex;align-items:center;gap:10px;padding:9px 12px;border-top:1px solid var(--line)}
     .mo-ctl button{font:500 12px var(--sans);color:var(--fg-2);background:transparent;border:1px solid var(--line-2);border-radius:8px;padding:5px 10px;cursor:pointer}
     .mo-ctl button:hover{color:var(--fg-1);border-color:var(--line-3)}
@@ -865,7 +887,7 @@
 
     // Results-mappe (kanonisk) — nøkkel brukes i detaljpanel
     const RESULTS = [
-      ['brag',T('Reklame (Motion graphics)'),'auto',T('Fire reklamevideoer i Maideons egen motor — se, rediger teksten og eksporter.')],
+      ['brag',T('Reklame (Motion graphics)'),'auto',T('Brag-filmen lages alltid når prosjektet er bygget. Flere stiler velger du selv.')],
       ['prd','PRD','auto',T('Produktkravene agenten jobber etter: hva som bygges og hvorfor.')],
       ['mirofish',T('MiroFish-respons'),'auto',T('Simulert brukeradopsjon (Ollama + Neo4j) før lansering — hva folk ville gjort.')],
       ['qa',T('Sikkerhet & QA'),'auto',T('Rapport fra sikkerhetsvakt + pre-launch-QA.')],
@@ -1040,9 +1062,9 @@
     /* ---------- Motion graphics ----------
        Videoene er en spesifikasjon (tekst, scener, design) som Maideons egen motor (public/motion.js)
        tegner live. Skillene (Remotion, Manim, animation-studio) er bygget inn som kode: ingen installasjon. */
-    const MO = { pid:'_maideon', videos:[], styles:[], sel:null, player:null, mode:'live', saveT:0, saved:true };
+    const MO = { pid:'_maideon', videos:[], styles:[], sel:null, player:null, mode:'live', saveT:0, saved:true, film:null, pick:new Set(['brag']), wish:'', format:'9:16' };
     const ea = s=>esc(s).replace(/"/g,'&quot;');
-    const KINDNAME = k=>({intro:T('Intro'),problem:T('Problem'),playbook:T('Playbook'),roles:T('Roller'),connect:T('Koblinger'),local:T('Lokalt'),outro:T('Avslutning')}[k]||k);
+    const KINDNAME = k=>({intro:T('Intro'),problem:T('Problem'),playbook:T('Playbook'),roles:T('Roller'),connect:T('Koblinger'),local:T('Lokalt'),outro:T('Avslutning'),hook:T('Krok'),feature:T('Funksjon'),stat:T('Tall'),cta:T('Oppfordring')}[k]||k);
     const fmtT = s=>`${Math.floor(s/60)}:${String(Math.floor(s%60)).padStart(2,'0')}`;
     const curVideo = ()=>MO.videos.find(v=>v.id===MO.sel)||MO.videos[0];
 
@@ -1050,29 +1072,65 @@
       MO.pid=pid; MO.player?.destroy(); MO.player=null;
       const r=await fetch(`/api/projects/${encodeURIComponent(pid)}/motion`); const d=await r.json();
       if(!r.ok){ toast(d.error||T('Kunne ikke hente videoene.')); return; }
-      MO.videos=d.videos; MO.styles=d.styles; if(!MO.videos.some(v=>v.id===MO.sel)) MO.sel=MO.videos[0]?.id;
+      if(MO.filmPid!==pid){ MO.filmPid=pid; MO.wish=''; MO.pick=new Set(d.videos.some(v=>v.film&&v.style==='brag')?[]:['brag']); }
+      MO.videos=d.videos; MO.styles=d.styles; MO.film=d.film; if(!MO.videos.some(v=>v.id===MO.sel)) MO.sel=MO.videos[0]?.id;
       MO.mode='live'; drawMotion();
     }
 
     function renderMotion(){
       stopSim();
-      if($('#mo')){ if(MO.waiting && MO.waiting===MO.pid) refreshMotion(); return; } // allerede oppe: ikke bygg om ved hver oppdatering (spilleren og skjemaet skal stå i ro)
+      if($('#mo')){ if(filmBusy()) refreshMotion(); return; } // allerede oppe: ikke bygg om ved hver oppdatering (spilleren og skjemaet skal stå i ro)
       $('#stage').innerHTML='<div class="mo" id="mo"><div class="loading">'+T('Laster …')+'</div></div>';
       loadMotion(MO.pid);
     }
 
-    // Venter vi på Reklamemakeren, sjekker vi stille om videoene har kommet (maks hvert 5. sekund).
+    const filmBusy = ()=>!!(MO.film && (MO.film.current || MO.film.queue.length));
+    const styleName = id=>MO.styles.find(s=>s.id===id)?.name||id;
+
+    // Mens en film lages, sjekker vi stille. Bare film-boksen tegnes om, så en film du ser på ikke avbrytes.
     async function refreshMotion(){
-      if(Date.now()-(MO.lastPoll||0)<5000) return; MO.lastPoll=Date.now();
-      const d=await fetch(`/api/projects/${encodeURIComponent(MO.pid)}/motion`).then(r=>r.json()).catch(()=>null);
-      if(d?.videos?.length){ MO.waiting=false; MO.videos=d.videos; MO.sel=d.videos[0].id; drawMotion(); }
+      if(Date.now()-(MO.lastPoll||0)<2500) return; MO.lastPoll=Date.now();
+      const pid=MO.pid, d=await fetch(`/api/projects/${encodeURIComponent(pid)}/motion`).then(r=>r.json()).catch(()=>null);
+      if(!d?.videos || pid!==MO.pid || !$('#mo')) return;
+      const key=l=>l.map(v=>v.id+(v.original||'')).join(), fresh=d.videos.find(v=>v.film&&!MO.videos.some(x=>x.original===v.original));
+      MO.film=d.film;
+      if(key(d.videos)!==key(MO.videos)){ MO.videos=d.videos; if(fresh) MO.sel=fresh.id; MO.player?.destroy(); MO.player=null; MO.mode='live'; drawMotion(); if(fresh) toast(T('Filmen «{t}» er klar.',{t:styleName(fresh.style)})); }
+      else drawMaker();
     }
-    async function makeMotion(pid){
-      const r=await fetch('/api/agents/reklamemaker/run',{method:'POST',headers:{'Content-Type':'application/json'},
-        body:JSON.stringify({project:pid, task:'Lag fire videoer til Motion graphics fra prosjektets egen kode, design og tekster.'})});
-      const d=await r.json().catch(()=>({}));
-      if(!r.ok || d.error) return toast(d.error||T('Kunne ikke starte Reklamemakeren.'));
-      MO.waiting=pid; toast(T('Reklamemakeren leser prosjektet og lager videoene. De dukker opp her når de er klare.')); drawMotion();
+    setInterval(()=>{ if($('#mo') && filmBusy()) refreshMotion(); },3000);
+
+    async function filmCall(method,path,body){
+      const r=await fetch(`/api/projects/${encodeURIComponent(MO.pid)}/film${path}`,{method,headers:{'Content-Type':'application/json'},body:body?JSON.stringify(body):undefined});
+      const d=await r.json().catch(()=>({})); if(!r.ok){ toast(d.error||T('Kunne ikke starte filmen.')); return false; }
+      MO.film=d.film; drawMaker(); return true;
+    }
+
+    // «Lag film»: velg én eller flere stiler, skriv et ønske. Brag er standard.
+    function drawMaker(){
+      const box=$('#moMaker'); if(!box) return;
+      const f=MO.film||{queue:[],errors:{},missing:[]}, pr=(DATA?.projects||[]).find(p=>p.id===MO.pid), has=id=>MO.videos.some(v=>v.film&&v.style===id);
+      const ta=box.querySelector('textarea'), keep=ta&&document.activeElement===ta?[ta.selectionStart,ta.selectionEnd]:null;
+      const c=f.current, stop=!pr?.path?T('Prosjektet har ingen kodemappe ennå. Bygg eller klon det først.'):f.missing.length?T('Mangler {m} på maskinen. Det trengs for å lage filmen.',{m:f.missing.join(', ')}):'';
+      box.innerHTML=`
+        <h3>${T('Lag film')} <span class="st">${T('Egen film laget fra prosjektets kode')}</span></h3>
+        <div class="mo-styles">${MO.styles.map(s=>`
+          <button class="mo-style ${MO.pick.has(s.id)?'on':''}" data-pick="${s.id}" aria-pressed="${MO.pick.has(s.id)}">
+            <span class="nm">${esc(s.name)}${s.always?`<em>${T('Standard')}</em>`:''}${has(s.id)?`<i>${T('laget')}</i>`:''}</span><span class="ds">${esc(T(s.what))}</span></button>`).join('')}</div>
+        <label class="mo-f"><span>${T('Ønsker du noe spesielt i filmen? (valgfritt)')}</span>
+          <textarea id="moWish" rows="3" maxlength="1500" placeholder="${ea(T('F.eks. «Start med flasken som snurrer», «roligere musikk», «vis bare Imposter»'))}">${esc(MO.wish)}</textarea></label>
+        <div class="mo-go">
+          <select id="moFmt" aria-label="${ea(T('Format'))}">${[['9:16','9:16 · TikTok / Reels'],['16:9',T('16:9 · YouTube / bred')],['1:1','1:1 · Instagram']].map(([k,l])=>`<option value="${k}" ${k===MO.format?'selected':''}>${l}</option>`).join('')}</select>
+          <button class="pri" id="moMake" ${MO.pick.size&&!stop?'':'disabled'}>${MO.pick.size>1?T('Lag {n} filmer',{n:MO.pick.size}):T('Lag film')}</button>
+          <span class="nt">${stop?esc(stop):T('Brag lages av seg selv når prosjektet er bygget.')}</span>
+        </div>
+        ${c?`<div class="mo-job"><b>${esc(styleName(c.style))}</b><span>${c.phase==='rendrer'?T('Rendres … {p} %',{p:Math.round(c.progress*100)}):T('Filmskaperen leser prosjektet og bygger filmen …')}</span><div class="bar"><i style="width:${c.phase==='rendrer'?Math.round(c.progress*100):4}%"></i></div></div>`:''}
+        ${f.queue.map(q=>`<div class="mo-job"><b>${esc(styleName(q))}</b><span>${f.frozen?T('Venter til bruksgrensen er nullstilt'):T('I kø')}</span><button data-unq="${ea(q)}">${T('Fjern')}</button></div>`).join('')}
+        ${Object.entries(f.errors).map(([k,e])=>`<div class="mo-job bad"><b>${esc(styleName(k))}</b><span>${esc(e)}</span></div>`).join('')}`;
+      box.querySelectorAll('[data-pick]').forEach(b=>b.onclick=()=>{ const k=b.dataset.pick; MO.pick.has(k)?MO.pick.delete(k):MO.pick.add(k); drawMaker(); });
+      box.querySelectorAll('[data-unq]').forEach(b=>b.onclick=()=>filmCall('DELETE','/'+b.dataset.unq));
+      const w=$('#moWish'); w.oninput=()=>{ MO.wish=w.value; }; if(keep){ w.focus(); w.setSelectionRange(...keep); }
+      $('#moFmt').onchange=e=>{ MO.format=e.target.value; };
+      $('#moMake').onclick=async()=>{ const styles=[...MO.pick]; if(await filmCall('POST','',{styles,wish:MO.wish,format:MO.format})){ MO.pick.clear(); MO.wish=''; drawMaker(); toast(T('Filmen er bestilt. Den dukker opp her når den er klar.')); } };
     }
 
     function drawMotion(){
@@ -1082,7 +1140,7 @@
       el.innerHTML=`
         <div class="stage-head"><div>
           <div class="kicker">Motion graphics</div><h1>${esc(pname)}</h1>
-          <div class="sub">${T('Laget av Maideons innebygde motor. Ingen skills å installere: endre teksten, og videoen oppdateres med en gang.')}</div>
+          <div class="sub">${MO.pid==='_maideon'?T('Eksempler laget av Maideons innebygde motor.'):T('Egne filmer laget for prosjektet. Brag er standard, resten velger du selv.')}</div>
         </div></div>
         <div class="mo-chips">
           <button class="mo-chip ${MO.pid==='_maideon'?'on':''}" data-pid="_maideon">Maideon · ${T('eksempler')}</button>
@@ -1090,15 +1148,15 @@
         </div>
         <div class="mo-vids">${MO.videos.map(x=>{ const s=MO.styles.find(y=>y.id===x.style)||{}; return `
           <button class="mo-vid ${x.id===v?.id?'on':''}" data-vid="${ea(x.id)}">
-            <div class="k">${esc(s.name||x.style)} · ${esc(s.skill||'')}</div><div class="t">${esc(x.title)}</div>
-            <div class="s">${fmtT(Motion.duration(x))} · ${x.format}${x.original?' · '+T('original finnes'):''}</div></button>`; }).join('')}</div>
-        ${!v && MO.pid!=='_maideon'?(()=>{ const pr=projects.find(p=>p.id===MO.pid); return `
-        <div class="mo-empty"><b>${T('Ingen videoer ennå')}</b>
-          ${T('Videoene lages fra prosjektets egen kode: farger, navn og tekster hentes fra det du har bygget, ikke fra Maideon.')}<br>
-          ${pr?.path?T('Reklamemakeren leser prosjektet og lager fire versjoner, én per stil.'):T('Prosjektet har ingen kodemappe ennå. Bygg eller klon det først.')}
-          <div class="mo-btns">${MO.waiting===MO.pid?`<button disabled>${T('Lager videoene …')}</button>`:`<button class="pri" id="moMake" ${pr?.path?'':'disabled'}>${T('Lag videoene fra prosjektet')}</button>`}</div>
-        </div>`; })():''}
-        ${v?`
+            <div class="k">${esc(s.name||x.style)}${x.film?(s.always?' · '+T('Standard'):''):MO.pid==='_maideon'?' · '+esc(s.skill||''):' · '+T('gammelt utkast')}</div><div class="t">${esc(x.title)}</div>
+            <div class="s">${fmtT(x.film?x.seconds:Motion.duration(x))} · ${x.format}${x.original&&!x.film?' · '+T('original finnes'):''}</div></button>`; }).join('')}</div>
+        ${v?.film?`
+        <div class="mo-player">
+          ${v.prev?`<div class="mo-mode"><button class="mo-chip ${MO.mode!=='prev'?'on':''}" data-mode="live">${T('Nyeste')}</button><button class="mo-chip ${MO.mode==='prev'?'on':''}" data-mode="prev">${T('Forrige versjon')}</button></div>`:''}
+          <div class="mo-screen"><video id="moVid" src="${ea(MO.mode==='prev'&&v.prev?v.prev:v.original)}" controls playsinline loop preload="metadata" poster="${ea((MO.mode==='prev'&&v.prev?v.prev:v.original).replace(/\.(mp4|webm)$/,'.jpg'))}"></video></div>
+        </div>`:''}
+        ${MO.pid!=='_maideon'?'<div class="mo-box" id="moMaker"></div>':''}
+        ${v&&!v.film?`
         <div class="mo-player">
           <div class="mo-mode">
             <button class="mo-chip ${MO.mode==='live'?'on':''}" data-mode="live">${T('Redigerbar')}</button>
@@ -1138,7 +1196,7 @@
                 <label class="mo-f"><span>${T('Liten overskrift')}</span><input data-f="kicker" value="${ea(s.kicker)}"></label>
                 <label class="mo-f"><span>${T('Tittel')}</span><input data-f="title" value="${ea(s.title)}"></label>
                 <label class="mo-f"><span>${T('Undertekst')}</span><input data-f="sub" value="${ea(s.sub)}"></label>
-                ${['playbook','roles','connect'].includes(s.kind)?`<label class="mo-f"><span>${s.kind==='roles'?T('Kort (én per linje, «Navn · read/write»)'):T('Punkter (én per linje)')}</span><textarea data-f="items" rows="4">${esc(s.items.join('\n'))}</textarea></label>`:''}
+                ${['playbook','roles','connect','feature'].includes(s.kind)?`<label class="mo-f"><span>${s.kind==='roles'?T('Kort (én per linje, «Navn · read/write»)'):T('Punkter (én per linje)')}</span><textarea data-f="items" rows="4">${esc(s.items.join('\n'))}</textarea></label>`:''}
                 ${v.style==='forteller'||s.say?`<label class="mo-f"><span>${T('Fortellerstemme')}</span><textarea data-f="say" rows="2">${esc(s.say)}</textarea></label>`:''}
                 <div class="mo-row">
                   <label class="mo-f"><span>${T('Scenetype')}</span><select data-f="kind">${Motion.KINDS.map(k=>`<option value="${k}" ${k===s.kind?'selected':''}>${esc(KINDNAME(k))}</option>`).join('')}</select></label>
@@ -1152,7 +1210,7 @@
             <h3>${T('Designoppsett')}</h3>
             <div class="mo-skill"><b>${esc(st.name||'')}</b> ${T('bygger på')} <b>${esc(st.skill||'')}</b> (${esc(st.source||'')}). ${esc(T(st.what||''))}<br>${T('Bygget inn i Maideon som kode, så ingenting skal installeres.')}</div>
             <div class="mo-row">
-              <label class="mo-f"><span>${T('Stil')}</span><select data-v="style">${MO.styles.map(s=>`<option value="${s.id}" ${s.id===v.style?'selected':''}>${esc(s.name)} · ${esc(s.skill)}</option>`).join('')}</select></label>
+              <label class="mo-f"><span>${T('Stil')}</span><select data-v="style">${MO.styles.filter(s=>!s.filmOnly).map(s=>`<option value="${s.id}" ${s.id===v.style?'selected':''}>${esc(s.name)} · ${esc(s.skill)}</option>`).join('')}</select></label>
               <label class="mo-f"><span>${T('Format')}</span><select data-v="format">${[['9:16','9:16 · TikTok / Reels'],['16:9','16:9 · YouTube / bred'],['1:1','1:1 · Instagram feed']].map(([f,lbl])=>`<option value="${f}" ${f===v.format?'selected':''}>${lbl}</option>`).join('')}</select></label>
             </div>
             <div class="mo-row">
@@ -1168,7 +1226,7 @@
             <div class="mo-btns" style="margin-top:12px">${MO.pid==='_maideon'?`<button id="moReset">${T('Tilbakestill denne videoen')}</button>`:''}<button id="moDel">${T('Slett videoen')}</button></div>
           </div>
         </div>`:''}`;
-      wireMotion(v);
+      drawMaker(); wireMotion(v);
       moSideSync(v);
     }
     // Høyrepanelet i Motion graphics: videoens innstillinger står der fremdriften ellers står,
@@ -1176,22 +1234,33 @@
     function moSideSync(v){
       const side=$('#moSide'); if(!side) return; side.innerHTML='';
       const head=document.createElement('div'); head.className='ms-h';
-      head.innerHTML=`<div class="pg-k">${T('Denne videoen')}</div><h2>${esc(v?.title||T('Ingen video valgt'))}</h2><p>${v?T('Endre tekst, farger og scener her. Videoen oppdateres med en gang.'):T('Velg en video i midten, eller la Maideon lage videoene for prosjektet.')}</p>`;
+      head.innerHTML=`<div class="pg-k">${T('Denne videoen')}</div><h2>${esc(v?.title||T('Ingen video valgt'))}</h2><p>${v?.film?T('Vil du endre noe? Skriv det i ønskefeltet og lag filmen på nytt. Forrige versjon beholdes.'):v?T('Endre tekst, farger og scener her. Videoen oppdateres med en gang.'):T('Velg en video i midten, eller la Maideon lage videoene for prosjektet.')}</p>`;
       side.append(head);
+      if(v?.film){ const st=MO.styles.find(s=>s.id===v.style)||{}, b=document.createElement('div'); b.className='mo-box';
+        b.innerHTML=`<div class="mo-skill"><b>${esc(st.name||'')}</b>${st.skill!==st.name?' · '+esc(st.skill||''):''}. ${esc(T(st.what||''))}</div>
+          ${v.wish?`<div class="mo-f"><span>${T('Ønsket ditt')}</span><div>${esc(v.wish)}</div></div>`:''}
+          ${v.share?`<div class="mo-f"><span>${T('Tekst til innlegget')}</span><textarea rows="5" readonly id="moShare">${esc(v.share)}</textarea></div>`:''}
+          <div class="mo-btns"><a class="dl" href="${ea(v.original)}" download="${ea(v.title.replace(/[^\wæøå-]+/gi,'-').toLowerCase())}.mp4">${T('Last ned MP4')}</a>${v.share?`<button id="moCopy">${T('Kopier tekst')}</button>`:''}<button id="moRedo">${T('Lag på nytt')}</button><button id="moDel">${T('Slett videoen')}</button></div>`;
+        (getComputedStyle(document.querySelector('.pane.right')).display!=='none'?side:$('#mo .mo-player')).insertAdjacentElement(getComputedStyle(document.querySelector('.pane.right')).display!=='none'?'beforeend':'afterend',b);
+        if($('#moCopy')) $('#moCopy').onclick=()=>navigator.clipboard.writeText(v.share).then(()=>toast(T('Kopiert.')));
+        $('#moRedo').onclick=()=>{ MO.pick=new Set([v.style]); MO.format=v.format; drawMaker(); $('#moWish')?.scrollIntoView({behavior:'smooth',block:'center'}); $('#moWish')?.focus({preventScroll:true}); };
+        $('#moDel').onclick=()=>delMotion(v); }
       const ed=document.querySelector('#mo .mo-edit');
       if(ed && getComputedStyle(document.querySelector('.pane.right')).display!=='none') side.append(ed);
     }
+
+    async function delMotion(v){
+      if(!confirm(T('Slette «{t}»? Den kan ikke hentes tilbake.',{t:v.title}))) return;
+        const r=await fetch(`/api/projects/${encodeURIComponent(MO.pid)}/motion/${encodeURIComponent(v.id)}`,{method:'DELETE'});
+        if(!r.ok) return toast(T('Kunne ikke slette.')); MO.player?.destroy(); MO.player=null; MO.videos=MO.videos.filter(x=>x.id!==v.id); MO.sel=MO.videos[0]?.id; drawMotion(); }
 
     function wireMotion(v){
       const el=$('#mo');
       el.querySelectorAll('[data-pid]').forEach(b=>b.onclick=()=>{ MO.sel=null; MO.open=undefined; loadMotion(b.dataset.pid); });
       el.querySelectorAll('[data-vid]').forEach(b=>b.onclick=()=>{ MO.player?.destroy(); MO.player=null; MO.sel=b.dataset.vid; MO.mode='live'; MO.open=undefined; drawMotion(); });
       el.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{ MO.player?.destroy(); MO.player=null; MO.mode=b.dataset.mode; drawMotion(); });
-      if($('#moMake')) $('#moMake').onclick=()=>makeMotion(MO.pid);
-      if(!v) return;
-      $('#moDel').onclick=async()=>{ if(!confirm(T('Slette «{t}»? Den kan ikke hentes tilbake.',{t:v.title}))) return;
-        const r=await fetch(`/api/projects/${encodeURIComponent(MO.pid)}/motion/${encodeURIComponent(v.id)}`,{method:'DELETE'});
-        if(!r.ok) return toast(T('Kunne ikke slette.')); MO.player?.destroy(); MO.player=null; MO.videos=MO.videos.filter(x=>x.id!==v.id); MO.sel=MO.videos[0]?.id; drawMotion(); };
+      if(!v || v.film) return;
+      $('#moDel').onclick=()=>delMotion(v);
       const cv=$('#moCv');
       if(cv){
         MO.player=new Motion.Player(cv, v, (t,d)=>{ const s=$('#moSeek'); if(s) s.value=t; const tm=$('#moTime'); if(tm) tm.textContent=`${fmtT(t)} / ${fmtT(d)}`;

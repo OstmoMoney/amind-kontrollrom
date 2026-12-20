@@ -319,14 +319,15 @@
       "agent markedsfører/reklamemaker",
       "skill social-media-skill (innlegg)",
       "skill content-skills (kortvideo)",
-      "skill motion-graphics (lanseringsvideo)",
+      "brag-filmen (lages alltid når MVP er bygget)",
+      "skill motion-graphics (valgfrie filmstiler)",
       "skill claude-ads (annonseplan)",
       "Postiz / Meta Ads (kontoer, valgfritt)"
     ],
     "run": [
       "Skriv butikktekster (navn, undertittel, beskrivelse NO+EN, søkeord) — ingen KI-floskler (humanizer).",
       "Lag skjermbilder + ikon (higgsfield).",
-      "Lag lanseringsinnhold med de innebygde skillene: innlegg (social-media-skill), kortvideo-manus (content-skills) og video (motion-graphics). Publiser ALDRI selv: legg utkast i wikien."
+      "Lag lanseringsinnhold med de innebygde skillene: innlegg (social-media-skill), kortvideo-manus (content-skills). Brag-filmen er alt laget; bruk den. Publiser ALDRI selv: legg utkast i wikien."
     ],
     "done": "Butikktekster + skjermbilder + ikon finnes i prosjektet.",
     "note": "App-løype."

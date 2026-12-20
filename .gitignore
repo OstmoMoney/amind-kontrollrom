@@ -40,6 +40,7 @@ site/public/
 
 # Motion graphics: redigerte videoer per installasjon, og ferdig rendrede originaler (store filer)
 data/motion/
+data/film/
 public/media/motion/
 
 # Honeypot: canary-verdiene ser ut som ekte nøkler — holdes LOKALE, aldri pushet (README beholdes)

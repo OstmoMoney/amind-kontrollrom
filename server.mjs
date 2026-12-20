@@ -25,6 +25,7 @@ import { status as modelPlanStatus, setOn as setModelPlan } from './lib/modelpla
 import { ensureContext, listContext } from './lib/context.mjs';
 import { profileOf } from './lib/profiles.mjs';
 import { STYLES, SHOWCASE, listMotion, saveVideo, resetVideo, deleteVideo } from './lib/motion.mjs';
+import { filmStatus, orderFilms, cancelFilm, filmDeleted, tickFilms } from './lib/filmjobs.mjs';
 
 loadEnv();
 const PORT = Number(process.env.MAIDEON_PORT || 4310);
@@ -395,7 +396,7 @@ const server = http.createServer(async (req, res) => {
       const pr = m[1] === SHOWCASE ? null : seeds().projects.find((x) => x.id === m[1]);
       if (m[1] !== SHOWCASE && !pr) return json(res, 404, { error: 'Fant ikke prosjektet.' });
       try {
-        if (req.method === 'GET' && !m[2]) return json(res, 200, { styles: STYLES, ...listMotion(pr) });
+        if (req.method === 'GET' && !m[2]) return json(res, 200, { styles: STYLES, ...listMotion(pr), film: pr ? filmStatus(pr.id) : null });
         if (req.method === 'PUT' && m[2] && !m[3]) {
           const b = await body(req);
           const v = saveVideo(pr, { ...b, id: m[2] });
@@ -403,7 +404,18 @@ const server = http.createServer(async (req, res) => {
           return json(res, 200, { video: v });
         }
         if (req.method === 'POST' && m[2] && m[3]) return json(res, 200, { video: resetVideo(pr, m[2]) });
-        if (req.method === 'DELETE' && m[2] && !m[3]) { deleteVideo(pr, m[2]); return json(res, 200, { ok: true }); }
+        if (req.method === 'DELETE' && m[2] && !m[3]) { const gone = listMotion(pr).videos.find((v) => v.id === m[2]); deleteVideo(pr, m[2]); if (pr && gone?.film) filmDeleted(pr.id, gone.style); return json(res, 200, { ok: true }); }
+      } catch (err) { return json(res, 400, { error: err.message }); }
+      return json(res, 405, { error: 'Ikke støttet.' });
+    }
+
+    // Bestill ekte filmer: { styles: ['brag', …], wish, format }. DELETE tar en film ut av køen.
+    if ((m = p.match(/^\/api\/projects\/([\w-]+)\/film(?:\/([\w-]+))?$/))) {
+      const pr = seeds().projects.find((x) => x.id === m[1]);
+      if (!pr) return json(res, 404, { error: 'Fant ikke prosjektet.' });
+      try {
+        if (req.method === 'POST' && !m[2]) { const b = await body(req); return json(res, 200, { ordered: orderFilms(pr, { styles: b.styles, wish: b.wish, format: b.format }), film: filmStatus(pr.id) }); }
+        if (req.method === 'DELETE' && m[2]) { cancelFilm(pr.id, m[2]); return json(res, 200, { film: filmStatus(pr.id) }); }
       } catch (err) { return json(res, 400, { error: err.message }); }
       return json(res, 405, { error: 'Ikke støttet.' });
     }
@@ -781,6 +793,10 @@ function startBackgroundJobs() {
     }
     saveState();
   }, 60e3);
+
+  // Brag er standard: lages når prosjektet er bygget. Samme tikk driver filmkøen.
+  setInterval(tickFilms, 60e3);
+  setTimeout(tickFilms, 15e3);
 
   setInterval(tickScheduler, 30e3);
   setTimeout(tickScheduler, 5e3);
