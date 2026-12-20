@@ -58,10 +58,11 @@
     arc(x + w - r, y + r, -Math.PI / 2); arc(x + w - r, y + h - r, 0); arc(x + r, y + h - r, Math.PI / 2); arc(x + r, y + r, Math.PI);
     return p;
   }
+  const isSmooth = (c) => c.style === 'produkt' || c.style === 'brag';
   function rbox(c, x, y, w, h, r, prog = 1, stroke = FAINT, fill = null, lw = 2) {
     const ctx = c.ctx;
-    if (fill && prog > 0) { ctx.save(); ctx.globalAlpha *= c.style === 'produkt' ? ease(prog) : (prog >= 1 ? 1 : prog * .6); ctx.beginPath(); ctx.roundRect(x, y, w, h, r); ctx.fillStyle = fill; ctx.fill(); ctx.restore(); }
-    if (stroke) { if (c.style === 'produkt') { ctx.save(); ctx.globalAlpha *= ease(prog); ctx.beginPath(); ctx.roundRect(x, y, w, h, r); ctx.strokeStyle = stroke; ctx.lineWidth = lw * c.u; ctx.stroke(); ctx.restore(); } else path(c, rrPts(x, y, w, h, r), prog, stroke, lw, true); }
+    if (fill && prog > 0) { ctx.save(); ctx.globalAlpha *= isSmooth(c) ? ease(prog) : (prog >= 1 ? 1 : prog * .6); ctx.beginPath(); ctx.roundRect(x, y, w, h, r); ctx.fillStyle = fill; ctx.fill(); ctx.restore(); }
+    if (stroke) { if (isSmooth(c)) { ctx.save(); ctx.globalAlpha *= ease(prog); ctx.beginPath(); ctx.roundRect(x, y, w, h, r); ctx.strokeStyle = stroke; ctx.lineWidth = lw * c.u; ctx.stroke(); ctx.restore(); } else path(c, rrPts(x, y, w, h, r), prog, stroke, lw, true); }
   }
   function font(c, size, weight = 600, kind = 'sans') {
     const fam = kind === 'mono' ? MONO : (c.style === 'tegnet' && kind !== 'plain' ? HAND : FONT);
@@ -77,7 +78,7 @@
     ctx.save(); ctx.textAlign = o.align || 'left'; ctx.textBaseline = 'alphabetic'; ctx.fillStyle = o.color || FG;
     if (o.spacing) ctx.letterSpacing = `${o.spacing * c.u}px`;
     let str = s, dy = 0;
-    if (c.style === 'produkt') { ctx.globalAlpha *= ease(prog); dy = (1 - ease(prog)) * 26 * c.u; }
+    if (isSmooth(c)) { ctx.globalAlpha *= ease(prog); dy = (1 - ease(prog)) * (c.style === 'brag' ? 38 : 26) * c.u; }
     else str = s.slice(0, Math.ceil(s.length * prog));
     const [bx, by] = boil(c, x, y, .35);
     ctx.fillText(str, bx, by + dy);
@@ -96,14 +97,14 @@
       line(c, x - r * .6, y + r * .7 + bob, x - r * .6, y + r * 1.25, 1, FG, 3); line(c, x + r * .6, y + r * .7 + bob, x + r * .6, y + r * 1.25, 1, FG, 3);
       return;
     }
-    if (c.style === 'produkt' && glow) { const g = ctx.createRadialGradient(x, y, 0, x, y, r * 3.2); g.addColorStop(0, hexA(A, .35 * glow)); g.addColorStop(1, hexA(A, 0)); ctx.fillStyle = g; ctx.fillRect(x - r * 4, y - r * 4, r * 8, r * 8); }
-    circle(c, x, y, r, 1, c.style === 'produkt' ? null : A, c.style === 'produkt' ? A : hexA(A, .22), 3);
+    if (isSmooth(c) && glow) { const g = ctx.createRadialGradient(x, y, 0, x, y, r * (c.style === 'brag' ? 4.2 : 3.2)); g.addColorStop(0, hexA(A, (c.style === 'brag' ? .48 : .35) * glow)); g.addColorStop(1, hexA(A, 0)); ctx.fillStyle = g; ctx.fillRect(x - r * 5, y - r * 5, r * 10, r * 10); }
+    circle(c, x, y, r, 1, isSmooth(c) ? null : A, isSmooth(c) ? A : hexA(A, .22), 3);
     const blink = (c.t % 3.2) < .12 ? .15 : 1, ey = r * .22 * blink;
-    ctx.fillStyle = c.style === 'produkt' ? '#0d0c0b' : FG;
+    ctx.fillStyle = isSmooth(c) ? '#0d0c0b' : FG;
     ctx.beginPath(); ctx.ellipse(x - r * .32, y - r * .1, r * .11, Math.max(1, ey), 0, 0, Math.PI * 2); ctx.ellipse(x + r * .32, y - r * .1, r * .11, Math.max(1, ey), 0, 0, Math.PI * 2); ctx.fill();
   }
   function mark(c, x, y, s, prog = 1) { // merkevarens kvadrat med forbokstaven
-    rbox(c, x - s / 2, y - s / 2, s, s, s * .24, prog, c.A, prog >= 1 ? hexA(c.A, c.style === 'produkt' ? .14 : .1) : null, 3);
+    rbox(c, x - s / 2, y - s / 2, s, s, s * .24, prog, c.A, prog >= 1 ? hexA(c.A, isSmooth(c) ? .14 : .1) : null, 3);
     text(c, (c.v.brand.name || 'M').slice(0, 1).toUpperCase(), x, y + s * .2, s * .56 / c.u, { align: 'center', weight: 800, color: c.A, prog: seg(prog, .6, .4), kind: 'plain' });
   }
 
@@ -111,7 +112,13 @@
   function background(c) {
     const { ctx, W, H } = c;
     ctx.fillStyle = c.v.brand.bg; ctx.fillRect(0, 0, W, H);
-    if (c.style === 'produkt') { // nodenett som driver sakte + varm glød
+    if (c.style === 'brag') { // dynamisk showcase-glød + pulserende energi for TikTok/Reels
+      const px = W * (.5 + .22 * Math.sin(c.t * .55)), py = H * (.32 + .14 * Math.cos(c.t * .45));
+      const g1 = ctx.createRadialGradient(px, py, 0, px, py, Math.max(W, H) * .62);
+      g1.addColorStop(0, hexA(c.A, .26)); g1.addColorStop(1, hexA(c.A, 0)); ctx.fillStyle = g1; ctx.fillRect(0, 0, W, H);
+      const g2 = ctx.createRadialGradient(W - px, H - py * .6, 0, W - px, H - py * .6, Math.max(W, H) * .5);
+      g2.addColorStop(0, 'rgba(169,112,255,.16)'); g2.addColorStop(1, 'rgba(169,112,255,0)'); ctx.fillStyle = g2; ctx.fillRect(0, 0, W, H);
+    } else if (c.style === 'produkt') { // nodenett som driver sakte + varm glød
       const r = rng(7), pts = [];
       for (let i = 0; i < 46; i++) pts.push([(r() * W + Math.sin(c.t * .2 + i) * 30 * c.u), (r() * H + Math.cos(c.t * .17 + i * 1.7) * 30 * c.u)]);
       ctx.lineWidth = 1 * c.u;
@@ -144,6 +151,31 @@
       text(c, s.title || c.v.brand.name, cx, cy + 170 * c.u, 104, { align: 'center', weight: 800, prog: seg(lt, .7, .8) });
       text(c, s.sub, cx, cy + 240 * c.u, 34, { align: 'center', weight: 400, color: DIM, prog: seg(lt, 1.2, .9), kind: 'plain' });
     },
+    /* ---- nøytrale prosjekt-scenetyper (ingen Maideon-identitet) ---- */
+    hook(c, s, lt) { // én stor, fengende linje midt på skjermen (brag sin 2-sek hook)
+      const { W, H } = c, cx = W / 2, cy = H * .44;
+      text(c, (s.kicker || '').toUpperCase(), cx, cy - 110 * c.u, 24, { align: 'center', kind: 'mono', weight: 500, color: c.A, spacing: 4, prog: seg(lt, .05, .5) });
+      text(c, s.title, cx, cy + 10 * c.u, 118, { align: 'center', weight: 800, prog: seg(lt, .25, .6) });
+      text(c, s.sub, cx, cy + 112 * c.u, 34, { align: 'center', weight: 400, color: DIM, prog: seg(lt, .9, .8), kind: 'plain' });
+    },
+    feature(c, s, lt) { // overskrift + nøytral punktliste (ingen agenter, roboter eller tilgangskort)
+      header(c, s, lt);
+      const items = s.items?.length ? s.items : [], { W, H } = c, wide = W > H;
+      const n = Math.max(1, items.length), top = H * (wide ? .44 : .46);
+      const rowH = Math.min(wide ? 118 * c.u : 150 * c.u, (H * (wide ? .4 : .44)) / n);
+      items.forEach((it, i) => {
+        const y = top + i * rowH, x = W * .12, p = seg(lt, .5 + i * .14, .5);
+        circle(c, x + 13 * c.u, y - 12 * c.u, 11 * c.u, p, c.A, hexA(c.A, .28), 2.5);
+        text(c, it, x + 50 * c.u, y, 40, { weight: 600, prog: seg(lt, .6 + i * .14, .5), max: W * .76 });
+      });
+    },
+    stat(c, s, lt) { // ett stort tall eller nøkkelpoeng
+      const { W, H } = c, cx = W / 2, cy = H * .42;
+      text(c, (s.kicker || '').toUpperCase(), cx, cy - 80 * c.u, 24, { align: 'center', kind: 'mono', weight: 500, color: c.A, spacing: 3, prog: seg(lt, .05, .5) });
+      text(c, s.title, cx, cy + 60 * c.u, 150, { align: 'center', weight: 800, color: c.A, prog: seg(lt, .3, .7) });
+      text(c, s.sub, cx, cy + 150 * c.u, 32, { align: 'center', weight: 400, color: DIM, prog: seg(lt, .85, .7), kind: 'plain' });
+    },
+    cta(c, s, lt, D) { return KIND.outro(c, s, lt, D); }, // avslutning: logo + oppfordring + url
     problem(c, s, lt, D) {
       header(c, s, lt);
       const { W, H } = c, wide = W > H, cx = wide ? W * .3 : W * .5, cy = wide ? H * .64 : H * .5, R = 170 * c.u, r = rng(3);

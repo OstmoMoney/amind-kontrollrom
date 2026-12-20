@@ -10,7 +10,7 @@
     "path": "C:\\Users\\trymr\\Desktop\\Prosjekter\\Party-Games-App",
     "stack": [
       "React Native",
-      "Expo 57",
+      "Expo 58",
       "React Navigation",
       "EAS"
     ],
@@ -85,7 +85,7 @@
     "pipeline": {
       "template": "app-expo",
       "readyAt": 10,
-      "youAreHere": 6,
+      "youAreHere": 7,
       "steps": [
         {
           "n": 1,
@@ -116,8 +116,8 @@
         {
           "n": 6,
           "id": "security",
-          "state": "doing",
-          "note": "Innhold ikke gjennomgått mot Apple 1.4.3 (ZYN/snus, 18+). Eier mangler."
+          "state": "done",
+          "note": "0 kritiske/høye/middels på 8482a09 (Sikkerhetsvakten). 5 lave merknader gjenstår."
         },
         {
           "n": 7,
@@ -132,7 +132,8 @@
         {
           "n": 9,
           "id": "store-assets",
-          "state": "pending"
+          "state": "done",
+          "note": "wiki/buzzed/butikktekster.md ferdig (NO/EN/JA, skjermbildeplan, Apple 1.4.3, personvernetikett). Skjermbilder tas på ekte telefon."
         },
         {
           "n": 10,

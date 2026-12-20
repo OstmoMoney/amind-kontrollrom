@@ -630,6 +630,15 @@
     .v3 .proj.sel .proj-body{display:flex}
     .lfoot .meter{border:0;background:none;padding:0 10px;font-size:10.5px;color:var(--fg-5)}
     .lfoot .meter b{font:600 11px var(--mono);color:var(--fg-3);letter-spacing:0}
+    .pswitch{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:4px 10px;font:500 10.5px var(--mono);color:var(--fg-5)}
+    .pswitch button[data-p]{all:unset;cursor:pointer;display:flex;align-items:center;gap:5px;opacity:.5;transition:opacity .15s,color .15s}
+    .pswitch button[data-p].on{opacity:1;color:var(--fg-2);font-weight:600}
+    .pswitch .pd{width:6px;height:6px;border-radius:50%;background:var(--fg-4)}
+    .pswitch button[data-p=claude].on .pd{background:#3ee0b5;box-shadow:0 0 6px #3ee0b5}
+    .pswitch button[data-p=gemini].on .pd{background:#b07cff;box-shadow:0 0 6px #b07cff}
+    .pswitch .track{all:unset;cursor:pointer;width:30px;height:16px;border-radius:999px;background:var(--bg-3);border:1px solid var(--line-2,rgba(255,255,255,.12));position:relative;flex:none;transition:background .15s}
+    .pswitch .track i{position:absolute;top:2px;left:2px;width:10px;height:10px;border-radius:50%;background:#3ee0b5;box-shadow:0 0 6px rgba(62,224,181,.6);transition:transform .18s ease,background .15s,box-shadow .15s}
+    .pswitch.gemini .track i{transform:translateX(14px);background:#b07cff;box-shadow:0 0 6px rgba(176,124,255,.7)}
     .lfoot-row{display:flex;align-items:center;justify-content:space-between;gap:8px;border-top:1px solid var(--line);padding:10px 6px 0}
     .lfoot .who{display:flex;align-items:center;gap:9px;cursor:pointer;color:var(--fg-2);font-size:12.5px;min-width:0}
     /* faner */
@@ -772,6 +781,11 @@
         </div>
         <div class="lfoot">
           <div class="meter" id="tokenMeter"><span class="pulse" id="tokenDot"></span> TOKENS <b id="tokenNum">–</b> <small data-t>5 t</small></div>
+          <div class="pswitch" id="providerSwitch" title="Bytt aktiv modell — skrur av den andre så bare én jobber om gangen">
+            <button type="button" data-p="claude" class="on"><span class="pd claude"></span>Claude</button>
+            <button type="button" class="track" id="providerToggle" aria-label="Bytt mellom Claude og Gemini"><i></i></button>
+            <button type="button" data-p="gemini"><span class="pd gemini"></span>Gemini</button>
+          </div>
           <div class="meter" id="localMeter"><span class="pulse off"></span> <span data-t>LOKAL</span></div>
           <div class="lfoot-row"><div class="who" id="who" title="Logg ut" data-t-title><span class="av" id="whoAv">G</span><span id="whoName" data-t>Gjest</span></div><span id="langSw"></span></div>
         </div>
@@ -1139,7 +1153,7 @@
             <div class="mo-skill"><b>${esc(st.name||'')}</b> ${T('bygger på')} <b>${esc(st.skill||'')}</b> (${esc(st.source||'')}). ${esc(T(st.what||''))}<br>${T('Bygget inn i Maideon som kode, så ingenting skal installeres.')}</div>
             <div class="mo-row">
               <label class="mo-f"><span>${T('Stil')}</span><select data-v="style">${MO.styles.map(s=>`<option value="${s.id}" ${s.id===v.style?'selected':''}>${esc(s.name)} · ${esc(s.skill)}</option>`).join('')}</select></label>
-              <label class="mo-f"><span>${T('Format')}</span><select data-v="format">${['16:9','9:16','1:1'].map(f=>`<option ${f===v.format?'selected':''}>${f}</option>`).join('')}</select></label>
+              <label class="mo-f"><span>${T('Format')}</span><select data-v="format">${[['9:16','9:16 · TikTok / Reels'],['16:9','16:9 · YouTube / bred'],['1:1','1:1 · Instagram feed']].map(([f,lbl])=>`<option value="${f}" ${f===v.format?'selected':''}>${lbl}</option>`).join('')}</select></label>
             </div>
             <div class="mo-row">
               <label class="mo-f"><span>${T('Aksentfarge')}</span><input type="color" data-b="accent" value="${ea(v.brand.accent)}"></label>
@@ -1546,7 +1560,34 @@
     let TOOLS = [], TEAMS_ORDER = [], CONN_OPEN = null;
     const CAT_OPEN = new Set((()=>{ try{ return JSON.parse(localStorage.getItem('maideon.cats')||'[]'); }catch(e){ return []; } })());
     async function loadTools(){ try{ const r=await (await fetch('/api/tools')).json(); TOOLS=r.tools||[]; TEAMS_ORDER=r.teams||[]; }catch(e){} }
-    async function loadProviders(){ try{ PROVIDERS=(await (await fetch('/api/providers')).json()).providers||[]; }catch(e){} }
+    async function loadProviders(){ try{ PROVIDERS=(await (await fetch('/api/providers')).json()).providers||[]; renderProviderSwitch(); }catch(e){} }
+    function activeProviderId(){
+      const c=PROVIDERS.find(x=>x.id==='claude'), g=PROVIDERS.find(x=>x.id==='gemini');
+      if(c && !c.enabled && g && g.enabled) return 'gemini';
+      return 'claude';
+    }
+    function renderProviderSwitch(){
+      const sw=$('#providerSwitch'); if(!sw) return;
+      const cur=activeProviderId();
+      sw.classList.toggle('gemini', cur==='gemini');
+      sw.querySelectorAll('button[data-p]').forEach(b=>b.classList.toggle('on', b.dataset.p===cur));
+    }
+    async function switchProviderExclusive(target){
+      try{
+        const r=await (await fetch('/api/providers',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:target,enabled:true,exclusive:true})})).json();
+        if(r.providers) PROVIDERS=r.providers;
+        renderProviderSwitch();
+        if(typeof toast==='function') toast(target==='gemini'?T('Gemini aktiv — Claude slått av'):T('Claude aktiv — Gemini slått av'));
+      }catch(e){
+        if(typeof toast==='function') toast(T('Kunne ikke bytte modell-kilde'));
+      }
+    }
+    (()=>{
+      const sw=document.getElementById('providerSwitch'); if(!sw) return;
+      sw.querySelectorAll('button[data-p]').forEach(b=>b.addEventListener('click',()=>switchProviderExclusive(b.dataset.p)));
+      const tg=document.getElementById('providerToggle');
+      if(tg) tg.addEventListener('click',()=>switchProviderExclusive(activeProviderId()==='claude'?'gemini':'claude'));
+    })();
     function renderUsed(p){
       const box=$('#rail'); if(!box) return;
       const steps=p?mergeSteps(p):[], here=p?hereStep(steps):null;

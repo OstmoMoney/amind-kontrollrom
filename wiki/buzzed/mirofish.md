@@ -33,3 +33,21 @@ Kartet øker trolig hvor ofte appen åpnes en utekveld, men det trekker ikke nye
 1. **Dato på hver pris** («sjekket 18. des.») og ingen pris uten kilde. Ingen tall fra oss selv.
 2. **Ærlig puls:** vis puls bare når det finnes ferske data. Ellers en stille, grå prikk med «ingen data nå». Aldri gjettet farge.
 3. **Kart uten tvang:** posisjon spørres først når kartet åpnes, med én setning om hvorfor. Sier brukeren nei, åpnes kartet over Oslo sentrum. Innsending krever ingen konto eller e-post.
+
+## 2026-12-19: stemningssirkel, «Jeg er her» og pristips (`381a211`)
+
+Samme personaer. **Modellert, ikke ekte brukere, og ikke sett på skjerm.**
+- **Sara:** tipset sitt ser hun i baren med en gang, men ingen andre gjør det før det finnes en server.
+- **Jonas:** puls fra egne innsjekkinger sier ingenting om hvor andre er. Signalet for pulsen er **svakt** til innsjekkinger deles.
+- **Mei:** «ここにいます» og teksten for tom pris må sjekkes på telefon.
+- **Henrik:** innsjekkingen lagres bare på telefonen og slettes med «Slett data».
+
+**ISO (27001/27701), kort:** nye data er bar-ID og tidspunkt, og pristips (sted, adresse, pris, mål, kommentar). Lagret lokalt, maks 100 av hver, slettes med «Slett data», listet i personvernutkastet. Innsjekking sendes ikke ut av telefonen. **Før serveren kobles på:** personvernerklæringen må beskrive innsending og installasjons-ID.
+
+## 2026-12-19: glassdesignet (`82f54df`)
+
+Vurdert med de samme personaene. **Modellert, ikke ekte brukere, og ikke sett på skjerm.**
+- **Sara og Jonas:** glass og rosa glød passer en utekveld. Risikoen er lesbarhet over et lyst kartfelt eller i sterkt lys utendørs.
+- **Mei:** japanske kickers faller tilbake fra mono til systemfonten. Sjekk at «データ削除» får plass i navbaren.
+- **Henrik:** ingen endring i tillit, siden flyt og tekst om posisjon er uendret.
+- **Sjekk på telefon:** kontrast i navbar og kartkort, og Android, der glasset er tonet uten levende uskarphet.

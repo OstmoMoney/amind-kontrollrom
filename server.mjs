@@ -304,8 +304,8 @@ const server = http.createServer(async (req, res) => {
     if (p === '/api/providers' && req.method === 'GET') return json(res, 200, { providers: await providersStatus() });
     if (p === '/api/providers' && req.method === 'POST') {
       const b = await body(req);
-      const saved = setProvider(String(b.id || ''), { enabled: b.enabled, model: b.model });
-      logEvent({ kind: 'info', text: `Modell-kilde «${b.id}» ${saved.enabled ? 'koblet på' : 'koblet av'}${saved.model ? ' (' + saved.model + ')' : ''}.` });
+      const saved = setProvider(String(b.id || ''), { enabled: b.enabled, model: b.model, exclusive: !!b.exclusive });
+      logEvent({ kind: 'info', text: `Modell-kilde «${b.id}» ${saved.enabled ? 'koblet på' : 'koblet av'}${b.exclusive ? ' (eksklusiv)' : ''}${saved.model ? ' (' + saved.model + ')' : ''}.` });
       return json(res, 200, { ok: true, providers: await providersStatus() });
     }
 
